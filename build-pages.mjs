@@ -1,6 +1,7 @@
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const out = path.resolve(root, process.argv[2] || '_site');
@@ -13,7 +14,16 @@ const routes = Object.fromEntries(['index', ...pages].map(name => [name + '.html
 const rewrite = source => source
   .replaceAll("new URL('account.html',window.location.href)", "new URL('account/',document.baseURI)")
   .replace(/\b(?:index|about|accessories|account|admin|fashion|other|perfumes|phones|services|shoes|shop)\.html\b/g, match => routes[match]);
-const render = source => rewrite(source).replace(/<head>/i, '<head>\n  <base href="' + base + '">');
+const sdkUrl = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1';
+const sdkIntegrity = 'sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ';
+const render = source => {
+  let html = rewrite(source).replaceAll('src="' + sdkUrl + '"', 'src="' + sdkUrl + '" integrity="' + sdkIntegrity + '" crossorigin="anonymous"');
+  const hashes = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(match => !/\bsrc\s*=/i.test(match[1]) && match[2].trim())
+    .map(match => "'sha256-" + createHash('sha256').update(match[2].replace(/\r\n?/g, '\n')).digest('base64') + "'");
+  const policy = ["default-src 'self'", "script-src 'self' " + sdkUrl + ' ' + [...new Set(hashes)].join(' '), "script-src-attr 'none'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src 'self' https://fonts.gstatic.com data:", "img-src 'self' https: data: blob:", "connect-src 'self' https://dqxycplbpalxghendvmj.supabase.co wss://dqxycplbpalxghendvmj.supabase.co", "object-src 'none'", "base-uri 'self'", "form-action 'self'"].join('; ');
+  return html.replace(/<head>/i, '<head>\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">\n  <base href="' + base + '">');
+};
 const redirect = target => '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' + target + '"><title>Opening Euplexy</title><script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash)</script></head><body><a href="' + target + '">Continue to Euplexy</a></body></html>';
 
 // Fail safely if the destination already exists.
