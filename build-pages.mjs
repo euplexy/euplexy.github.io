@@ -27,6 +27,7 @@ const render = source => {
     .filter(match => !/\bsrc\s*=/i.test(match[1]) && match[2].trim())
     .map(match => "'sha256-" + createHash('sha256').update(match[2].replace(/\r\n?/g, '\n')).digest('base64') + "'");
   const policy = ["default-src 'self'", "script-src 'self' " + sdkUrl + ' ' + [...new Set(hashes)].join(' '), "script-src-attr 'none'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src 'self' https://fonts.gstatic.com data:", "img-src 'self' https: data: blob:", "connect-src 'self' https://dqxycplbpalxghendvmj.supabase.co wss://dqxycplbpalxghendvmj.supabase.co", "object-src 'none'", "base-uri 'self'", "form-action 'self'"].join('; ');
+  html = html.replace(/<\/head>/i, '  <link rel="stylesheet" href="mobile.css">\n</head>');
   return html.replace(/<head>/i, '<head>\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">\n  <base href="' + base + '">');
 };
 const redirect = target => '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' + target + '"><title>Opening Euplexy</title><script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash)</script></head><body><a href="' + target + '">Continue to Euplexy</a></body></html>';
