@@ -8,7 +8,7 @@
   async function register({name,email,password}){
     name=String(name||'').trim();email=normalize(email);
     if(name.length<2)throw new Error('Enter your name.');
-    if(password.length<10)throw new Error('Use a password with at least 10 characters.');
+    if(password.length<12)throw new Error('Use a password with at least 12 characters.');
     const emailRedirectTo=new URL('account.html',window.location.href).href;
     const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo,data:{display_name:name}}});
     if(error)throw error;
@@ -25,7 +25,7 @@
     if(error)throw error;return true;
   }
   async function updatePassword({password}){
-    if(password.length<10)throw new Error('Use a password with at least 10 characters.');
+    if(password.length<12)throw new Error('Use a password with at least 12 characters.');
     const {data,error}=await client.auth.updateUser({password});
     if(error)throw error;sessionUser=data.user;return publicUser(data.user);
   }

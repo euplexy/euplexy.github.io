@@ -2,6 +2,7 @@ import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const out = path.resolve(root, process.argv[2] || '_site');
@@ -18,6 +19,10 @@ const sdkUrl = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1';
 const sdkIntegrity = 'sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ';
 const render = source => {
   let html = rewrite(source).replaceAll('src="' + sdkUrl + '"', 'src="' + sdkUrl + '" integrity="' + sdkIntegrity + '" crossorigin="anonymous"');
+  html = html.replace(/src="([a-zA-Z0-9_-]+\.js)"/g, (_, file) => {
+    const revision = createHash('sha256').update(readFileSync(path.join(root, file))).digest('hex').slice(0, 12);
+    return 'src="' + file + '?v=' + revision + '"';
+  });
   const hashes = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter(match => !/\bsrc\s*=/i.test(match[1]) && match[2].trim())
     .map(match => "'sha256-" + createHash('sha256').update(match[2].replace(/\r\n?/g, '\n')).digest('base64') + "'");
