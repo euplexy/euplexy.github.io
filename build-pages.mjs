@@ -1,0 +1,38 @@
+import * as fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const out = path.resolve(root, process.argv[2] || '_site');
+if (out === root || path.relative(root, out).startsWith('..')) throw new Error('Choose an output folder inside the project.');
+const rawBase = process.env.PAGES_BASE_PATH ?? '/euplexy-store';
+const base = '/' + rawBase.split('/').filter(Boolean).join('/') + (rawBase.split('/').filter(Boolean).length ? '/' : '');
+if (!/^\/(?:[a-zA-Z0-9_.-]+\/)*$/.test(base)) throw new Error('Invalid Pages base path.');
+const pages = ['about','accessories','account','admin','fashion','other','perfumes','phones','services','shoes','shop'];
+const routes = Object.fromEntries(['index', ...pages].map(name => [name + '.html', name === 'index' || name === 'shop' ? './' : name + '/']));
+const rewrite = source => source
+  .replaceAll("new URL('account.html',window.location.href)", "new URL('account/',document.baseURI)")
+  .replace(/\b(?:index|about|accessories|account|admin|fashion|other|perfumes|phones|services|shoes|shop)\.html\b/g, match => routes[match]);
+const render = source => rewrite(source).replace(/<head>/i, '<head>\n  <base href="' + base + '">');
+const redirect = target => '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' + target + '"><title>Opening Euplexy</title><script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash)</script></head><body><a href="' + target + '">Continue to Euplexy</a></body></html>';
+
+// Fail safely if the destination already exists.
+await fs.mkdir(out);
+for (const entry of await fs.readdir(root, { withFileTypes: true })) {
+  if (!entry.isFile() || !/\.(css|js)$/.test(entry.name)) continue;
+  const source = await fs.readFile(path.join(root, entry.name), 'utf8');
+  await fs.writeFile(path.join(out, entry.name), entry.name.endsWith('.js') ? rewrite(source) : source);
+}
+await fs.cp(path.join(root, 'public'), path.join(out, 'public'), { recursive: true });
+const shop = await fs.readFile(path.join(root, 'shop.html'), 'utf8');
+await fs.writeFile(path.join(out, 'index.html'), render(shop));
+for (const name of pages) {
+  if (name !== 'shop') {
+    await fs.mkdir(path.join(out, name));
+    const source = await fs.readFile(path.join(root, name + '.html'), 'utf8');
+    await fs.writeFile(path.join(out, name, 'index.html'), render(source));
+  }
+  await fs.writeFile(path.join(out, name + '.html'), redirect(routes[name + '.html']));
+}
+await fs.writeFile(path.join(out, '.nojekyll'), '');
+console.log('Built clean URLs under ' + base + ' in ' + out);

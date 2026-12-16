@@ -1,0 +1,215 @@
+.site-header .brand::after{display:none!important}
+.site-header .brand:hover,.site-header .brand:focus-visible{transform:none;filter:none;opacity:1}
+.social-links{position:fixed;right:18px;bottom:22px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.social-link{position:relative;min-width:48px;height:48px;padding:0 10px;border-radius:999px;display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;box-shadow:0 5px 18px #11111133;transition:transform .2s,box-shadow .2s;text-decoration:none}
+.social-link:hover,.social-link:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22px #11111144}
+.social-link svg{width:28px;height:28px;flex:none}
+.social-link.snapchat{background:#fffc00;color:#171717}
+.social-link.snapchat svg{fill:white;stroke:#171717;stroke-width:1.1;stroke-linejoin:round}
+.social-link.whatsapp{background:#168c51;color:white}
+.social-link.whatsapp svg{fill:none}
+.social-link.whatsapp .wa-outline{stroke:currentColor;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+.social-link.whatsapp .wa-phone{fill:currentColor}
+.social-link span{white-space:nowrap;font:700 13px Arial,sans-serif;pointer-events:none;overflow:hidden}
+body.cart-open .social-links{display:none}
+.product-image-link{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.color-picker{display:grid;gap:7px;margin:12px 0;font-weight:600}
+.color-picker select,.account-form select,.account-form textarea{padding:12px;border:1px solid #d0d0d0;border-radius:6px;background:white;color:#222222;font:inherit}
+.product-detail-copy .button:disabled{opacity:.55;cursor:not-allowed}
+.account-shortcuts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.account-shortcuts a{padding:10px 15px;background:#eeeeee;color:#262626;border-radius:6px;text-decoration:none;font-weight:600}
+.account-feature{padding:24px;background:white;border:1px solid #e0e0e0;border-radius:12px;margin:20px 0}
+.account-feature h2{margin:8px 0 14px}
+.account-feature .account-form{max-width:560px}
+.feedback-message{white-space:pre-wrap;overflow-wrap:anywhere;max-width:440px}
+@media(max-width:600px){.social-links{right:10px;bottom:12px}.social-link{min-width:42px;height:42px;padding:0 8px}.social-link svg{width:25px;height:25px}.account-feature{padding:16px}}
+@media(prefers-reduced-motion:reduce){.social-link{transition:none}}
+@keyframes social-bounce{
+  0%,70%,100%{transform:translateY(0)}
+  77%{transform:translateY(-9px)}
+  84%{transform:translateY(0)}
+  90%{transform:translateY(-4px)}
+  95%{transform:translateY(0)}
+}
+@keyframes social-label-cycle{
+  0%,2.5%{max-width:90px;opacity:1;margin-right:8px;visibility:visible}
+  3%,99.9%{max-width:0;opacity:0;margin-right:0;visibility:hidden}
+}
+@media(prefers-reduced-motion:no-preference){
+  .social-link.snapchat,.social-link.whatsapp{animation:social-bounce 3.5s ease-in-out infinite}
+  .social-link.whatsapp{animation-delay:1.2s}
+  .social-link span{animation:social-label-cycle 120s ease-in-out 3s infinite}
+  .social-link:hover span,.social-link:focus-visible span{animation:none;max-width:90px;opacity:1;margin-right:8px;visibility:visible}
+  .social-link:not(:hover):not(:focus-visible) span{max-width:0;opacity:0;margin-right:0}
+}
+@media(prefers-reduced-motion:reduce){.social-link span{margin-right:8px}}
+body.marketplace-page .product-meta.has-view{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px
+}
+body.marketplace-page .product-meta.has-view .price{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin:0;white-space:normal
+}
+body.marketplace-page .product-meta .price-current{font-size:16px;font-weight:800;color:#252525}
+body.marketplace-page .product-meta .is-discounted .price-current{color:#b33422}
+body.marketplace-page .product-meta .price-old{
+  color:#707070;font-size:12px;font-weight:500;text-decoration:line-through;margin:0
+}
+body.marketplace-page .product-art .sale-badge{
+  opacity:1;visibility:visible;transform:none;pointer-events:none;
+  background:#c93624;color:#fff;font-size:12px;font-weight:800;
+  letter-spacing:.02em;padding:7px 10px;border-radius:5px
+}
+.chat-launcher{
+  position:fixed;left:18px;bottom:22px;z-index:40;display:flex;align-items:center;gap:8px;
+  border:0;border-radius:999px;padding:12px 17px;background:#1b1b1b;color:#fff;
+  box-shadow:0 5px 20px #11111140;font:700 14px Arial,sans-serif;cursor:pointer
+}
+.chat-launcher svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.chat-panel{
+  position:fixed;left:18px;bottom:82px;z-index:41;width:min(360px,calc(100vw - 36px));
+  height:min(480px,calc(100dvh - 105px));display:flex;flex-direction:column;overflow:hidden;
+  background:#fff;color:#1b1b1b;border:1px solid #dddddd;border-radius:18px;
+  box-shadow:0 12px 40px #11111138;font:14px/1.45 Arial,sans-serif
+}
+.chat-panel[hidden]{display:none}
+.chat-header{display:flex;align-items:center;justify-content:space-between;padding:16px;background:#1b1b1b;color:white}
+.chat-header strong,.chat-header small{display:block}
+.chat-header strong{font-size:17px}
+.chat-header small{font-size:11px;color:#dedede;margin-top:3px}
+.chat-close{border:0;background:transparent;color:white;font-size:25px;cursor:pointer}
+.chat-messages{flex:1;min-height:60px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.chat-bubble{margin:0;padding:9px 12px;border-radius:14px;max-width:90%;background:#f0f0f0;overflow-wrap:anywhere}
+.chat-bubble.user{align-self:flex-end;background:#1b1b1b;color:white}
+.chat-link{color:#a34a14;text-decoration:underline;font-weight:700}
+.chat-order-progress{
+  width:100%;padding:12px;border:1px solid #dddddd;border-radius:12px;background:#f8f8f8;
+  overflow-wrap:anywhere
+}
+.chat-order-progress select{width:100%;margin-bottom:10px;padding:7px;border:1px solid #d2d2d2;border-radius:6px;background:white;color:#1b1b1b}
+.chat-order-progress ol{list-style:none;padding:0;margin:10px 0 0}
+.chat-order-progress ol[hidden]{display:none}
+.chat-order-progress li{padding:5px 0;color:#686868;font-size:12px}
+.chat-order-progress li.complete{color:#287344}
+.chat-order-progress li.current{color:#1b1b1b;font-weight:700}
+.chat-choices{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.chat-choices button{border:1px solid #d2d2d2;border-radius:999px;background:white;color:#1b1b1b;padding:6px 9px;font:12px Arial,sans-serif;cursor:pointer}
+.chat-form{display:flex;gap:7px;padding:10px 12px;border-top:1px solid #e0e0e0}
+.chat-form input{min-width:0;flex:1;border:1px solid #d2d2d2;border-radius:8px;padding:9px;font:inherit}
+.chat-form button{border:0;border-radius:8px;background:#1b1b1b;color:white;padding:0 13px;cursor:pointer}
+.chat-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.cart-open .chat-launcher,body.cart-open .chat-panel{display:none}
+@media(max-width:600px){.chat-launcher{left:10px;bottom:12px}.chat-panel{left:10px;bottom:68px;width:min(360px,calc(100vw - 20px));height:min(480px,calc(100dvh - 84px))}}
+.chat-panel{
+  width:min(310px,calc(100vw - 36px));bottom:76px;
+  height:max(0px,min(340px,calc(100dvh - var(--chat-top,180px) - 76px)))
+}
+.chat-header{padding:10px 13px}
+.chat-header strong{font-size:15px}
+.chat-messages{padding:10px;gap:6px}
+.chat-choices{padding:0 10px 7px;gap:4px}
+.chat-choices button{padding:4px 7px}
+.chat-form{padding:8px 10px}
+@media(max-width:600px){
+  .chat-panel{bottom:64px;width:min(310px,calc(100vw - 20px));height:max(0px,min(320px,calc(100dvh - var(--chat-top,180px) - 64px)))}
+}
+.chat-launcher,.chat-panel{
+  --chat-black:#111111;--chat-gold:#f3a847;--chat-line:#e8e2dc;--chat-ink:#211c19;
+  font-family:'DM Sans',Arial,sans-serif
+}
+.chat-launcher{
+  background:var(--chat-gold);color:var(--chat-ink);
+  border:1px solid #df8f25;box-shadow:0 5px 18px #11111130
+}
+.chat-launcher:hover,.chat-launcher:focus-visible{background:#ffb95d}
+.chat-panel{
+  color:var(--chat-ink);background:#fff;border-color:var(--chat-line);
+  box-shadow:0 12px 36px #11111132;border-radius:12px
+}
+.chat-header{background:var(--chat-black);border-bottom:3px solid var(--chat-gold);color:#fff}
+.chat-header small{color:#f6d2a2}
+.chat-messages{background:#f7f6f4}
+.chat-bubble{background:#fff;border:1px solid var(--chat-line);border-radius:10px}
+.chat-bubble.user{background:var(--chat-black);border-color:var(--chat-black);color:#fff}
+.chat-choices,.chat-form{background:#fff}
+.chat-choices button{border-color:#d8d1ca;color:var(--chat-ink);background:#fff}
+.chat-choices button:hover,.chat-choices button:focus-visible{background:var(--chat-gold);border-color:#df8f25}
+.chat-form{border-color:var(--chat-line)}
+.chat-form input{border-color:#d8d1ca;color:var(--chat-ink)}
+.chat-form input:focus{outline:2px solid var(--chat-gold);outline-offset:1px}
+.chat-form button{background:var(--chat-gold);color:var(--chat-ink);font-weight:700}
+.chat-form button:hover{background:#df8f25}
+.chat-link{color:#975311}
+.chat-order-progress{background:#fff;border-color:var(--chat-line)}
+.chat-order-progress li.current{color:#92500c}
+body.marketplace-page .product-art .sale-badge{background:#111;color:#fff;box-shadow:0 3px 8px #0003}
+body.marketplace-page .product-meta .is-discounted .price-current{color:#111}
+.chat-panel{border-color:#d8d1ca;box-shadow:0 14px 36px #0003}
+.chat-header{justify-content:flex-start;gap:9px;background:#111;border-bottom:3px solid #f3a847}
+.chat-avatar{
+  display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;
+  background:#f3a847;color:#211c19;font:700 21px 'Playfair Display',Georgia,serif
+}
+.chat-close{margin-left:auto;line-height:1;padding:4px 7px;border-radius:6px}
+.chat-close:hover,.chat-close:focus-visible{background:#303030}
+.chat-messages{background:#f7f6f4;padding:12px;gap:9px}
+.chat-bubble.bot{border-radius:12px 12px 12px 3px}
+.chat-bubble.user{border-radius:12px 12px 3px 12px;background:#222}
+.chat-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+.chat-options button,.chat-link{
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:35px;
+  border:1px solid #d8d1ca;border-radius:8px;background:#fff;color:#211c19;
+  padding:7px 8px;font:700 12px/1.3 'DM Sans',Arial,sans-serif;text-decoration:none;cursor:pointer
+}
+.chat-options button:hover,.chat-options button:focus-visible,.chat-link:hover,.chat-link:focus-visible{
+  background:#f3a847;border-color:#df8f25;color:#211c19
+}
+.chat-link{width:100%}
+.account-tab-nav{
+  display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;padding-bottom:14px;
+  border-bottom:1px solid #e8e2dc
+}
+.account-tab-nav button{
+  border:1px solid #d8d1ca;border-radius:7px;background:#fff;color:#28231f;
+  padding:10px 15px;font:700 13px/1.3 'DM Sans',Arial,sans-serif;cursor:pointer
+}
+.account-tab-nav button:hover{border-color:#df8f25}
+.account-tab-nav button.active{background:#111;color:#fff;border-color:#111;box-shadow:inset 0 -3px #f3a847}
+.account-tab-nav button:focus-visible,.account-tab-panel:focus-visible{outline:2px solid #df8f25;outline-offset:2px}
+.account-tab-panel{padding:22px 0;min-height:160px}
+.account-tab-panel>h2{margin:6px 0 12px}
+.account-tab-panel>p{color:#766d65;line-height:1.7;max-width:620px}
+.account-tab-panel .purchase-heading{margin:0 0 18px}
+.account-tab-panel .account-form{max-width:560px}
+@media(max-width:600px){
+  .account-tab-nav{gap:6px}
+  .account-tab-nav button{padding:9px 10px;font-size:12px}
+}
+/* Selection uses color and hover feedback without underlines. */
+body.marketplace-page .product-view-link:hover,
+body.marketplace-page .product-details-link:hover,
+body.account-page .account-text-button,
+body.account-page .account-text-button:hover,
+body.account-page .account-switch button,
+body.account-page .account-switch button:hover{
+  text-decoration:none
+}
+body.account-page .account-tabs,
+body.marketplace-page .checkout-auth .checkout-auth-tabs{border-bottom:0}
+body.account-page .account-tabs button,
+body.marketplace-page .checkout-auth .checkout-auth-tabs button{
+  border:0;border-radius:6px;text-decoration:none
+}
+body.account-page .account-tabs button.active,
+body.marketplace-page .checkout-auth .checkout-auth-tabs button.active{
+  background:#fff0e6;color:#211c19
+}
+.account-tab-nav button.active{box-shadow:none}
+body.account-page .account-tab-nav,
+body.account-page .account-category-nav{
+  border-bottom:0;box-shadow:none
+}
+body.account-page .account-tab-nav button,
+body.account-page .account-tab-nav button.active,
+body.account-page .account-category-nav .chip{
+  text-decoration:none
+}

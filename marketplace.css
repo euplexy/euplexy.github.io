@@ -1,0 +1,119 @@
+/* Euplexy marketplace styling: familiar shopping patterns with the brand's warm palette. */
+body.marketplace-page{--market-orange:#f3a847;--market-orange-dark:#df8f25;--market-ink:#211c19;--market-muted:#77716a;--market-line:#e8e2dc;background:#f5f5f5;color:var(--market-ink)}
+body.marketplace-page .announcement{background:#111111;color:#fff8f2}
+body.marketplace-page .site-header{position:sticky;top:0;z-index:80;width:100%;height:78px;padding:0 max(24px,calc((100vw - 1440px)/2));background:#fff;border-bottom:1px solid #e5e1dc;box-shadow:0 3px 14px #211c190b}
+body.marketplace-page .site-header .brand{background-size:140% auto}
+body.marketplace-page .header-right{flex:1;min-width:0;justify-content:flex-end;gap:16px}
+body.marketplace-page .nav-links{align-items:center;gap:22px}
+body.marketplace-page .nav-links>a,body.marketplace-page .nav-dropdown>a{color:#443b34;font-size:10px;font-weight:700;letter-spacing:.09em}
+body.marketplace-page .nav-links>a:hover,body.marketplace-page .nav-dropdown>a:hover{color:var(--market-orange-dark)}
+body.marketplace-page .store-location{font-weight:600;color:#75685e}
+body.marketplace-page .market-search{display:flex;flex:1;min-width:180px;max-width:560px;height:42px;border:2px solid #f3a847;border-radius:7px;overflow:hidden;background:#fff;box-shadow:0 2px 8px #11111110}
+body.marketplace-page .market-search .search-box{flex:1;min-width:0;height:auto;border:0;border-radius:0;background:#fff;padding:0 12px}
+body.marketplace-page .market-search .search-box input{width:100%;min-width:0;font-size:13px}
+body.marketplace-page .market-search>button{flex:0 0 78px;border:0;background:#f3a847;color:#24211e;font-size:12px;font-weight:800;transition:background .2s}
+body.marketplace-page .market-search>button:hover{background:#e99528}
+body.marketplace-page .header-actions{flex:1;min-width:0;justify-content:flex-end;gap:10px}
+body.marketplace-page .icon-button{flex:0 0 42px;border-radius:6px;background:#f6f6f6}
+body.marketplace-page .overlay{z-index:200}
+body.marketplace-page.cart-open{overflow:hidden}
+body.marketplace-page .market-about-top{color:#443b34;font-size:10px;font-weight:700;letter-spacing:.09em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+body.marketplace-page .market-about-top:hover{color:var(--market-orange-dark)}
+body.marketplace-page .market-category-nav{position:sticky;top:78px;z-index:70;display:flex;align-items:center;gap:20px;padding:0 14px;background:#111111;border-bottom:1px solid #171717;box-shadow:0 4px 14px #11111120}
+body.marketplace-page .market-category-nav .category-list{flex:1;max-width:1440px;margin:0 auto;gap:10px;padding:12px 0}
+body.marketplace-page .market-category-nav .category-list .chip{flex:0 0 auto;border:1px solid #414141;border-radius:5px;background:transparent;color:#f5f5f5;padding:12px 18px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
+body.marketplace-page .market-category-nav .category-list .chip:hover{transform:translateY(-2px);border-color:#f3a847;background:#2b2b2b;color:#fff}
+body.marketplace-page .market-category-nav .category-list .chip.active{border-color:#f3a847;background:#f3a847;color:#211d1b;box-shadow:0 4px 10px #f3a84736}
+body.marketplace-page #shop{width:min(1440px,calc(100% - 48px));padding:24px 0 60px}
+body.marketplace-page .filters{position:sticky;top:78px;z-index:20;display:flex;align-items:center;gap:18px;margin:0 0 20px;padding:10px 15px;background:#111111;border:1px solid #171717;border-radius:0;box-shadow:0 4px 15px #211c1918}
+body.marketplace-page .category-list{flex:1;flex-wrap:nowrap;gap:7px;overflow-x:auto;scrollbar-width:none}
+body.marketplace-page .category-list::-webkit-scrollbar{display:none}
+body.marketplace-page .category-list .chip{flex:0 0 auto;border:1px solid #414141;border-radius:4px;background:transparent;color:#f5f5f5;padding:10px 13px;font-size:9px;font-weight:700;letter-spacing:.07em;transition:background .2s,color .2s,border-color .2s,transform .2s}
+body.marketplace-page .category-list .chip:hover{transform:translateY(-2px);border-color:#f3a847;background:#2b2b2b;color:#fff}
+body.marketplace-page .category-list .chip.active{border-color:#f3a847;background:#f3a847;color:#211d1b;box-shadow:0 4px 10px #f3a84736}
+body.marketplace-page .search-box{flex:0 0 min(330px,30vw);height:42px;gap:10px;border:1px solid #d8d1ca;border-radius:6px;background:#fff;padding:0 12px;transition:border-color .2s,box-shadow .2s}
+body.marketplace-page .search-box:focus-within{border-color:var(--market-orange);box-shadow:0 0 0 3px #e883451e}
+body.marketplace-page .search-box span{font-size:20px;color:#76685c}
+body.marketplace-page .search-box input{width:100%;font-size:12px}
+body.marketplace-page .category-section{margin:0;padding:0;border:0}
+body.marketplace-page .category-section+.category-section{margin-top:24px;padding-top:24px;border-top:1px solid #e5dfd9}
+body.marketplace-page .category-section.all-products{margin:0;padding:0}
+body.marketplace-page .product-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+body.marketplace-page .product-card{overflow:hidden;border:1px solid #ebe7e2;border-radius:9px;background:#fff;filter:none;animation:market-card-in .48s both;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+body.marketplace-page .product-card:hover{z-index:2;transform:perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-5px);border-color:#e9c9b3;box-shadow:0 15px 30px #30241b18;filter:none}
+body.marketplace-page .product-art{aspect-ratio:1/1;background:#f7f6f4;overflow:hidden}
+body.marketplace-page .product-art img{transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .4s}
+body.marketplace-page .product-card:hover .product-art img{transform:scale(1.075);filter:saturate(1.06)}
+body.marketplace-page .badge{border-radius:3px;background:#fff;color:#6b5545;box-shadow:0 2px 7px #211c1910;font-weight:700}
+body.marketplace-page .sale-badge{border-radius:4px;background:#d94b35;color:#fff}
+body.marketplace-page .favorite{box-shadow:0 3px 9px #211c1914;transition:transform .2s,color .2s}
+body.marketplace-page .favorite:hover{transform:scale(1.14);color:#d94b35}
+body.marketplace-page .quick-add{left:9px;right:9px;bottom:9px;border-radius:5px;background:var(--market-orange);color:white;box-shadow:0 4px 12px #b95d292e;opacity:1;transform:translateY(0);transition:background .18s,transform .18s,box-shadow .18s}
+body.marketplace-page .quick-add:hover{background:var(--market-orange-dark);box-shadow:0 7px 15px #b95d2940;transform:translateY(-2px)}
+body.marketplace-page .product-meta{min-height:84px;padding:13px 12px 14px;gap:8px}
+body.marketplace-page .product-meta h3{font-size:12px;line-height:1.45;font-weight:600;color:#322c27}
+body.marketplace-page .product-meta span{font-size:10px;color:#81786f}
+body.marketplace-page .product-meta .price{color:#a84f21;font-size:12px;font-weight:800}
+body.marketplace-page .price-old{color:#928a82}
+body.marketplace-page .subcategory-list{margin:12px 0 18px}
+body.marketplace-page .subcategory-chip{border-radius:20px;background:#fff;font-weight:600}
+body.marketplace-page .subcategory-chip:hover,body.marketplace-page .subcategory-chip.active{background:#fff0e6;border-color:#e9b28f;color:#a9582d}
+body.marketplace-page .empty-results{margin:20px 0;padding:22px;background:#fff;border-radius:8px}
+@keyframes market-card-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+body.marketplace-page .market-account-top{color:#42372f;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+body.marketplace-page .market-account-top:hover{color:#b65b25}
+body.marketplace-page .header-right{justify-content:flex-start;gap:22px}
+body.marketplace-page .header-actions{flex:1 1 auto;justify-content:flex-end}
+body.marketplace-page .market-search{flex:1 1 auto;max-width:none}
+body.marketplace-page .backend-status{margin:18px 0;padding:14px 16px;border:1px solid #edd1a8;border-radius:6px;background:#fff9ef;color:#66451d;font-size:13px;line-height:1.5}
+body.account-page .account-main{width:min(940px,calc(100% - 36px));margin:48px auto 84px;min-height:55vh}
+body.account-page .account-card,body.account-page .account-dashboard{padding:clamp(24px,5vw,48px);border:1px solid #e9e1d9;border-radius:12px;background:#fff;box-shadow:0 16px 42px #30241b0d}
+body.account-page .account-card{max-width:600px;margin:0 auto}
+body.account-page .account-card>p,body.account-page .account-welcome p{color:#766d65;line-height:1.7}
+body.account-page .account-tabs{display:flex;gap:8px;margin:24px 0 18px;border-bottom:1px solid #e9e1d9}
+body.account-page .account-tabs button{padding:12px 16px;border:0;border-bottom:2px solid transparent;background:none;color:#71685f;font:inherit;cursor:pointer}
+body.account-page .account-tabs button.active{border-color:#f3a847;color:#241f1b;font-weight:700}
+body.account-page .account-form{display:grid;gap:15px}
+body.account-page .account-form label,body.marketplace-page .checkout-auth-form label{display:grid;gap:7px;color:#4f463e;font-size:12px;font-weight:650}
+body.account-page .account-form input,body.marketplace-page .checkout-auth-form input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #ded6ce;border-radius:5px;background:#fff;color:#28231f;font:inherit}
+body.account-page .account-form input:focus,body.marketplace-page .checkout-auth-form input:focus{outline:2px solid #f3a847;outline-offset:1px}
+body.account-page .account-submit,body.account-page .account-signout,body.marketplace-page .account-shop-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border:0;border-radius:5px;background:#f3a847;color:#211d1b;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}
+body.account-page .account-submit:hover,body.account-page .account-signout:hover,body.marketplace-page .account-shop-button:hover{background:#e98e2f}
+body.account-page .account-text-button{justify-self:start;padding:5px 0;border:0;background:none;color:#9b5427;font:inherit;text-decoration:underline;cursor:pointer}
+body.account-page .account-help,body.account-page .account-static-note{color:#766d65;font-size:12px;line-height:1.65}
+body.account-page .account-static-note{margin:20px auto 0;text-align:center}
+body.account-page .account-notice,body.marketplace-page .auth-notice{margin:14px 0;padding:12px 14px;border:1px solid #eed3b4;border-radius:5px;background:#fff8ed;color:#69451f;font-size:13px;line-height:1.5}
+body.account-page .recovery-code-notice,body.marketplace-page .recovery-code-notice{display:grid;gap:7px;margin:16px 0;padding:16px;border:1px solid #efcf9d;border-radius:7px;background:#fff8e9;color:#54412c}
+body.account-page .recovery-code-notice span,body.marketplace-page .recovery-code-notice span{font-family:ui-monospace,monospace;font-size:18px;font-weight:800;letter-spacing:.08em;overflow-wrap:anywhere}
+body.account-page .recovery-code-notice small{color:#766d65}
+body.account-page .account-welcome,body.account-page .purchase-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}
+body.account-page .account-welcome{padding-bottom:24px;border-bottom:1px solid #e9e1d9}
+body.account-page .purchase-heading{margin:32px 0 18px}
+body.account-page .purchase-heading h2{margin:4px 0}
+body.account-page .purchase-list{display:grid;gap:14px}
+body.account-page .purchase-card{padding:18px;border:1px solid #e9e1d9;border-radius:8px;background:#fffdfa}
+body.account-page .purchase-card>header,body.account-page .purchase-card>footer,body.account-page .purchase-card li{display:flex;align-items:center;justify-content:space-between;gap:16px}
+body.account-page .purchase-card>header{padding-bottom:14px;border-bottom:1px solid #eee8e2}
+body.account-page .purchase-card>header>div{display:grid;gap:4px}
+body.account-page .purchase-card>header span,body.account-page .purchase-card li{color:#756b62;font-size:12px}
+body.account-page .purchase-card .purchase-status{padding:6px 9px;border-radius:20px;background:#edf4ea;color:#456340;font-size:11px;font-weight:700}
+body.account-page .purchase-card ul{display:grid;gap:10px;margin:14px 0;padding:0;list-style:none}
+body.account-page .purchase-card>footer{padding-top:12px;border-top:1px solid #eee8e2;color:#4f463e;font-size:13px}
+body.account-page .account-empty{padding:42px 16px;text-align:center;color:#766d65}
+body.account-page .account-empty h3{color:#302923}
+body.marketplace-page .checkout-auth{padding:8px 0}
+body.marketplace-page .checkout-auth>p{color:#766d65;font-size:13px;line-height:1.6}
+body.marketplace-page .checkout-auth .checkout-auth-tabs{display:flex;gap:8px;margin:18px 0;border-bottom:1px solid #e9e1d9}
+body.marketplace-page .checkout-auth .checkout-auth-tabs button{padding:10px 12px;border:0;border-bottom:2px solid transparent;background:none;color:#71685f;font:inherit;cursor:pointer}
+body.marketplace-page .checkout-auth .checkout-auth-tabs button.active{border-color:#f3a847;color:#241f1b;font-weight:700}
+body.marketplace-page .checkout-auth-form{display:grid;gap:13px}
+body.marketplace-page .checkout-auth-links{display:flex;align-items:center;justify-content:space-between;gap:12px}
+body.marketplace-page .checkout-auth-links a,body.marketplace-page .account-shop-link{color:#9b5427;font-size:12px}
+body.marketplace-page .account-shop-link{display:inline-block;margin-top:16px}
+body.marketplace-page .account-local-note{font-size:11px!important}
+@media(max-width:800px){body.marketplace-page .market-account-top{font-size:9px}body.account-page .account-main{width:calc(100% - 24px);margin:24px auto 56px}body.account-page .account-card,body.account-page .account-dashboard{padding:22px 18px}body.account-page .account-welcome,body.account-page .purchase-heading{align-items:flex-start;flex-direction:column}body.account-page .purchase-card>header,body.account-page .purchase-card li,body.account-page .purchase-card>footer{align-items:flex-start}body.account-page .purchase-card li{flex-direction:column;gap:3px}}
+@media(max-width:1100px){body.marketplace-page .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}body.marketplace-page .store-location{display:none}body.marketplace-page .nav-dropdown{display:none}body.marketplace-page .nav-links{display:flex;flex:0 0 auto;gap:10px}}
+@media(max-width:800px){body.marketplace-page .site-header{height:70px;padding-inline:14px}body.marketplace-page .market-category-nav{top:70px;gap:6px;padding:0 10px}body.marketplace-page .market-category-nav .category-list{overflow-x:auto;gap:7px;padding:8px 0}body.marketplace-page .market-category-nav .category-list .chip{padding:10px 12px;font-size:9px}body.marketplace-page .header-right{gap:7px}body.marketplace-page #shop{width:calc(100% - 28px);padding-top:12px}body.marketplace-page .product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}body.marketplace-page .quick-add{font-size:8px;padding:10px 5px}body.marketplace-page .product-meta{display:block;min-height:82px;padding:10px 9px}body.marketplace-page .product-meta .price{display:block;margin-top:7px}body.marketplace-page .market-search>button{flex-basis:56px}}
+@media(max-width:520px){body.marketplace-page .site-header .brand{width:92px;height:42px;background-size:150% auto}body.marketplace-page .header-actions{gap:4px}body.marketplace-page .market-search{height:38px;min-width:0}body.marketplace-page .market-search .search-box{padding-inline:7px}body.marketplace-page .market-search .search-box input{font-size:11px}body.marketplace-page .market-search>button{flex-basis:45px;font-size:10px}body.marketplace-page .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body.marketplace-page .product-art{aspect-ratio:.92}body.marketplace-page .product-meta h3{font-size:11px}body.marketplace-page .header-actions .icon-button{width:31px;flex-basis:31px}}
+@media(prefers-reduced-motion:reduce){body.marketplace-page *,body.marketplace-page *:before,body.marketplace-page *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.product-view-link,.product-details-link{border:0;background:none;padding:0;text-align:left;cursor:pointer}.product-view-link{font:inherit;font-weight:700;color:inherit;display:block;margin-bottom:5px}.product-view-link:hover,.product-details-link:hover{text-decoration:underline;color:#a85e2b}.product-details-link{grid-column:1/-1;justify-self:start;color:#815e4a;font-size:11px}.product-meta.has-view{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}.product-detail-dialog{width:min(920px,calc(100vw - 28px));max-width:none;max-height:calc(100vh - 32px);padding:0;border:1px solid #e4d9ce;background:#fffdfa;color:#211d1b;box-shadow:0 30px 100px #17171750;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);overflow:auto}.product-detail-dialog[open]{display:grid;animation:detail-in .22s ease-out}@keyframes detail-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}.product-detail-dialog::backdrop{background:#141414e0;backdrop-filter:blur(4px)}.product-detail-close{position:absolute;z-index:2;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:#fffdf9eF;font-size:26px;cursor:pointer}.product-detail-gallery{position:relative;min-height:420px;background:#f4f1ec;display:grid;place-items:center}.product-detail-gallery>img{width:100%;height:100%;max-height:580px;object-fit:contain}.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;border-radius:50%;width:40px;height:40px;background:#fffdf9e8;font-size:27px;cursor:pointer}.gallery-arrow.previous{left:14px}.gallery-arrow.next{right:14px}.gallery-counter{position:absolute;bottom:14px;right:16px;padding:6px 10px;border-radius:20px;background:#211d1bd9;color:white;font-size:11px}.product-detail-copy{padding:48px 34px;align-self:center}.product-detail-copy h2{font:500 clamp(28px,4vw,42px)/1.08 'Playfair Display',serif;margin:12px 0}.product-detail-copy .detail-tone{color:#81766d;font-size:13px}.detail-price{display:flex;align-items:center;gap:12px;margin:20px 0}.detail-price del{color:#9b9086}.detail-price strong{font-size:22px}.product-description{color:#5f554d;font-size:14px;line-height:1.8;white-space:pre-line;margin:18px 0 26px}.product-detail-copy .button{display:inline-flex;justify-content:center;min-width:180px}@media(max-width:680px){.product-detail-dialog{grid-template-columns:1fr}.product-detail-gallery{min-height:280px;height:42vh}.product-detail-copy{padding:28px 22px}.product-detail-copy h2{font-size:30px}}
