@@ -91,7 +91,7 @@
   }
   function mainMenu(){
     options([
-      ['Browse products',browse],['Track my order',async()=>{await trackOrder();back()}],
+      ['Order a product',startOrder],['Browse products',browse],['Track my order',async()=>{await trackOrder();back()}],
       ['Delivery',()=>{message('Euplexy serves Ghana. Enter your region and landmark or location at checkout for physical deliveries. Contact us for delivery timing and fees.');link('Contact on WhatsApp','https://wa.me/233509936719',true);back()}],
       ['Payments & vouchers',()=>{message('Sign in and continue to checkout. You can enter a voucher there. Payment instructions are shown after saving your order.');back()}],
       ['My account',()=>{message('Open My Account to sign in, create an account or reset your password.');link('Open My Account','account.html');back()}],
@@ -99,6 +99,77 @@
     ]);
   }
   function back(){options([['Main menu',mainMenu]])}
+  const pageSize=6;
+  let shopProducts=[];
+  function shopping(){return window.EuplexyShopping}
+  async function startOrder(){
+    const shop=shopping();
+    if(!shop){
+      message('Open the shop to choose a product with the assistant.');
+      link('Start an order in the shop',new URL('shop.html',document.baseURI).href+'?assistant=order');back();return;
+    }
+    message('Loading available products…');
+    try{
+      shopProducts=await shop.catalogue();
+      if(!shopProducts.length){message('There are no products available right now.');back();return}
+      orderSections();
+    }catch{message('I couldn’t load the catalogue. Please try again.');options([['Try again',startOrder],['Main menu',mainMenu]])}
+  }
+  function orderSections(){
+    message('Choose a section to order from.');
+    const sections=[...new Map(shopProducts.map(p=>[p.category,p.sectionLabel||p.category])).entries()];
+    options([['All products',()=>orderPage(null,0)],...sections.map(([key,label])=>[label,()=>orderPage(key,0)]),
+      ['Review cart',reviewCart],['Main menu',mainMenu]]);
+  }
+  function price(value){return 'GH₵ '+Number(value||0).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function orderPage(category,page){
+    const list=category?shopProducts.filter(p=>p.category===category):shopProducts;
+    const last=Math.max(0,Math.ceil(list.length/pageSize)-1),index=Math.min(page,last);
+    message('Choose a product · Page '+(index+1)+' of '+(last+1));
+    const choices=list.slice(index*pageSize,(index+1)*pageSize).map(p=>[
+      p.name+' · '+price(p.displayPrice),()=>chooseProduct(p,category,index)
+    ]);
+    if(index>0)choices.push(['Previous products',()=>orderPage(category,index-1)]);
+    if(index<last)choices.push(['More products',()=>orderPage(category,index+1)]);
+    choices.push(['Sections',orderSections],['Review cart',reviewCart]);options(choices);
+  }
+  function chooseProduct(product,category,page){
+    const colors=Array.isArray(product.colors)?product.colors:[];
+    if(colors.length){
+      message('Choose a color for '+product.name+'.');
+      options([...colors.map(color=>[color,()=>chooseQuantity(product,color,category,page)]),
+        ['Back to products',()=>orderPage(category,page)]]);return;
+    }
+    chooseQuantity(product,'',category,page);
+  }
+  function chooseQuantity(product,color,category,page){
+    message('How many '+product.name+' would you like?');
+    options([... [1,2,3,4,5,10,20].map(qty=>[String(qty),()=>confirmItem(product,color,qty,category,page)]),
+      ['Back to products',()=>orderPage(category,page)]]);
+  }
+  function confirmItem(product,color,quantity,category,page){
+    message(product.name+(color?' · '+color:'')+' × '+quantity+' · '+price(product.displayPrice*quantity));
+    options([['Add to cart',()=>{
+      if(!shopping()?.add(product.id,color,quantity)){
+        message('This item could not be added. Check the available color or the limit of 20 per item.');
+        options([['Choose quantity',()=>chooseQuantity(product,color,category,page)],['Review cart',reviewCart]]);return;
+      }
+      message('Added to your cart. What would you like to do next?');
+      options([['Checkout',openCheckout],['Review cart',reviewCart],['Add another product',orderSections],['Main menu',mainMenu]]);
+    }],['Back to products',()=>orderPage(category,page)]]);
+  }
+  function reviewCart(){
+    const rows=shopping()?.cart()||[];
+    if(!rows.length){message('Your cart is empty.');options([['Choose a product',startOrder],['Main menu',mainMenu]]);return}
+    message(rows.map(row=>row.name+(row.color?' · '+row.color:'')+' × '+row.quantity+' — '+price(row.price*row.quantity)).join('\n'));
+    message('Subtotal: '+price(rows.reduce((sum,row)=>sum+row.price*row.quantity,0)));
+    options([['Checkout',openCheckout],['Add another product',orderSections],['Main menu',mainMenu]]);
+  }
+  function openCheckout(){
+    if(!shopping()?.cart().length){reviewCart();return}
+    close();
+    if(!shopping().checkout()){open();reviewCart()}
+  }
   function browse(){
     message('Choose a section to explore.');
     const sections=[['All products','shop.html'],['Phones','phones.html'],['Phone accessories','accessories.html'],['Perfumes','perfumes.html'],['Fashion','fashion.html'],['Shoes','shoes.html'],['Services','services.html']];
@@ -124,4 +195,11 @@
   launcher.onclick=()=>panel.hidden?open():close();
   panel.querySelector('.chat-close').onclick=close;
   panel.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  document.addEventListener('DOMContentLoaded',()=>{
+    const url=new URL(location.href);
+    if(url.searchParams.get('assistant')==='order'&&shopping()){
+      url.searchParams.delete('assistant');history.replaceState(null,'',url);
+      open();startOrder();
+    }
+  });
 })();

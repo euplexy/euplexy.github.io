@@ -213,3 +213,12 @@ body.account-page .account-tab-nav button.active,
 body.account-page .account-category-nav .chip{
   text-decoration:none
 }
+.chat-bubble{white-space:pre-line}
+.chat-options button{min-width:0;overflow-wrap:anywhere;min-height:38px}
+.chat-options button:focus-visible,.chat-close:focus-visible,.chat-launcher:focus-visible{
+  outline:2px solid #a4542d;outline-offset:2px
+}
+@media(max-width:600px){
+  .chat-options button{min-height:40px;font-size:12px}
+  .chat-messages{overscroll-behavior:contain}
+}
