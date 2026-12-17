@@ -44,8 +44,7 @@
   const panel=document.createElement('section');panel.id='euplexy-chat';panel.className='chat-panel';panel.hidden=true;
   panel.setAttribute('aria-label','Euplexy Assistant');
   panel.innerHTML='<header class="chat-header"><span class="chat-avatar" aria-hidden="true">E</span><div><strong>Euplexy Assistant</strong><small>Shopping help · Automated replies</small></div><button type="button" class="chat-close" aria-label="Close chat">×</button></header><div class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>';
-  const accountNav=document.body.classList.contains('account-page')&&document.querySelector('.market-category-nav');
-  if(accountNav)accountNav.after(launcher,panel);else document.body.append(launcher,panel);
+  document.body.append(launcher,panel);
   const messages=panel.querySelector('.chat-messages');
   function scroll(){messages.scrollTop=messages.scrollHeight}
   function message(text,who='bot'){

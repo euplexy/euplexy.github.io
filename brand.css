@@ -17,8 +17,7 @@ html:has(body.product-detail-open){overflow:hidden;overscroll-behavior:none}
 @media(prefers-reduced-motion:no-preference){
   .social-link.snapchat,.social-link.whatsapp{animation:social-bounce 3.5s ease-in-out infinite}
   .social-link.whatsapp{animation-delay:1.75s}
-  .social-link span{animation:social-label-cycle 120s ease-in-out 3s infinite}
-  .social-link.whatsapp span{animation-delay:63s}
+  .social-link span{animation:social-label-cycle 120s steps(1,end) 3s infinite}
   .social-link:hover span,.social-link:focus-visible span{animation:none;max-width:90px;opacity:1;margin-right:8px;visibility:visible}
 }
 body.marketplace-page .quick-add,
