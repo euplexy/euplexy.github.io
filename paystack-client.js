@@ -19,7 +19,7 @@
     const amount=Math.round(Math.max(0,subtotal()-promoDiscount())*100);
     if(!Number.isSafeInteger(amount)||amount<=0)throw new Error('The cart has no amount to pay.');
     new window.PaystackPop().newTransaction({key:testPublicKey,email:currentCustomer.email,amount,currency:'GHS',
-      onSuccess:()=>notice('Paystack test completed. No store order was created or confirmed.'),
+      onSuccess:()=>purchaseThanks(null,true),
       onCancel:()=>notice('Test checkout cancelled.'),
       onError:()=>notice('Paystack test checkout could not be opened. Please try again.')});
   }
@@ -38,6 +38,21 @@
     if(retry){const b=document.createElement('button');b.type='button';b.textContent='Check payment again';b.onclick=()=>verifyReturn();box.append(b)}
     const close=document.createElement('button');close.type='button';close.textContent='Dismiss';
     close.onclick=()=>box.remove();box.append(close);
+  }
+  function purchaseThanks(orderNumber,test=false){
+    document.getElementById('purchase-thanks')?.remove();
+    const dialog=document.createElement('dialog');dialog.id='purchase-thanks';dialog.className='purchase-thanks';
+    dialog.setAttribute('aria-labelledby','purchase-thanks-title');
+    const mark=document.createElement('div');mark.className='purchase-thanks-mark';mark.textContent='✓';mark.setAttribute('aria-hidden','true');
+    const title=document.createElement('h2');title.id='purchase-thanks-title';title.textContent=test?'Test completed':'Thank you for your purchase';
+    const description=document.createElement('p');description.textContent=test?'Your Paystack test finished. No real order or charge was created.':
+      'Your payment is confirmed. Order '+orderNumber+' is ready to track in your account.';
+    const actions=document.createElement('div');actions.className='purchase-thanks-actions';
+    if(!test){const link=document.createElement('a');link.className='button';link.href=new URL('account.html',document.baseURI).href+'#track-orders';link.textContent='Track order';actions.append(link)}
+    const close=document.createElement('button');close.type='button';close.className='chip';close.textContent='Continue shopping';
+    close.onclick=()=>dialog.close();actions.append(close);dialog.append(mark,title,description,actions);
+    dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);
+    if(typeof dialog.showModal==='function')dialog.showModal();else{dialog.remove();notice(description.textContent)}
   }
   async function invoke(body){
     const {data,error}=await window.EuplexySupabase.client.functions.invoke('paystack',{body});
@@ -97,8 +112,8 @@
         clear();
         const clean=new URL(location.href);['payment','reference','trxref'].forEach(k=>clean.searchParams.delete(k));
         history.replaceState(null,'',clean);
-        notice(result.needs_review?'Payment received. Please contact Euplexy about this order.':
-          'Payment confirmed for order '+result.order_number+'. Track it in My Account.');
+        if(result.needs_review)notice('Payment received. Please contact Euplexy about this order.');
+        else purchaseThanks(result.order_number);
       }else notice('Payment is still '+(result.status||'pending')+'. Check again shortly or view My Account.',true);
     }catch{notice('We could not verify this payment yet. Check again before paying again.',true)}
     finally{verifying=false}

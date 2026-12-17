@@ -19,6 +19,16 @@
     const {data,error}=await client.auth.signInWithPassword({email:normalize(email),password});
     if(error)throw error;sessionUser=data.user;return publicUser(data.user);
   }
+  async function verifySignup({email,code}){
+    if(!/^[0-9]{6}$/.test(String(code||'').trim()))throw new Error('Enter the six-digit code from your email.');
+    const {data,error}=await client.auth.verifyOtp({email:normalize(email),token:String(code).trim(),type:'signup'});
+    if(error)throw error;sessionUser=data.user;return publicUser(data.user);
+  }
+  async function resendSignup(email){
+    const emailRedirectTo=new URL('account.html',window.location.href).href;
+    const {error}=await client.auth.resend({type:'signup',email:normalize(email),options:{emailRedirectTo}});
+    if(error)throw error;
+  }
   async function resetPassword({email}){
     const redirectTo=new URL('account.html',window.location.href).href;
     const {error}=await client.auth.resetPasswordForEmail(normalize(email),{redirectTo});
@@ -32,5 +42,11 @@
   async function current(){await ready;const {data,error}=await client.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')throw error;sessionUser=data.user||null;return publicUser(sessionUser)}
   async function signOut(){const {error}=await client.auth.signOut();if(error)throw error;sessionUser=null}
   async function purchaseHistory(userId){return window.EuplexySupabase.getCustomerOrders(userId)}
-  window.EuplexyAccounts={ready,register,login,resetPassword,updatePassword,current,signOut,purchaseHistory};
+  document.addEventListener('click',async event=>{
+    const button=event.target.closest('[data-resend-signup]');if(!button)return;
+    const form=button.closest('form'),status=form.querySelector('[data-signup-message]');button.disabled=true;
+    try{await resendSignup(form.elements.email.value);status.textContent='A new verification email was requested. Check your inbox and spam folder.'}
+    catch(error){status.textContent=error.message||'Could not resend the email.'}finally{button.disabled=false}
+  });
+  window.EuplexyAccounts={ready,register,login,verifySignup,resendSignup,resetPassword,updatePassword,current,signOut,purchaseHistory};
 })();

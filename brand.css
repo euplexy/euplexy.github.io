@@ -48,3 +48,28 @@ body.marketplace-page .quick-add:hover,.chat-launcher:hover,.chat-form button:ho
   body.marketplace-page .site-header{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
   .chat-launcher,.social-links{margin-bottom:env(safe-area-inset-bottom,0px)}
 }
+.purchase-thanks{
+  box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);
+  padding:clamp(22px,5vw,38px);border:1px solid #e3c3ae;border-radius:20px;
+  background:#fffaf5;color:#211d19;box-shadow:0 22px 80px #21150e38;text-align:center;
+}
+.purchase-thanks::backdrop{background:#17141199;backdrop-filter:blur(3px)}
+.purchase-thanks[open]{animation:thanks-in .24s ease-out}
+.purchase-thanks-mark{display:grid;place-items:center;margin:0 auto 16px;width:54px;height:54px;
+  border-radius:50%;background:#fcba8a;color:#211d19;font-size:28px;font-weight:700}
+.purchase-thanks h2{font-family:Georgia,serif;font-size:clamp(25px,5vw,34px);line-height:1.15;margin:0 0 12px}
+.purchase-thanks p{font-size:15px;line-height:1.55;overflow-wrap:anywhere;margin:0 0 22px}
+.purchase-thanks-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.purchase-thanks-actions>*{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@keyframes thanks-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid #a4542d;outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  :where(.account-submit,.admin-primary,.purchase-thanks-actions .button){transition:transform .16s ease,filter .16s ease}
+  :where(.account-submit,.admin-primary,.purchase-thanks-actions .button):hover{transform:translateY(-2px);filter:brightness(1.04)}
+}
+@media(max-width:520px){
+  .purchase-thanks-actions>*{width:100%}
+  .account-card,.account-dashboard,.admin-login-card{min-width:0;overflow-wrap:anywhere}
+  .checkout-auth-form input,.account-form input,.admin-login-card input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.purchase-thanks[open]{animation:none}}
