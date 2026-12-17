@@ -222,3 +222,37 @@ body.account-page .account-category-nav .chip{
   .chat-options button{min-height:40px;font-size:12px}
   .chat-messages{overscroll-behavior:contain}
 }
+.color-swatches{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button.color-swatch,.color-swatch{
+  display:inline-block;width:34px;height:34px;min-width:34px;padding:0;border-radius:50%;
+  border:1px solid #a6a09b;background:#ddd;box-shadow:inset 0 0 0 2px #ffffff50
+}
+button.color-swatch{cursor:pointer}
+button.color-swatch[aria-pressed=true]{outline:2px solid #211c19;outline-offset:3px}
+.color-swatch.unknown-color{background:repeating-linear-gradient(135deg,#aaa 0 5px,#eee 5px 10px)}
+.chat-options .chat-color-choice{min-height:42px;display:flex;align-items:center;justify-content:center}
+.chat-color-choice .color-swatch{width:27px;height:27px;min-width:27px}
+body.account-page .chat-launcher{
+  position:relative;inset:auto;margin:14px auto 0;display:flex;width:fit-content
+}
+body.account-page .chat-panel{
+  position:relative;inset:auto;margin:10px auto 16px;width:min(560px,calc(100% - 24px));
+  height:min(360px,60dvh);max-height:none;z-index:1;scroll-margin-top:180px
+}
+body.account-page .chat-panel[hidden]{display:none}
+body.account-page .market-account-top[aria-current=page]{color:#874b2b}
+body.account-page .market-search{margin:0}
+.address-field-wrap{position:relative;grid-column:1/-1;min-width:0}
+.address-suggestions{
+  position:absolute;top:100%;left:0;right:0;z-index:10;margin-top:3px;
+  max-height:min(245px,38dvh);overflow-y:auto;background:#fff;border:1px solid #d8d1ca;
+  border-radius:8px;box-shadow:0 8px 24px #211c1926
+}
+.address-suggestions[hidden]{display:none}
+.address-suggestions [role=option]{
+  display:block;width:100%;min-height:40px;text-align:left;border:0;border-bottom:1px solid #eee8e2;
+  padding:9px 12px;background:#fff;color:#211c19;font:inherit;cursor:pointer
+}
+.address-suggestions [role=option]:hover,.address-suggestions [aria-selected=true]{background:#fff0e6}
+.address-credit{padding:6px 12px;color:#76685e;font-size:10px}
+.address-credit a{color:inherit;text-decoration:underline}
