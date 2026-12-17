@@ -9,5 +9,5 @@ self.addEventListener('activate',event=>{
 });
 self.addEventListener('fetch',event=>{
   if(event.request.mode!=='navigate'||new URL(event.request.url).origin!==self.location.origin)return;
-  event.respondWith(fetch(event.request).catch(async()=>await caches.match(OFFLINE)||Response.error()));
+  event.respondWith(fetch(event.request,{cache:'no-cache'}).catch(async()=>await caches.match(OFFLINE)||Response.error()));
 });

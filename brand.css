@@ -1,4 +1,32 @@
 /* Euplexy mark color sampled from the supplied logo. */
+.euplexy-update-notice {
+  position: fixed;
+  z-index: 1000;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 12px 16px;
+  border: 1px solid #51443c;
+  border-radius: 12px;
+  background: #211c19;
+  color: #fff8f2;
+  box-shadow: 0 6px 24px #211c1933;
+  font: 600 14px/1.4 system-ui, sans-serif;
+}
+.euplexy-update-notice button {
+  border: 0;
+  border-radius: 8px;
+  background: #fcba8a;
+  color: #211c19;
+  padding: 9px 13px;
+  font: inherit;
+  cursor: pointer;
+}
 :root{--euplexy-peach:#fcba8a;--euplexy-peach-hover:#efa675;--euplexy-ink:#211c19}
 body.product-detail-open{
   position:fixed;top:var(--product-scroll-top,0);left:0;right:0;

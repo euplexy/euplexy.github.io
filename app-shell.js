@@ -1,7 +1,77 @@
 (()=>{
-  if('serviceWorker' in navigator){
-    window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),{once:true});
+  const build=document.querySelector('meta[name="euplexy-build"]')?.content;
+  let registration,hiddenAt=0,dirty=false,reloading=false,checking=false,pendingVersion='',banner;
+  const storageKey='euplexy-refresh-attempt';
+  function safeToRefresh(){
+    const url=new URL(location.href),hash=new URLSearchParams(url.hash.slice(1));
+    const authOrPayment=['code','token_hash','access_token','payment','reference','trxref','admin_signin']
+      .some(key=>url.searchParams.has(key)||hash.has(key));
+    return !dirty&&!authOrPayment&&!document.querySelector('#cart-overlay:not([hidden]), dialog[open]');
   }
+  function refresh(version){
+    if(reloading||!navigator.onLine||!safeToRefresh())return;
+    if(version){
+      try{
+        const previous=JSON.parse(sessionStorage.getItem(storageKey)||'null');
+        // Avoid repeated reloads if a CDN temporarily serves an older HTML page.
+        if(previous?.version===version&&Date.now()-previous.time<120000)return;
+        sessionStorage.setItem(storageKey,JSON.stringify({version,time:Date.now()}));
+      }catch{}
+    }
+    reloading=true;location.reload();
+  }
+  function showUpdate(){
+    if(banner)return;
+    banner=document.createElement('aside');banner.className='euplexy-update-notice';banner.setAttribute('role','status');
+    const text=document.createElement('span');text.textContent='An Euplexy update is available.';
+    const button=document.createElement('button');button.type='button';button.textContent='Refresh';
+    button.onclick=()=>{if(safeToRefresh())refresh(pendingVersion);else text.textContent='Finish your current activity before refreshing.'};
+    banner.append(text,button);document.body.append(banner);
+  }
+  async function checkVersion(resumed=false){
+    if(!build||checking||reloading||!navigator.onLine)return;
+    checking=true;
+    try{
+      const response=await fetch(new URL('version.json',document.baseURI),{cache:'no-store'});
+      if(!response.ok)return;
+      const {version}=await response.json();
+      if(typeof version!=='string')return;
+      if(version!==build){
+        pendingVersion=version;
+        if(safeToRefresh())refresh(version);
+        if(!reloading)showUpdate();
+      }else{
+        pendingVersion='';
+        if(banner){banner.remove();banner=null}
+        try{sessionStorage.removeItem(storageKey)}catch{}
+        if(resumed&&safeToRefresh())refresh();
+      }
+    }catch{}finally{checking=false}
+  }
+  document.addEventListener('input',event=>{
+    const field=event.target;
+    if(field instanceof Element&&field.matches('input:not([type="search"]), textarea, select, [contenteditable="true"]')&&
+      (field.closest('form')||field.closest('#admin-shell')))dirty=true;
+  });
+  document.addEventListener('reset',()=>{dirty=false});
+  function resume(){
+    if(document.visibilityState!=='visible')return;
+    const returning=hiddenAt>0;
+    hiddenAt=0;checkVersion(returning);
+    registration?.update().catch(()=>{});
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='hidden')hiddenAt=Date.now();else resume();
+  });
+  window.addEventListener('pagehide',()=>{hiddenAt=Date.now()});
+  window.addEventListener('pageshow',event=>{if(event.persisted)resume()});
+  window.addEventListener('online',()=>checkVersion());
+  if('serviceWorker' in navigator){
+    const register=()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+      .then(reg=>{registration=reg;return reg.update()}).catch(()=>{});
+    if(document.readyState==='complete')register();else window.addEventListener('load',register,{once:true});
+  }
+  if(build)checkVersion();
   if(document.body.classList.contains('admin-body'))return;
   const main=document.querySelector('main');if(!main)return;
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;

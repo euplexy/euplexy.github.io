@@ -5,6 +5,18 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+// Every published change gets a new version, including changes to HTML and scripts.
+const versionHash = createHash('sha256');
+const sourceFiles = (await fs.readdir(root, { withFileTypes: true }))
+  .filter(entry => entry.isFile() && /\.(?:html|css|js|mjs|webmanifest)$/.test(entry.name))
+  .map(entry => entry.name);
+const publicFiles = (await fs.readdir(path.join(root, 'public'), { recursive: true, withFileTypes: true }))
+  .filter(entry => entry.isFile())
+  .map(entry => path.relative(root, path.join(entry.parentPath || entry.path, entry.name)));
+for (const file of [...sourceFiles, ...publicFiles, 'ghana-places.json'].sort()) {
+  versionHash.update(file).update(readFileSync(path.join(root, file)));
+}
+const buildVersion = versionHash.digest('hex').slice(0, 16);
 const out = path.resolve(root, process.argv[2] || '_site');
 if (out === root || path.relative(root, out).startsWith('..')) throw new Error('Choose an output folder inside the project.');
 const rawBase = process.env.PAGES_BASE_PATH ?? '/euplexy-store';
@@ -57,7 +69,9 @@ const render = source => {
     '  <meta name="apple-mobile-web-app-title" content="Euplexy">\n' +
     '  <script src="app-shell.js?v=' + appRevision + '" defer></script>\n</head>');
   const installRevision = createHash('sha256').update(readFileSync(path.join(root, 'install-capture.js'))).digest('hex').slice(0, 12);
-  return html.replace(/<head>/i, '<head>\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">\n  <base href="' + base + '">\n  <script src="install-capture.js?v=' + installRevision + '"></script>');
+  html = html.replace(/((?:href|src)=")([a-zA-Z0-9_-]+\.(?:css|js))(?:\?v=[^"]*)?(")/g,
+    (_, prefix, file, suffix) => prefix + file + '?v=' + buildVersion + suffix);
+  return html.replace(/<head>/i, '<head>\n  <meta name="euplexy-build" content="' + buildVersion + '">\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">\n  <base href="' + base + '">\n  <script src="install-capture.js?v=' + buildVersion + '"></script>');
 };
 const redirect = target => '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' + target + '"><title>Opening Euplexy</title><script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash)</script></head><body><a href="' + target + '">Continue to Euplexy</a></body></html>';
 
@@ -74,8 +88,8 @@ await fs.copyFile(path.join(root, 'ghana-places.json'), path.join(out, 'ghana-pl
 const offline = await fs.readFile(path.join(root, 'offline.html'), 'utf8');
 await fs.writeFile(path.join(out, 'offline.html'), offline.replace('src="public/', 'src="' + base + 'public/').replace('href="./"', 'href="' + base + '"'));
 const worker = await fs.readFile(path.join(root, 'sw.js'), 'utf8');
-const workerRevision = createHash('sha256').update(worker + offline).update(readFileSync(path.join(root, 'public/euplexy-app-192.png'))).digest('hex').slice(0, 12);
-await fs.writeFile(path.join(out, 'sw.js'), worker.replace('__BUILD_REVISION__', workerRevision));
+await fs.writeFile(path.join(out, 'sw.js'), worker.replace('__BUILD_REVISION__', buildVersion));
+await fs.writeFile(path.join(out, 'version.json'), JSON.stringify({ version: buildVersion }));
 const shop = await fs.readFile(path.join(root, 'shop.html'), 'utf8');
 await fs.writeFile(path.join(out, 'index.html'), render(shop));
 for (const name of pages) {
