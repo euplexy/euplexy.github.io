@@ -1,6 +1,28 @@
 (()=>{
   const storageKey='euplexy-paystack-checkout-v1';
-  let busy=false, verifying=false, paymentMode='unknown';
+  let busy=false, verifying=false, paymentMode='unknown', popupLoad;
+  const testPublicKey='pk_test_4cd6c1a1a6a683684bbc8497a10442809e8e5c34';
+  function loadTestPopup(){
+    if(window.PaystackPop)return Promise.resolve();
+    if(popupLoad)return popupLoad;
+    popupLoad=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');script.src='https://js.paystack.co/v2/inline.js';
+      script.onload=()=>window.PaystackPop?resolve():reject(new Error('Paystack did not load.'));
+      script.onerror=()=>reject(new Error('Paystack could not load. Please refresh and retry.'));
+      document.head.append(script);
+    });
+    return popupLoad;
+  }
+  function openTestPopup(){
+    if(!currentCustomer?.email)throw new Error('Please sign in before testing checkout.');
+    if(!window.PaystackPop){loadTestPopup().catch(()=>{});throw new Error('Paystack is loading. Please tap again in a moment.')}
+    const amount=Math.round(Math.max(0,subtotal()-promoDiscount())*100);
+    if(!Number.isSafeInteger(amount)||amount<=0)throw new Error('The cart has no amount to pay.');
+    new window.PaystackPop().newTransaction({key:testPublicKey,email:currentCustomer.email,amount,currency:'GHS',
+      onSuccess:()=>notice('Paystack test completed. No store order was created or confirmed.'),
+      onCancel:()=>notice('Test checkout cancelled.'),
+      onError:()=>notice('Paystack test checkout could not be opened. Please try again.')});
+  }
   const read=()=>{try{return JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch{return null}};
   const write=value=>{try{sessionStorage.setItem(storageKey,JSON.stringify(value))}catch{}};
   const clear=()=>{try{sessionStorage.removeItem(storageKey)}catch{}};
@@ -22,11 +44,15 @@
     if(error){
       let message='Paystack is unavailable right now. Please try again or arrange payment with Euplexy.';
       try{const detail=await error.context?.json();if(detail?.error)message=detail.error}catch{}
-      throw new Error(message);
+      const failure=new Error(message);failure.status=error.context?.status;throw failure;
     }
     return data;
   }
   async function start(form){
+    if(paymentMode==='popup-test'){
+      try{openTestPopup()}catch(error){notice(error.message)}
+      return;
+    }
     if(busy)return;busy=true;
     const button=form.querySelector('[type=submit]');button.disabled=true;const original=button.innerHTML;button.textContent='Opening Paystack…';
     let message=form.querySelector('.paystack-error');
@@ -86,7 +112,7 @@
     const form=button.closest('form');if(form&&form.reportValidity())saveOrder(new FormData(form));
   });
   function showTestMode(){
-    if(paymentMode!=='test')return;
+    if(!['test','popup-test'].includes(paymentMode))return;
     const form=document.getElementById('checkout-form');
     if(!form||form.querySelector('.paystack-test-note'))return;
     const note=document.createElement('p');note.className='checkout-secure-note paystack-test-note';
@@ -96,7 +122,9 @@
   }
   document.addEventListener('DOMContentLoaded',()=>{
     verifyReturn();
-    invoke({action:'mode'}).then(result=>{paymentMode=result.mode;showTestMode()}).catch(()=>{});
+    invoke({action:'mode'}).then(result=>{paymentMode=result.mode;showTestMode()}).catch(error=>{
+      if(error.status===503){paymentMode='popup-test';loadTestPopup().catch(()=>{});showTestMode()}
+    });
     const observer=new MutationObserver(showTestMode);observer.observe(document.body,{childList:true,subtree:true});
   });
 })();

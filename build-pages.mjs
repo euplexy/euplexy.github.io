@@ -41,7 +41,7 @@ const render = source => {
   const hashes = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter(match => !/\bsrc\s*=/i.test(match[1]) && match[2].trim())
     .map(match => "'sha256-" + createHash('sha256').update(match[2].replace(/\r\n?/g, '\n')).digest('base64') + "'");
-  const policy = ["default-src 'self'", "script-src 'self' " + sdkUrl + ' ' + [...new Set(hashes)].join(' '), "script-src-attr 'none'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src 'self' https://fonts.gstatic.com data:", "img-src 'self' https: data: blob:", "connect-src 'self' https://dqxycplbpalxghendvmj.supabase.co wss://dqxycplbpalxghendvmj.supabase.co", "object-src 'none'", "base-uri 'self'", "form-action 'self'"].join('; ');
+  const policy = ["default-src 'self'", "script-src 'self' " + sdkUrl + ' https://js.paystack.co ' + [...new Set(hashes)].join(' '), "script-src-attr 'none'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src 'self' https://fonts.gstatic.com data:", "img-src 'self' https: data: blob:", "connect-src 'self' https://dqxycplbpalxghendvmj.supabase.co wss://dqxycplbpalxghendvmj.supabase.co https://*.paystack.co https://*.paystack.com", "frame-src 'self' https://*.paystack.co https://*.paystack.com", "object-src 'none'", "base-uri 'self'", "form-action 'self'"].join('; ');
   const mobileRevision = createHash('sha256').update(readFileSync(path.join(root, 'mobile.css'))).digest('hex').slice(0, 12);
   const brandRevision = createHash('sha256').update(readFileSync(path.join(root, 'brand.css'))).digest('hex').slice(0, 12);
   const appRevision = createHash('sha256').update(readFileSync(path.join(root, 'app-shell.js'))).digest('hex').slice(0, 12);
