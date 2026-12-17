@@ -7,7 +7,10 @@
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   if(standalone)return;
 
-  const area=document.createElement('aside');area.className='app-install';area.hidden=true;
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const mobile=ios||/Android|Mobile/i.test(navigator.userAgent);
+  if(!mobile)return;
+  const area=document.createElement('aside');area.className='app-install app-install-mobile';area.hidden=true;
   const button=document.createElement('button');button.type='button';button.textContent='Add Euplexy to home screen';
   const status=document.createElement('p');status.hidden=true;status.setAttribute('role','status');
   const help=document.createElement('div');help.className='install-help';help.hidden=true;
@@ -16,8 +19,6 @@
   const close=document.createElement('button');close.type='button';close.textContent='Got it';
   help.append(title,steps,close);area.append(button,status,help);main.after(area);
   const supportsWebInstall=typeof navigator.install==='function'&&window.isSecureContext;
-  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  const mobile=ios||/Android|Mobile/i.test(navigator.userAgent);
   function updateAvailability(){
     area.hidden=!(mobile||supportsWebInstall||window.euplexyInstallPrompt);
   }

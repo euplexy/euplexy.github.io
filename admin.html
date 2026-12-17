@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f1ec">
   <title>Store manager — Euplexy</title>
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="admin-extra.css"><link rel="stylesheet" href="order-progress.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="admin-extra.css?v=mobile-nav-1"><link rel="stylesheet" href="order-progress.css">
 </head>
 <body class="admin-body">
   <section class="admin-login-page" id="admin-auth">
@@ -12,7 +12,20 @@
     <form class="admin-login-card" id="admin-otp-verify" hidden><a class="login-wordmark" href="index.html">Euplexy</a><span class="admin-kicker">EMAIL VERIFICATION</span><h1>Enter your code</h1><p>We sent a 6-digit sign-in code to your admin email address.</p><label class="admin-field"><span>One-time code</span><input id="admin-otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" minlength="6" required></label><p class="auth-error" id="otp-error" hidden></p><button class="admin-primary login-submit" type="submit">Verify and sign in</button><div class="admin-login-links"><button type="button" id="resend-admin-code">Resend code</button><button type="button" id="back-to-admin-email">Back</button></div></form>
   </section>
   <div class="admin-shell" id="admin-shell" hidden>
-    <aside class="admin-sidebar"><a href="index.html" class="admin-wordmark">Euplexy<span>STORE MANAGER</span></a><nav class="admin-menu"><button class="selected" data-panel="dashboard"><span>◫</span> Overview</button><button data-panel="orders"><span>▤</span> Orders</button><button data-panel="progress"><span>⇢</span> Delivery progress</button><button data-panel="feedback"><span>✉</span> Feedback</button><button data-panel="customers"><span>◎</span> Customers</button><button data-panel="products"><span>▦</span> Products</button><button data-panel="promos"><span>%</span> Vouchers</button><button data-panel="content"><span>✎</span> Store content</button></nav><a href="index.html" class="admin-back">← <span>View storefront</span></a></aside>
+    <aside class="admin-sidebar">
+      <a href="index.html" class="admin-wordmark">Euplexy<span>STORE MANAGER</span></a>
+      <nav class="admin-menu" aria-label="Store manager">
+        <button type="button" class="selected" data-panel="dashboard" aria-current="page"><span aria-hidden="true">◫</span><b>Overview</b></button>
+        <button type="button" data-panel="orders"><span aria-hidden="true">▤</span><b>Orders</b></button>
+        <button type="button" data-panel="progress"><span aria-hidden="true">⇢</span><b>Delivery progress</b></button>
+        <button type="button" data-panel="feedback"><span aria-hidden="true">✉</span><b>Feedback</b></button>
+        <button type="button" data-panel="customers"><span aria-hidden="true">◎</span><b>Customers</b></button>
+        <button type="button" data-panel="products"><span aria-hidden="true">▦</span><b>Products</b></button>
+        <button type="button" data-panel="promos"><span aria-hidden="true">%</span><b>Vouchers</b></button>
+        <button type="button" data-panel="content"><span aria-hidden="true">✎</span><b>Store content</b></button>
+      </nav>
+      <a href="index.html" class="admin-back">← <span>View storefront</span></a>
+    </aside>
     <main class="admin-main">
       <header class="admin-top"><div><span class="admin-kicker">CLOUD STORE MANAGER</span><h1 id="page-heading">Overview</h1></div><div class="admin-top-actions"><span class="admin-status" id="save-status" aria-live="polite"></span><button type="button" class="admin-secondary" id="refresh-dashboard">Refresh data</button><button type="button" class="admin-secondary" id="admin-logout">Sign out</button></div></header>
       <div class="static-mode-notice"><strong>Euplexy account protection:</strong> admin and customer data is available only to verified accounts with the right access.</div>

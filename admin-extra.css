@@ -9,3 +9,36 @@
 
 .managed-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.managed-section-head>button{border:1px solid #ead1c0;background:#fff8f3;color:#8f4628;padding:6px 9px;font-size:10px}.managed-section-head>button:disabled{opacity:.45;cursor:not-allowed}.managed-subcategories span{display:inline-flex;align-items:center;gap:6px}.managed-subcategories span button{border:0;border-radius:50%;width:18px;height:18px;padding:0;background:#fff;color:#8f4628;font-size:15px;line-height:1}.managed-subcategories span button:hover,.managed-section-head>button:hover{background:#f3dfd0}
 .feedback-message{white-space:pre-wrap;overflow-wrap:anywhere;max-width:440px}
+
+.admin-menu button b{font-weight:600}
+.admin-menu button>span{flex:none;line-height:1}
+.admin-menu button:focus-visible,.admin-back:focus-visible{outline:2px solid #fcba8a;outline-offset:2px}
+@media(max-width:700px){
+  .admin-body .admin-shell{display:block}
+  .admin-body .admin-sidebar{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 10px;
+    align-items:center;position:static;height:auto;overflow:visible;
+    padding:14px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));
+  }
+  .admin-body .admin-wordmark{padding:0;align-self:center}
+  .admin-body .admin-back{
+    grid-column:2;grid-row:1;margin:0;border:1px solid #51443c;
+    border-radius:9px;padding:8px 10px;font-size:12px;gap:5px;min-height:38px;
+  }
+  .admin-body .admin-menu{
+    grid-column:1 / -1;grid-row:2;display:flex;gap:7px;
+    width:100%;max-width:none;min-width:0;overflow-x:auto;overflow-y:hidden;
+    padding:3px 2px 8px;scrollbar-width:thin;scrollbar-color:#806451 #302722;
+    scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+  }
+  .admin-body .admin-menu::-webkit-scrollbar{display:block;height:4px}
+  .admin-body .admin-menu::-webkit-scrollbar-thumb{background:#806451;border-radius:8px}
+  .admin-body .admin-menu button{
+    flex:0 0 auto;min-height:44px;padding:9px 13px;gap:8px;
+    border:1px solid #51443c;border-radius:10px;white-space:nowrap;
+    font-size:13px;scroll-snap-align:start;
+  }
+  .admin-body .admin-menu button>span{font-size:18px}
+  .admin-body .admin-menu button.selected{background:#fcba8a;border-color:#fcba8a;color:#211c19}
+  .admin-body .admin-main{width:100%;min-width:0}
+}
