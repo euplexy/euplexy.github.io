@@ -1,6 +1,6 @@
 (()=>{
   const storageKey='euplexy-paystack-checkout-v1';
-  let busy=false, verifying=false;
+  let busy=false, verifying=false, paymentMode='unknown';
   const read=()=>{try{return JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch{return null}};
   const write=value=>{try{sessionStorage.setItem(storageKey,JSON.stringify(value))}catch{}};
   const clear=()=>{try{sessionStorage.removeItem(storageKey)}catch{}};
@@ -62,6 +62,8 @@
       if(!await window.EuplexyAccounts.current()){notice('Sign in to the account used for this payment, then check it again.',true);return}
       const result=await invoke({action:'verify',reference});
       if(result.paid){
+        if(result.test){clear();const clean=new URL(location.href);['payment','reference','trxref'].forEach(k=>clean.searchParams.delete(k));
+          history.replaceState(null,'',clean);notice('Test payment verified. No real order or charge was created.');return}
         const saved=read();
         if(saved?.reference===reference&&saved.cartHash===await digest(cart)){
           cart=[];persist(CART_KEY,cart);activePromo=null;promoMessage='';renderCart();
@@ -83,5 +85,18 @@
     const button=event.target.closest('#manual-payment');if(!button)return;
     const form=button.closest('form');if(form&&form.reportValidity())saveOrder(new FormData(form));
   });
-  document.addEventListener('DOMContentLoaded',()=>{verifyReturn()});
+  function showTestMode(){
+    if(paymentMode!=='test')return;
+    const form=document.getElementById('checkout-form');
+    if(!form||form.querySelector('.paystack-test-note'))return;
+    const note=document.createElement('p');note.className='checkout-secure-note paystack-test-note';
+    note.setAttribute('role','status');note.textContent='Paystack test mode · No real charge or store order will be created.';
+    form.prepend(note);const button=form.querySelector('[type=submit]');
+    if(button)button.textContent='Test Paystack checkout →';
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    verifyReturn();
+    invoke({action:'mode'}).then(result=>{paymentMode=result.mode;showTestMode()}).catch(()=>{});
+    const observer=new MutationObserver(showTestMode);observer.observe(document.body,{childList:true,subtree:true});
+  });
 })();
