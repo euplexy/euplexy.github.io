@@ -13,6 +13,7 @@
 .admin-menu button b{font-weight:600}
 .admin-menu button>span{flex:none;line-height:1}
 .admin-menu button:focus-visible,.admin-back:focus-visible{outline:2px solid #fcba8a;outline-offset:2px}
+.admin-menu-toggle{display:none}
 @media(max-width:700px){
   .admin-body .admin-shell{display:block}
   .admin-body .admin-sidebar{
@@ -26,17 +27,22 @@
     border-radius:9px;padding:8px 10px;font-size:12px;gap:5px;min-height:38px;
   }
   .admin-body .admin-menu{
-    grid-column:1 / -1;grid-row:2;display:flex;gap:7px;
-    width:100%;max-width:none;min-width:0;overflow-x:auto;overflow-y:hidden;
-    padding:3px 2px 8px;scrollbar-width:thin;scrollbar-color:#806451 #302722;
-    scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+    grid-column:1 / -1;grid-row:3;display:none;gap:6px;
+    width:100%;max-width:none;min-width:0;overflow:visible;padding:0 0 4px;
   }
-  .admin-body .admin-menu::-webkit-scrollbar{display:block;height:4px}
-  .admin-body .admin-menu::-webkit-scrollbar-thumb{background:#806451;border-radius:8px}
+  .admin-body .admin-sidebar.is-menu-open .admin-menu{display:grid;grid-template-columns:1fr}
+  .admin-body .admin-menu-toggle{
+    grid-column:1 / -1;grid-row:2;display:flex;align-items:center;justify-content:space-between;
+    min-height:44px;padding:10px 13px;border:1px solid #665044;border-radius:10px;
+    background:#39332f;color:#fcba8a;font:600 14px/1.3 'DM Sans',Arial,sans-serif;text-align:left;
+  }
+  .admin-menu-toggle span{font-size:20px;line-height:1}
+  .admin-menu-toggle[aria-expanded="true"] span{transform:rotate(180deg)}
+  .admin-menu-toggle:focus-visible{outline:2px solid #fcba8a;outline-offset:2px}
   .admin-body .admin-menu button{
-    flex:0 0 auto;min-height:44px;padding:9px 13px;gap:8px;
+    width:100%;min-height:44px;padding:9px 13px;gap:12px;
     border:1px solid #51443c;border-radius:10px;white-space:nowrap;
-    font-size:13px;scroll-snap-align:start;
+    font-size:14px;
   }
   .admin-body .admin-menu button>span{font-size:18px}
   .admin-body .admin-menu button.selected{background:#fcba8a;border-color:#fcba8a;color:#211c19}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f1ec">
   <title>Store manager — Euplexy</title>
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="admin-extra.css?v=mobile-nav-1"><link rel="stylesheet" href="order-progress.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="admin-extra.css?v=mobile-nav-2"><link rel="stylesheet" href="order-progress.css">
 </head>
 <body class="admin-body">
   <section class="admin-login-page" id="admin-auth">
@@ -14,7 +14,8 @@
   <div class="admin-shell" id="admin-shell" hidden>
     <aside class="admin-sidebar">
       <a href="index.html" class="admin-wordmark">Euplexy<span>STORE MANAGER</span></a>
-      <nav class="admin-menu" aria-label="Store manager">
+      <button type="button" class="admin-menu-toggle" aria-expanded="false" aria-controls="admin-navigation">Admin menu <span aria-hidden="true">⌄</span></button>
+      <nav class="admin-menu" id="admin-navigation" aria-label="Store manager">
         <button type="button" class="selected" data-panel="dashboard" aria-current="page"><span aria-hidden="true">◫</span><b>Overview</b></button>
         <button type="button" data-panel="orders"><span aria-hidden="true">▤</span><b>Orders</b></button>
         <button type="button" data-panel="progress"><span aria-hidden="true">⇢</span><b>Delivery progress</b></button>
