@@ -1,14 +1,26 @@
 (()=>{
   let placesPromise,activeField,activeIndex=-1,choices=[];
+  // Frequently used neighbourhood names supplement the GeoNames locality export.
+  const neighbourhoods={
+    'Greater Accra':['Madina','Osu','Cantonments','Labone','East Legon','West Legon','North Legon','Dzorwulu','Roman Ridge','North Ridge','Airport Residential','Spintex','Adabraka','Kokomlemle','Nima','Kaneshie','Achimota','Haatso','Adenta','Tse Addo','Asylum Down','Accra New Town'],
+    'Ashanti':['Adum','Ahodwo','Asokwa','Manhyia','Suame','Bantama','Amakom','Asafo','Atonsu','New Tafo','Kotei','Kwadaso Estate','Ayigya','Kentinkrono','Gyenyase','Daban New Site']
+  };
   const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   function load(){
     if(!placesPromise)placesPromise=fetch(new URL('ghana-places.json',document.baseURI))
       .then(response=>{if(!response.ok)throw new Error('Location list unavailable');return response.json()})
-      .then(places=>places.map(place=>{
+      .then(places=>{
+        for(const [region,names] of Object.entries(neighbourhoods))for(const name of names){
+          const existing=places.find(p=>normalize(p.name)===normalize(name)&&p.region===region);
+          if(existing)existing.preferred=true;
+          else places.push({name,region,ascii:name,aliases:[],population:0,preferred:true});
+        }
+        return places.map(place=>{
         const name=normalize(place.name),region=normalize(place.region);
         return {place,name,full:name+' '+region+' ghana',alternatives:[normalize(place.ascii),...(place.aliases||[]).map(normalize)]};
-      }))
+        });
+      })
       .catch(error=>{placesPromise=null;throw error});
     return placesPromise;
   }
@@ -57,7 +69,7 @@
           terms.every(t=>full.includes(t))?3:alternatives.some(x=>x.includes(core))?4:99;
         if(rank<99)ranked.push({place,rank});
       }
-      ranked.sort((a,b)=>a.rank-b.rank||b.place.population-a.place.population||a.place.name.localeCompare(b.place.name));
+      ranked.sort((a,b)=>a.rank-b.rank||Number(!!b.place.preferred)-Number(!!a.place.preferred)||b.place.population-a.place.population||a.place.name.localeCompare(b.place.name));
       choices=ranked.slice(0,8).map(x=>x.place);box.replaceChildren();
       const list=document.createElement('div');list.id='ghana-address-listbox';list.setAttribute('role','listbox');list.setAttribute('aria-label','Ghana locations');
       choices.forEach((place,index)=>{

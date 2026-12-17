@@ -248,3 +248,89 @@ body.account-page .market-search{margin:0}
 .address-suggestions [role=option]:hover,.address-suggestions [aria-selected=true]{background:#fff0e6}
 .address-credit{padding:6px 12px;color:#76685e;font-size:10px}
 .address-credit a{color:inherit;text-decoration:underline}
+
+/* Touch reveals both labels together. A second tap opens the selected link. */
+.social-links.is-revealed .social-link span{
+  animation:none;max-width:90px;opacity:1;margin-right:8px;visibility:visible
+}
+/* Account and checkout surfaces */
+body.account-page{
+  background:radial-gradient(ellipse at 10% 18%,#fff0e5 0,transparent 38%),#f8f6f3;
+  font-family:'DM Sans',Arial,sans-serif
+}
+body.account-page .account-main{width:min(1000px,calc(100% - 32px));margin:clamp(24px,5vw,64px) auto 88px}
+body.account-page .account-card,body.account-page .account-dashboard{
+  background:#fffdfb;border:1px solid #e8d7c9;border-radius:22px;
+  box-shadow:0 18px 55px #6b432114;padding:clamp(22px,4.5vw,48px)
+}
+body.account-page .account-welcome{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  background:linear-gradient(120deg,#fff0e4,#fffaf6);border:1px solid #efd8c7;
+  border-radius:16px;padding:clamp(18px,3vw,30px);overflow-wrap:anywhere
+}
+body.account-page .account-card h1,body.account-page .account-welcome h1{
+  font-size:clamp(30px,5vw,54px);line-height:1.08;letter-spacing:-.035em;margin:12px 0
+}
+body.account-page .account-tab-nav{gap:8px;margin:22px 0 0}
+body.account-page .account-tab-nav button,body.account-page .account-signout{
+  border:1px solid #dfcfc2;background:transparent;color:#44352c;border-radius:10px;
+  padding:11px 15px;font-weight:700;min-height:42px
+}
+body.account-page .account-tab-nav button.active{
+  background:#ffe1ca;color:#33251c;border-color:#d99b72;box-shadow:none
+}
+body.account-page .account-tab-nav button:hover,body.account-page .account-signout:hover{background:#fff0e5}
+body.account-page .account-tab-panel{padding:26px 0 0}
+body.account-page .account-tab-panel h2{font-size:clamp(24px,3.4vw,38px);line-height:1.15;margin:9px 0}
+.account-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.account-quick-actions button{
+  display:grid;gap:5px;text-align:left;border:1px solid #ead7c8;background:#fff9f4;
+  border-radius:14px;padding:16px;color:#382b22;cursor:pointer;min-width:0
+}
+.account-quick-actions button:hover,.account-quick-actions button:focus-visible{background:#ffe6d3;border-color:#d99b72}
+.account-quick-actions span{font-size:13px;line-height:1.5;color:#6c5b4e}
+body.account-page .purchase-card{background:#fffdfb;border:1px solid #e8d7c9;border-radius:15px;padding:18px}
+body.account-page .purchase-card>footer{
+  background:transparent;border:1px solid #d8bda9;border-radius:10px;padding:10px 12px;
+  color:#36271d;margin-top:14px
+}
+body.account-page .purchase-card>footer strong{color:#36271d;font-size:16px;font-weight:750}
+body.marketplace-page .cart-drawer{
+  background:#fffaf6;color:#30251e;font-family:'DM Sans',Arial,sans-serif;
+  border-left:1px solid #ead5c5
+}
+.checkout-heading{padding:18px 0 12px;border-bottom:1px solid #ead7c8;margin-bottom:16px}
+.checkout-heading h3{font-size:clamp(28px,5vw,38px);line-height:1.12;letter-spacing:-.035em;margin:9px 0;color:#30231b}
+.checkout-heading .checkout-intro{font-size:13px;color:#725e50;margin:0}
+body.marketplace-page .checkout-form,body.marketplace-page .checkout-auth{
+  font:400 15px/1.55 'DM Sans',Arial,sans-serif;color:#382b23
+}
+body.marketplace-page .checkout-fields{gap:14px}
+body.marketplace-page .checkout-fields label,body.marketplace-page .checkout-auth-form label,
+body.marketplace-page .promo-entry>label{
+  font-size:13px;letter-spacing:0;text-transform:none;color:#514034;font-weight:700
+}
+body.marketplace-page .checkout-fields input,body.marketplace-page .checkout-fields select,
+body.marketplace-page .checkout-auth-form input,body.marketplace-page .promo-entry input{
+  font:400 16px/1.4 'DM Sans',Arial,sans-serif;min-height:46px;width:100%;
+  border:1px solid #decabb;border-radius:9px;background:#fffdfb;color:#30251e;padding:10px 12px
+}
+body.marketplace-page .checkout-fields input:focus,body.marketplace-page .checkout-fields select:focus,
+body.marketplace-page .checkout-auth-form input:focus{outline:2px solid #c78255;outline-offset:1px}
+body.marketplace-page .promo-entry>div{border-radius:9px;overflow:hidden;background:#fffdfb}
+body.marketplace-page .promo-entry input{border:0;min-width:0}
+body.marketplace-page .promo-entry button{background:#f5c29f;color:#30231b;font-size:13px}
+body.marketplace-page .order-summary{
+  border:1px solid #e1c9b7;border-radius:12px;padding:10px 13px;background:#fffdfb
+}
+body.marketplace-page .order-summary .summary-total{color:#33241a;font-size:17px}
+body.marketplace-page .pay-button,body.marketplace-page .checkout-auth-form .button{
+  background:#f3bc95;color:#30231b;border-radius:10px;min-height:48px;
+  font:700 15px/1.3 'DM Sans',Arial,sans-serif;letter-spacing:0;text-transform:none
+}
+body.marketplace-page .pay-button:hover,body.marketplace-page .checkout-auth-form .button:hover{background:#eaa87c}
+@media(max-width:600px){
+  .account-quick-actions{grid-template-columns:1fr}
+  body.account-page .account-welcome{align-items:flex-start;flex-direction:column}
+  body.account-page .purchase-card>footer{align-items:center;flex-direction:row}
+}

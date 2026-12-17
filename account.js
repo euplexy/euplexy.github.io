@@ -50,7 +50,9 @@
     });
     host.setAttribute('aria-labelledby','tab-'+key);
     if(key==='overview'){
-      host.innerHTML='<span class="eyebrow">Your account</span><h2 class="serif">Welcome to your Euplexy space</h2><p>Keep track of your deliveries, revisit your purchases or share feedback with our team. Choose a tab above to get started.</p>';return;
+      host.innerHTML='<span class="eyebrow">Your account</span><h2 class="serif">Welcome to your Euplexy space</h2><p>Your shopping activity, all in one place.</p><div class="account-quick-actions">'+
+        [['track-orders','Track orders','Follow your delivery progress.'],['purchase-history','Purchase history','Revisit your previous purchases.'],['private-feedback','Private feedback','Share a note with our team.']].map(([id,label,description])=>
+          '<button type="button" data-account-shortcut="'+id+'"><strong>'+label+'</strong><span>'+description+'</span></button>').join('')+'</div>';return;
     }
     if(key==='private-feedback'){host.innerHTML=feedbackPanel();return}
     host.innerHTML='<p role="status">Loading your orders…</p>';
@@ -73,6 +75,8 @@
     showTab(selectedTab());
   }
   app.addEventListener('click',event=>{
+    const shortcut=event.target.closest('[data-account-shortcut]');
+    if(shortcut){location.hash=shortcut.dataset.accountShortcut;return}
     const button=event.target.closest('[data-account-tab]');if(!button)return;
     const key=button.dataset.accountTab;
     if(location.hash.slice(1)===key)showTab(key);else location.hash=key;

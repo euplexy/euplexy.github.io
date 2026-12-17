@@ -33,6 +33,19 @@
       <span>WhatsApp</span>
     </a>`;
   document.body.append(links);
+  let revealTimer=0;
+  function hideLabels(){
+    clearTimeout(revealTimer);links.classList.remove('is-revealed');
+  }
+  links.querySelectorAll('a').forEach(link=>link.addEventListener('click',event=>{
+    if(event.pointerType==='mouse'||event.detail===0)return;
+    if(links.classList.contains('is-revealed'))return;
+    event.preventDefault();
+    links.classList.add('is-revealed');
+    clearTimeout(revealTimer);revealTimer=setTimeout(hideLabels,5000);
+  }));
+  document.addEventListener('pointerdown',event=>{if(!links.contains(event.target))hideLabels()});
+  links.addEventListener('keydown',event=>{if(event.key==='Escape')hideLabels()});
 })();
 
 (()=>{
