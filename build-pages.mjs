@@ -38,6 +38,8 @@ const render = source => {
     const revision = createHash('sha256').update(readFileSync(path.join(root, file))).digest('hex').slice(0, 12);
     return 'src="' + file + '?v=' + revision + '"';
   });
+  const extrasRevision = createHash('sha256').update(readFileSync(path.join(root, 'storefront-extras.css'))).digest('hex').slice(0, 12);
+  html = html.replaceAll('href="storefront-extras.css"', 'href="storefront-extras.css?v=' + extrasRevision + '"');
   const hashes = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter(match => !/\bsrc\s*=/i.test(match[1]) && match[2].trim())
     .map(match => "'sha256-" + createHash('sha256').update(match[2].replace(/\r\n?/g, '\n')).digest('base64') + "'");
