@@ -22,11 +22,11 @@ if (out === root || path.relative(root, out).startsWith('..')) throw new Error('
 const rawBase = process.env.PAGES_BASE_PATH ?? '/euplexy-store';
 const base = '/' + rawBase.split('/').filter(Boolean).join('/') + (rawBase.split('/').filter(Boolean).length ? '/' : '');
 if (!/^\/(?:[a-zA-Z0-9_.-]+\/)*$/.test(base)) throw new Error('Invalid Pages base path.');
-const pages = ['about','accessories','account','admin','fashion','other','perfumes','phones','services','shoes','shop'];
+const pages = ['about','accessories','account','admin','fashion','other','perfumes','phones','product','services','shoes','shop'];
 const routes = Object.fromEntries(['index', ...pages].map(name => [name + '.html', name === 'index' || name === 'shop' ? './' : name + '/']));
 const rewrite = source => source
   .replaceAll("new URL('account.html',window.location.href)", "new URL('account/',document.baseURI)")
-  .replace(/\b(?:index|about|accessories|account|admin|fashion|other|perfumes|phones|services|shoes|shop)\.html\b/g, match => routes[match]);
+  .replace(/\b(?:index|about|accessories|account|admin|fashion|other|perfumes|phones|product|services|shoes|shop)\.html\b/g, match => routes[match]);
 const sdkUrl = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1';
 const sdkIntegrity = 'sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ';
 const brandColors = {

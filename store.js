@@ -61,35 +61,75 @@ function card(p,i){
 }
 function renderProducts(){if(!$('category-sections'))return;renderCategories();const q=$('search').value.trim().toLowerCase();let total=0;if(category==='all'){const all=promotedFirst(products.filter(p=>`${p.name} ${p.tone||''} ${p.description||''} ${inferSubcategory(p)} ${sectionLabel(p.category)}`.toLowerCase().includes(q)));$('category-sections').innerHTML=`<section class="category-section all-products">${all.length?`<div class="product-grid">${all.map(card).join('')}</div>`:`<p class="category-empty">${q?'No matching items.':'No products available yet.'}</p>`}</section>`;$('empty-results').hidden=all.length>0||!q;bindTilt();return}$('category-sections').innerHTML=CATEGORIES.filter(c=>category===c.key).map(c=>{const group=products.filter(p=>p.category===c.key);const terms=[...new Set([...(SUBCATEGORIES[c.key]||[]),...group.map(inferSubcategory)])];const selected=subcategoryFilters[c.key]||'all';const items=group.filter(p=>(selected==='all'||inferSubcategory(p)===selected)&&`${p.name} ${p.tone||''} ${p.description||''} ${inferSubcategory(p)} ${c.label}`.toLowerCase().includes(q));total+=items.length;return `<section class="category-section" id="section-${c.key}"><div class="category-section-heading"><div><span class="eyebrow">${esc(c.label)}</span><h3 class="serif">${esc(c.label)}</h3></div><span>${items.length} ${items.length===1?'item':'items'}</span></div><div class="subcategory-list"><button class="subcategory-chip ${selected==='all'?'active':''}" data-filter="${c.key}" data-value="all">All ${esc(c.label)}</button>${terms.map(t=>`<button class="subcategory-chip ${selected===t?'active':''}" data-filter="${c.key}" data-value="${esc(t)}">${esc(t)}</button>`).join('')}</div>${items.length?`<div class="product-grid">${items.map(card).join('')}</div>`:`<p class="category-empty">${q?'No matching items.':'New finds coming soon.'}</p>`}</section>`}).join('');$('empty-results').hidden=total>0||!q;bindTilt()}
 function sectionLabel(key){return CATEGORIES.find(c=>c.key===key)?.label||key}
-let productPageScroll=0;
 function openProductDetails(id){
-  const p=products.find(x=>x.id===Number(id));if(!p)return;
-  let index=0,selected='';const images=Array.isArray(p.images)&&p.images.length?p.images:[p.image],colors=p.colors||[];
-  let dialog=document.getElementById('product-detail-dialog');
-  if(!dialog){
-    dialog=document.createElement('dialog');dialog.id='product-detail-dialog';dialog.className='product-detail-dialog';document.body.append(dialog);
-    dialog.addEventListener('close',()=>{
-      document.body.classList.remove('product-detail-open');
-      document.body.style.removeProperty('--product-scroll-top');
-      window.scrollTo({top:productPageScroll,behavior:'instant'});
-    });
-  }
-  const paint=()=>{
-    dialog.innerHTML=`<button class="product-detail-close" type="button" aria-label="Close details">×</button><div class="product-detail-gallery"><img src="${esc(images[index])}" alt="${esc(p.name)} photo ${index+1}">${images.length>1?`<button class="gallery-arrow previous" type="button" data-gallery="-1" aria-label="Previous image">‹</button><button class="gallery-arrow next" type="button" data-gallery="1" aria-label="Next image">›</button><span class="gallery-counter">${index+1} / ${images.length}</span>`:''}</div><div class="product-detail-copy"><span class="eyebrow">${esc(sectionLabel(p.category))} · ${esc(p.subcategory||'')}</span><h2>${esc(p.name)}</h2><p class="detail-tone">${esc(p.tone||'')}</p><div class="detail-price">${discountLabel(p)?`<del>${money(p.price)}</del>`:''}<strong>${money(effectivePrice(p))}</strong></div><p class="product-description">${esc(p.description||'Product details available on request.')}</p>${colors.length?`<div class="color-picker"><span>Choose a color</span><div class="color-swatches" role="group" aria-label="Available colors">${colors.map(c=>{const shade=window.EuplexyColors?.value(c);return `<button type="button" class="color-swatch ${shade?'':'unknown-color'}" data-color="${esc(c)}" aria-label="${esc(c)}" title="${esc(c)}" aria-pressed="${selected===c}" ${shade?'style="background-color:'+shade+'"':''}></button>`}).join('')}</div></div>`:'' }<button class="button" type="button" data-detail-add="${p.id}" ${colors.length&&!selected?'disabled':''}>Add to cart</button></div>`;
-    dialog.querySelector('.product-detail-close').onclick=()=>dialog.close();
-    dialog.querySelectorAll('[data-gallery]').forEach(b=>b.onclick=()=>{index=(index+Number(b.dataset.gallery)+images.length)%images.length;paint()});
-    dialog.querySelectorAll('[data-color]').forEach(button=>button.onclick=()=>{
-      selected=button.dataset.color;
-      dialog.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-      dialog.querySelector('[data-detail-add]').disabled=!selected;
-    });
-    dialog.querySelector('[data-detail-add]').onclick=()=>{dialog.close();addToCart(p.id,selected)};
-  };paint();if(!dialog.open){
-    productPageScroll=window.scrollY;
-    document.body.style.setProperty('--product-scroll-top',`-${productPageScroll}px`);
-    document.body.classList.add('product-detail-open');
-    dialog.showModal();
-  }dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+  if(!products.some(p=>p.id===Number(id)))return;
+  const url=new URL('product.html',document.baseURI);
+  url.searchParams.set('id',String(id));
+  window.location.assign(url.href);
+}
+function renderProductPage(){
+  const dialog=$('product-page-content');if(!dialog)return;
+  const id=Number(new URLSearchParams(location.search).get('id'));
+  const p=products.find(x=>x.id===id);
+  if(!p){dialog.innerHTML='<div class="product-not-found"><h1>Product unavailable</h1><p>This item could not be found.</p><a class="button" href="shop.html">Back to shop</a></div>';return}
+  const images=[...new Set((Array.isArray(p.images)&&p.images.length?p.images:[p.image]).filter(Boolean))];
+  const colors=Array.isArray(p.colors)?p.colors:[];
+  let index=0,selected='',quantity=1,zoomed=false;
+  const sale=discountLabel(p),price=effectivePrice(p),isService=p.category==='services';
+  dialog.innerHTML=`<div class="detail-shell">
+    <div class="detail-topbar"><div class="detail-breadcrumb"><span>Shop</span><span aria-hidden="true">›</span><span>${esc(sectionLabel(p.category))}</span>${p.subcategory?`<span aria-hidden="true">›</span><span>${esc(p.subcategory)}</span>`:''}</div><a class="detail-back-link" href="shop.html">← Back to shop</a></div>
+    <div class="detail-layout">
+      <section class="detail-media" aria-label="Product images">
+        <div class="product-detail-gallery"><button type="button" class="detail-image-zoom" aria-label="Enlarge product image" aria-pressed="false"><img src="${esc(images[0]||'')}" alt="${esc(p.name)} photo 1"></button>
+        ${sale?`<span class="detail-sale-badge">${esc(sale)}</span>`:''}
+        ${images.length>1?`<button class="gallery-arrow previous" type="button" data-gallery="-1" aria-label="Previous image">‹</button><button class="gallery-arrow next" type="button" data-gallery="1" aria-label="Next image">›</button><span class="gallery-counter" aria-live="polite"></span>`:''}</div>
+        ${images.length>1?`<div class="detail-thumbnails" role="group" aria-label="Choose product photo">${images.map((url,i)=>`<button type="button" data-thumb="${i}" aria-label="Show photo ${i+1}" aria-pressed="${i===0}"><img src="${esc(url)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+        <p class="detail-image-hint">Tap the image to enlarge</p>
+      </section>
+      <section class="product-detail-copy">
+        <span class="detail-kicker">Euplexy · ${esc(sectionLabel(p.category))}</span>
+        <h1 id="product-detail-title">${esc(p.name)}</h1>
+        ${p.tone?`<p class="detail-tone">${esc(p.tone)}</p>`:''}
+        <div class="detail-price">${sale?`<del>${money(p.price)}</del>`:''}<strong>${money(price)}</strong>${sale?`<span class="detail-discount">${esc(sale)}</span>`:''}</div>
+        ${colors.length?`<div class="color-picker detail-colors"><span>Colour <strong class="detail-selected-color">Choose a colour</strong></span><div class="color-swatches" role="group" aria-label="Available colours">${colors.map(c=>{const shade=window.EuplexyColors?.value(c);return `<button type="button" class="color-swatch ${shade?'':'unknown-color'}" data-color="${esc(c)}" aria-label="${esc(c)}" title="${esc(c)}" aria-pressed="false" ${shade?'style="background-color:'+shade+'"':''}></button>`}).join('')}</div></div>`:''}
+        <div class="detail-description"><h3>About this product</h3><p class="product-description">${esc(p.description||'Contact Euplexy for more information about this product.')}</p></div>
+      </section>
+      <aside class="detail-purchase" aria-label="Purchase options">
+        <div class="detail-purchase-price">${money(price)}</div>
+        <p class="detail-delivery">${isService?'Digital service · Details confirmed after ordering':'Delivery across Ghana'}</p>
+        <label class="detail-quantity">Quantity<select aria-label="Quantity">${Array.from({length:20},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></label>
+        <button class="detail-add" type="button" ${colors.length?'disabled':''}>Add to cart</button>
+        <button class="detail-buy" type="button" ${colors.length?'disabled':''}>Buy now</button>
+        <p class="detail-purchase-note">Prices in Ghana cedis · Secure checkout</p>
+      </aside>
+    </div></div>`;
+  const gallery=dialog.querySelector('.product-detail-gallery'),image=gallery.querySelector('img'),zoom=gallery.querySelector('.detail-image-zoom');
+  const showImage=i=>{
+    index=(i+images.length)%images.length;zoomed=false;zoom.classList.remove('is-zoomed');zoom.setAttribute('aria-pressed','false');zoom.setAttribute('aria-label','Enlarge product image');
+    image.src=images[index]||'';image.alt=p.name+' photo '+(index+1);
+    const counter=gallery.querySelector('.gallery-counter');if(counter)counter.textContent=(index+1)+' / '+images.length;
+    dialog.querySelectorAll('[data-thumb]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.thumb)===index)));
+  };
+  showImage(0);
+  zoom.onclick=()=>{zoomed=!zoomed;zoom.classList.toggle('is-zoomed',zoomed);zoom.setAttribute('aria-pressed',String(zoomed));zoom.setAttribute('aria-label',zoomed?'Reduce product image':'Enlarge product image')};
+  dialog.querySelectorAll('[data-gallery]').forEach(b=>b.onclick=()=>showImage(index+Number(b.dataset.gallery)));
+  dialog.querySelectorAll('[data-thumb]').forEach(b=>b.onclick=()=>showImage(Number(b.dataset.thumb)));
+  dialog.onkeydown=e=>{if(images.length>1&&['ArrowLeft','ArrowRight'].includes(e.key)&&e.target.closest('.detail-media')){e.preventDefault();showImage(index+(e.key==='ArrowLeft'?-1:1))}};
+  dialog.querySelectorAll('[data-color]').forEach(button=>button.onclick=()=>{
+    selected=button.dataset.color;
+    dialog.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    dialog.querySelector('.detail-selected-color').textContent=selected;
+    dialog.querySelectorAll('.detail-add,.detail-buy').forEach(b=>b.disabled=false);
+  });
+  dialog.querySelector('.detail-quantity select').onchange=e=>{quantity=Number(e.target.value)};
+  const purchase=checkout=>{
+    if(!addToCart(p.id,selected,quantity,false))return;
+    $('open-cart').click();
+    if(checkout){showCheckout=true;checkoutNotice='';completedOrder=null;renderCart()}
+  };
+  dialog.querySelector('.detail-add').onclick=()=>purchase(false);
+  dialog.querySelector('.detail-buy').onclick=()=>purchase(true);
+  document.title=p.name+' — Euplexy';
 }
 function bindTilt(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.product-card').forEach(el=>{el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect();el.style.setProperty('--tilt-x',`${-((e.clientY-r.top)/r.height-.5)*7}deg`);el.style.setProperty('--tilt-y',`${((e.clientX-r.left)/r.width-.5)*9}deg`)});el.addEventListener('pointerleave',()=>{el.style.setProperty('--tilt-x','0deg');el.style.setProperty('--tilt-y','0deg')})})}
 function addToCart(id,color='',quantity=1,openCart=true){
@@ -122,8 +162,12 @@ async function applyVoucher(){const form=$('checkout-form'),values=form?Object.f
 async function saveOrder(form){try{if(!currentCustomer?.id)throw new Error('Log in before placing an order.');const customer={name:String(form.get('name')).trim(),email:String(currentCustomer.email).trim(),phone:String(form.get('phone')).trim(),region:String(form.get('region')||''),address:String(form.get('address')||'')};const lines=cart.map(row=>{const p=products.find(x=>x.id===row.id);return{productId:p.id,name:p.name+(row.color?' · '+row.color:''),quantity:row.quantity,unitPrice:effectivePrice(p)}});const order=await window.EuplexySupabase.placeOrder({name:customer.name,phone:customer.phone,region:customer.region,address:customer.address,items:cart,voucherCode:activePromo?.code||''});const id=order.order_number,total=Number(order.total);const text=[`EUPLEXY ORDER ${id}`,...lines.map(x=>`${x.name} × ${x.quantity} — ${money(x.unitPrice*x.quantity)}`),`Total: ${money(total)}`,`Name: ${customer.name}`,`Email: ${customer.email}`,`Phone: ${customer.phone}`,customer.region?`Region: ${customer.region}`:'',customer.address?`Location: ${customer.address}`:''].filter(Boolean).join('\n');completedOrder={id,status:order.status,total,customer,items:lines,voucher:activePromo?.code||'',createdAt:new Date().toISOString(),whatsappUrl:`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`};cart=[];persist(CART_KEY,cart);activePromo=null;promoMessage='';showCheckout=false;checkoutNotice='';renderCart()}catch(error){alert(`Order could not be saved: ${error.message||'Please try again.'}`)}}if($('category-sections'))$('category-sections').addEventListener('click',e=>{const filter=e.target.closest('[data-filter]');if(filter){subcategoryFilters[filter.dataset.filter]=filter.dataset.value;renderProducts();return}const add=e.target.closest('[data-add]');if(add){addToCart(add.dataset.add);return}});
 if($('category-sections'))$('category-sections').addEventListener('click',e=>{const view=e.target.closest('[data-view]');if(view)openProductDetails(view.dataset.view)});
 if($('category-list'))$('category-list').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b){category=b.dataset.category;renderProducts()}});
-if($('search'))$('search').addEventListener('input',renderProducts);
-if($('search-submit'))$('search-submit').addEventListener('click',()=>{const results=$('category-sections');if(results)results.scrollIntoView({behavior:'smooth',block:'start'})});
+if($('search')&&$('product-page-content')){
+  const searchShop=()=>{const url=new URL('shop.html',document.baseURI);url.searchParams.set('q',$('search').value.trim());window.location.assign(url.href)};
+  $('search-submit').addEventListener('click',searchShop);
+  $('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchShop()}});
+}else if($('search'))$('search').addEventListener('input',renderProducts);
+if($('search-submit')&&!$('product-page-content'))$('search-submit').addEventListener('click',()=>{const results=$('category-sections');if(results)results.scrollIntoView({behavior:'smooth',block:'start'})});
 document.querySelectorAll('.nav-dropdown-toggle').forEach(button=>button.addEventListener('click',()=>{const menu=button.closest('.nav-dropdown'),open=menu.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open))}));
 $('open-cart').addEventListener('click',()=>{$('cart-overlay').hidden=false;document.body.classList.add('cart-open');showCheckout=false;completedOrder=null;renderCart()});
 $('close-cart').addEventListener('click',()=>{$('cart-overlay').hidden=true;document.body.classList.remove('cart-open')});
@@ -133,7 +177,7 @@ $('cart-content').addEventListener('submit',e=>{if(e.target.id==='checkout-auth-
 $('cart-content').addEventListener('input',e=>{if(e.target.id==='checkout-promo')promoMessage=''});
 const hero=document.querySelector('.hero-visual');if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();hero.style.setProperty('--tilt-x',`${-((e.clientY-r.top)/r.height-.5)*5}deg`);hero.style.setProperty('--tilt-y',`${((e.clientX-r.left)/r.width-.5)*8}deg`)});hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--tilt-x','0deg');hero.style.setProperty('--tilt-y','0deg')})}
 window.addEventListener('storage',e=>{if(e.key===PRODUCT_KEY){products=read(PRODUCT_KEY,DEFAULT_PRODUCTS);renderProducts()}if(e.key===SETTINGS_KEY){settings={...DEFAULT_SETTINGS,...read(SETTINGS_KEY,{})};applySections(settings.sections);renderSettings();renderProducts()}if(e.key===PROMO_KEY){promos=read(PROMO_KEY,[])}if(e.key===ORDER_KEY){orders=read(ORDER_KEY,[])}});
-async function connectStoreBackend(){try{await window.EuplexyAccounts.ready;currentCustomer=await window.EuplexyAccounts.current();const [cloudProducts,cloudSettings]=await Promise.all([window.EuplexySupabase.listProducts(),window.EuplexySupabase.getSettings()]);products=cloudProducts;promos=[];if(cloudSettings)settings={...DEFAULT_SETTINGS,...cloudSettings};applySections(settings.sections);renderSettings();renderProducts();renderCart()}catch(error){console.error('Euplexy store data could not be refreshed.',error);const host=$('category-sections');if(host){const note=document.createElement('p');note.className='backend-status';note.textContent='Products are temporarily unavailable. Please refresh the page to try again.';host.before(note)}}}
+async function connectStoreBackend(){try{await window.EuplexyAccounts.ready;currentCustomer=await window.EuplexyAccounts.current();const [cloudProducts,cloudSettings]=await Promise.all([window.EuplexySupabase.listProducts(),window.EuplexySupabase.getSettings()]);products=cloudProducts;renderProductPage();promos=[];if(cloudSettings)settings={...DEFAULT_SETTINGS,...cloudSettings};applySections(settings.sections);renderSettings();renderProducts();renderCart()}catch(error){console.error('Euplexy store data could not be refreshed.',error);if($('product-page-content'))$('product-page-content').innerHTML='<div class="product-not-found"><h1>Product details unavailable</h1><p>Please refresh to try again.</p><a class="button" href="shop.html">Back to shop</a></div>';const host=$('category-sections');if(host){const note=document.createElement('p');note.className='backend-status';note.textContent='Products are temporarily unavailable. Please refresh the page to try again.';host.before(note)}}}
 if($('search'))$('search').value=new URLSearchParams(location.search).get('q')?.slice(0,300)||'';
 renderSettings();renderProducts();renderCart();connectStoreBackend();
 const cartQuery=new URLSearchParams(location.search);
