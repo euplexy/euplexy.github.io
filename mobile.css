@@ -36,8 +36,9 @@
   body.marketplace-page .market-category-nav{top:110px;min-width:0}
   body.marketplace-page .market-category-nav .category-list{
     min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;
-    scrollbar-width:thin;scrollbar-color:#777 #111;padding:8px 0
+    scrollbar-width:none;padding:8px 0
   }
+  body.marketplace-page .market-category-nav .category-list::-webkit-scrollbar{display:none}
   body.marketplace-page .market-category-nav .category-list .chip{
     min-height:38px;padding:9px 13px;font-size:10px
   }
@@ -45,6 +46,10 @@
   body.marketplace-page .product-meta.has-view{min-width:0;gap:8px}
   body.marketplace-page .product-view-link{overflow-wrap:anywhere;line-height:1.35}
   body.marketplace-page .product-meta .price{white-space:normal}
+  body.marketplace-page .product-art .badge,
+  body.marketplace-page .product-art .sale-badge{
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  }
   body.marketplace-page .product-meta .price-current{font-size:15px}
   body.marketplace-page .quick-add{display:none}
   body.marketplace-page .mobile-add{
@@ -75,8 +80,18 @@
   .checkout-fields{grid-template-columns:minmax(0,1fr)}
   .checkout-form input,.checkout-form select,.checkout-form textarea,
   .checkout-auth-form input,.account-form input,.account-form textarea,.account-form select{font-size:16px!important;min-width:0}
+  body.marketplace-page .checkout-auth-links{flex-wrap:wrap;gap:8px}
+  body.marketplace-page .checkout-auth-links button{
+    border:0;background:transparent;color:#854714;padding:8px 0;
+    font-size:14px;text-decoration:none;text-align:left
+  }
+  .cart-line .qty button{width:32px;height:32px}
   .product-detail-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
   .product-detail-copy{min-width:0;overflow-wrap:anywhere}
+  .product-detail-gallery{overflow:hidden}
+  .product-detail-gallery>img{
+    position:absolute;inset:0;width:100%;height:100%;max-height:100%;object-fit:contain
+  }
   .account-tab-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .account-tab-nav button{min-height:40px}
   .order-track li{overflow-wrap:anywhere}
