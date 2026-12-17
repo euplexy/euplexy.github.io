@@ -15,10 +15,13 @@
   const steps=document.createElement('ol');
   const close=document.createElement('button');close.type='button';close.textContent='Got it';
   help.append(title,steps,close);area.append(button,status,help);main.after(area);
-  let installPrompt=null;
+  const supportsWebInstall=typeof navigator.install==='function'&&window.isSecureContext;
   const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const mobile=ios||/Android|Mobile/i.test(navigator.userAgent);
-  if(mobile)area.hidden=false;
+  function updateAvailability(){
+    area.hidden=!(mobile||supportsWebInstall||window.euplexyInstallPrompt);
+  }
+  updateAvailability();
   function showHelp(){
     const instructions=ios
       ?['In Safari, tap the Share button.','Choose Add to Home Screen.','Tap Add to finish.']
@@ -28,23 +31,42 @@
   }
   close.onclick=()=>{help.hidden=true;button.setAttribute('aria-expanded','false');button.focus()};
   button.setAttribute('aria-expanded','false');
-  window.addEventListener('beforeinstallprompt',event=>{
-    event.preventDefault();installPrompt=event;area.hidden=false;help.hidden=true;
+  window.addEventListener('euplexy-install-ready',()=>{
+    updateAvailability();help.hidden=true;
     button.setAttribute('aria-expanded','false');
   });
   button.onclick=async()=>{
-    if(!installPrompt){showHelp();return}
-    const prompt=installPrompt;installPrompt=null;button.disabled=true;status.hidden=true;
+    if(button.disabled)return;
+    if(!supportsWebInstall&&!window.euplexyInstallPrompt){showHelp();return}
+    button.disabled=true;status.hidden=true;help.hidden=true;
     try{
-      // Browsers require a user gesture and their own installation confirmation.
-      await prompt.prompt();
-      const choice=await prompt.userChoice;
-      if(choice.outcome==='dismissed'){
+      // Invoke the browser API directly in the tap handler to retain user activation.
+      if(supportsWebInstall){
+        await navigator.install();
+        status.textContent='Euplexy was installed or opened.';
+        status.hidden=false;
+      }else{
+        const prompt=window.euplexyInstallPrompt;window.euplexyInstallPrompt=null;
+        await prompt.prompt();
+        const choice=await prompt.userChoice;
+        if(choice.outcome==='dismissed'){
         status.textContent='Installation was cancelled. You can try again from your browser menu.';
         status.hidden=false;
+        }else{
+          status.textContent='Installation accepted. Look for Euplexy on your home screen.';
+          status.hidden=false;
+        }
       }
-    }catch{showHelp()}
+    }catch(error){
+      if(error.name==='AbortError'){
+        status.textContent='Installation was cancelled or is unavailable in this browser.';
+      }else{
+        status.textContent='This browser could not open the installation prompt.';
+      }
+      status.hidden=false;
+      if(error.name!=='AbortError')showHelp();
+    }
     finally{button.disabled=false}
   };
-  window.addEventListener('appinstalled',()=>{area.hidden=true;installPrompt=null});
+  window.addEventListener('euplexy-installed',()=>{area.hidden=true;window.euplexyInstallPrompt=null});
 })();

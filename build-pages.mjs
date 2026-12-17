@@ -56,7 +56,8 @@ const render = source => {
     '  <meta name="apple-mobile-web-app-capable" content="yes">\n' +
     '  <meta name="apple-mobile-web-app-title" content="Euplexy">\n' +
     '  <script src="app-shell.js?v=' + appRevision + '" defer></script>\n</head>');
-  return html.replace(/<head>/i, '<head>\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">\n  <base href="' + base + '">');
+  const installRevision = createHash('sha256').update(readFileSync(path.join(root, 'install-capture.js'))).digest('hex').slice(0, 12);
+  return html.replace(/<head>/i, '<head>\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">\n  <base href="' + base + '">\n  <script src="install-capture.js?v=' + installRevision + '"></script>');
 };
 const redirect = target => '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' + target + '"><title>Opening Euplexy</title><script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash)</script></head><body><a href="' + target + '">Continue to Euplexy</a></body></html>';
 
