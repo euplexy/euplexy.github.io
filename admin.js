@@ -39,8 +39,22 @@
   function resetProductForm(){$('product-form').reset();$('product-id').value='';$('product-discount').value='0';$('product-discount-amount').value='0';$('product-colors').value='';$('product-form-heading').textContent='Add a product';$('product-submit-label').textContent='Add product';$('cancel-edit').hidden=true;$('product-category').dispatchEvent(new Event('change'))}
   function setMobileMenu(open){
     const sidebar=document.querySelector('.admin-sidebar'),toggle=document.querySelector('.admin-menu-toggle');
+    const wasOpen=sidebar.classList.contains('is-menu-open');
     sidebar.classList.toggle('is-menu-open',open);
     toggle.setAttribute('aria-expanded',String(open));
+    document.querySelector('.admin-drawer-backdrop').hidden=!open;
+    document.querySelector('.admin-main').inert=open;
+    if(open){
+      sidebar.setAttribute('role','dialog');
+      sidebar.setAttribute('aria-modal','true');
+      sidebar.setAttribute('aria-label','Admin menu');
+      sidebar.querySelector('.admin-drawer-close').focus();
+    }else{
+      sidebar.removeAttribute('role');
+      sidebar.removeAttribute('aria-modal');
+      sidebar.removeAttribute('aria-label');
+      if(wasOpen&&matchMedia('(max-width:700px)').matches)toggle.focus();
+    }
   }
   function openPanel(name){
     if(matchMedia('(max-width:700px)').matches){
@@ -102,6 +116,18 @@
   };
   $('order-rows').addEventListener('click',handleOrderAction);$('order-progress-list').addEventListener('click',handleOrderAction);
   document.querySelector('.admin-menu-toggle').addEventListener('click',event=>setMobileMenu(event.currentTarget.getAttribute('aria-expanded')!=='true'));
+  document.querySelector('.admin-drawer-close').addEventListener('click',()=>setMobileMenu(false));
+  document.querySelector('.admin-drawer-backdrop').addEventListener('click',()=>setMobileMenu(false));
+  document.addEventListener('keydown',event=>{
+    const sidebar=document.querySelector('.admin-sidebar');
+    if(!sidebar.classList.contains('is-menu-open'))return;
+    if(event.key==='Escape'){event.preventDefault();setMobileMenu(false);return}
+    if(event.key!=='Tab')return;
+    const items=[...sidebar.querySelectorAll('a[href],button:not([disabled])')].filter(el=>el.getClientRects().length);
+    const first=items[0],last=items[items.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+  });
   matchMedia('(max-width:700px)').addEventListener('change',()=>setMobileMenu(false));
   document.querySelector('.admin-menu').addEventListener('click',event=>{const button=event.target.closest('[data-panel]');if(button)openPanel(button.dataset.panel)});document.querySelectorAll('[data-open-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.openPanel)));$('refresh-dashboard').addEventListener('click',loadData);
   window.addEventListener('euplexy-admin-ready',loadData);

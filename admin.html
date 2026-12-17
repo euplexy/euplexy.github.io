@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f1ec">
   <title>Store manager — Euplexy</title>
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="admin-extra.css?v=mobile-nav-2"><link rel="stylesheet" href="order-progress.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="admin-extra.css?v=mobile-nav-3"><link rel="stylesheet" href="order-progress.css">
 </head>
 <body class="admin-body">
   <section class="admin-login-page" id="admin-auth">
@@ -14,7 +14,8 @@
   <div class="admin-shell" id="admin-shell" hidden>
     <aside class="admin-sidebar">
       <a href="index.html" class="admin-wordmark">Euplexy<span>STORE MANAGER</span></a>
-      <button type="button" class="admin-menu-toggle" aria-expanded="false" aria-controls="admin-navigation">Admin menu <span aria-hidden="true">⌄</span></button>
+      <button type="button" class="admin-menu-toggle" aria-expanded="false" aria-controls="admin-navigation"><span aria-hidden="true">☰</span> Admin menu</button>
+      <button type="button" class="admin-drawer-close" aria-label="Close admin menu">×</button>
       <nav class="admin-menu" id="admin-navigation" aria-label="Store manager">
         <button type="button" class="selected" data-panel="dashboard" aria-current="page"><span aria-hidden="true">◫</span><b>Overview</b></button>
         <button type="button" data-panel="orders"><span aria-hidden="true">▤</span><b>Orders</b></button>
@@ -25,8 +26,9 @@
         <button type="button" data-panel="promos"><span aria-hidden="true">%</span><b>Vouchers</b></button>
         <button type="button" data-panel="content"><span aria-hidden="true">✎</span><b>Store content</b></button>
       </nav>
-      <a href="index.html" class="admin-back">← <span>View storefront</span></a>
+      <a href="index.html" class="admin-back" aria-label="View storefront">← <span>View storefront</span></a>
     </aside>
+    <button type="button" class="admin-drawer-backdrop" aria-label="Close admin menu" tabindex="-1" hidden></button>
     <main class="admin-main">
       <header class="admin-top"><div><span class="admin-kicker">CLOUD STORE MANAGER</span><h1 id="page-heading">Overview</h1></div><div class="admin-top-actions"><span class="admin-status" id="save-status" aria-live="polite"></span><button type="button" class="admin-secondary" id="refresh-dashboard">Refresh data</button><button type="button" class="admin-secondary" id="admin-logout">Sign out</button></div></header>
       <div class="static-mode-notice"><strong>Euplexy account protection:</strong> admin and customer data is available only to verified accounts with the right access.</div>
