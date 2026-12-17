@@ -225,11 +225,22 @@
   function fitBelowMenu(){
     const menu=document.querySelector('.market-category-nav')||document.querySelector('.site-header');
     const header=document.querySelector('.site-header');
-    const bottom=Math.max(menu?.getBoundingClientRect().bottom||0,header?.getBoundingClientRect().bottom||0);
-    panel.style.setProperty('--chat-top',Math.max(12,Math.min(bottom+8,window.innerHeight-150))+'px');
+    const viewport=window.visualViewport;
+    const viewTop=Math.max(0,viewport?.offsetTop||0);
+    const viewBottom=viewTop+(viewport?.height||window.innerHeight);
+    const menuBottom=Math.max(menu?.getBoundingClientRect().bottom||0,header?.getBoundingClientRect().bottom||0);
+    const safeTop=Math.max(viewTop+8,menuBottom+8);
+    const compact=viewBottom-safeTop<220;
+    panel.classList.toggle('is-compact',compact);
+    const bottom=viewBottom-(compact?8:64);
+    const top=compact?viewTop+8:Math.max(safeTop,bottom-380);
+    panel.style.setProperty('--chat-top',top+'px');
+    panel.style.setProperty('--chat-height',Math.max(0,bottom-top)+'px');
   }
   window.addEventListener('resize',()=>{if(!panel.hidden)fitBelowMenu()});
   window.addEventListener('scroll',()=>{if(!panel.hidden)fitBelowMenu()},{passive:true});
+  window.visualViewport?.addEventListener('resize',()=>{if(!panel.hidden)fitBelowMenu()});
+  window.visualViewport?.addEventListener('scroll',()=>{if(!panel.hidden)fitBelowMenu()},{passive:true});
   function open(){
     fitBelowMenu();panel.hidden=false;launcher.setAttribute('aria-expanded','true');launcher.setAttribute('aria-label','Close Euplexy chat');
     panel.querySelector('.chat-close').focus();
