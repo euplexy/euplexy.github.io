@@ -37,6 +37,13 @@ body.marketplace-page .quick-add:hover,.chat-launcher:hover,.chat-form button:ho
   background:var(--euplexy-peach);color:var(--euplexy-ink);font:inherit;cursor:pointer
 }
 .app-install p{margin:0;text-align:center;font-weight:400}
+.install-help:not([hidden]){
+  flex:0 0 100%;padding:14px 18px;border:1px solid #e4c6b1;border-radius:12px;
+  background:#fff7f0;color:#382b22
+}
+.install-help ol{margin:8px 0;padding-left:22px;line-height:1.7;font-weight:400}
+.install-help button{min-height:36px;padding:5px 12px}
+.app-install button:disabled{opacity:.6;cursor:wait}
 .paystack-notice,.paystack-error{padding:12px 15px;border:1px solid #d59061;border-radius:8px;background:#fff5ed;color:#442d20;font-size:14px}
 .paystack-notice{margin:12px auto;width:min(700px,calc(100% - 24px))}
 .paystack-notice p{margin:0 0 8px}
