@@ -38,6 +38,10 @@ body.marketplace-page .quick-add:hover,.chat-launcher:hover,.chat-form button:ho
   background:var(--euplexy-peach);color:var(--euplexy-ink);font:inherit;cursor:pointer
 }
 .app-install p{margin:0;text-align:center;font-weight:400}
+.paystack-notice,.paystack-error{padding:12px 15px;border:1px solid #d59061;border-radius:8px;background:#fff5ed;color:#442d20;font-size:14px}
+.paystack-notice{margin:12px auto;width:min(700px,calc(100% - 24px))}
+.paystack-notice p{margin:0 0 8px}
+.paystack-notice button{border:0;background:transparent;color:#874b2b;font-weight:700;padding:5px 12px 5px 0}
 @media(display-mode:standalone){
   .app-install{display:none!important}
   body.marketplace-page .announcement{padding-top:max(8px,env(safe-area-inset-top))}
