@@ -39,8 +39,12 @@
   function resetProductForm(){$('product-form').reset();$('product-id').value='';$('product-discount').value='0';$('product-discount-amount').value='0';$('product-colors').value='';$('product-form-heading').textContent='Add a product';$('product-submit-label').textContent='Add product';$('cancel-edit').hidden=true;$('product-category').dispatchEvent(new Event('change'))}
   function setMobileMenu(open){
     const sidebar=document.querySelector('.admin-sidebar'),toggle=document.querySelector('.admin-menu-toggle');
+    const navigation=document.querySelector('.admin-menu');
+    const mobile=matchMedia('(max-width:700px)').matches;
+    open=mobile&&open;
     const wasOpen=sidebar.classList.contains('is-menu-open');
     sidebar.classList.toggle('is-menu-open',open);
+    navigation.hidden=mobile&&!open;
     toggle.setAttribute('aria-expanded',String(open));
     document.querySelector('.admin-drawer-backdrop').hidden=!open;
     document.querySelector('.admin-main').inert=open;
@@ -128,6 +132,7 @@
     if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
   });
+  setMobileMenu(false);
   matchMedia('(max-width:700px)').addEventListener('change',()=>setMobileMenu(false));
   document.querySelector('.admin-menu').addEventListener('click',event=>{const button=event.target.closest('[data-panel]');if(button)openPanel(button.dataset.panel)});document.querySelectorAll('[data-open-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.openPanel)));$('refresh-dashboard').addEventListener('click',loadData);
   window.addEventListener('euplexy-admin-ready',loadData);

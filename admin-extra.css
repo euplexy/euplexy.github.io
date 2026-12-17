@@ -14,6 +14,7 @@
 .admin-menu button>span{flex:none;line-height:1}
 .admin-menu button:focus-visible,.admin-back:focus-visible{outline:2px solid #fcba8a;outline-offset:2px}
 .admin-menu-toggle,.admin-drawer-close,.admin-drawer-backdrop{display:none}
+#admin-navigation[hidden]{display:none!important}
 @media(max-width:700px){
   .admin-body .admin-shell{display:block}
   .admin-body .admin-sidebar{
@@ -29,6 +30,7 @@
   .admin-body .admin-menu{
     display:none;gap:6px;width:100%;max-width:none;min-width:0;overflow:visible;padding:0;
   }
+  .admin-body .admin-sidebar:not(.is-menu-open) .admin-menu{display:none!important}
   .admin-body .admin-menu-toggle{
     grid-column:1 / -1;grid-row:2;display:flex;align-items:center;justify-content:flex-start;gap:9px;
     min-height:44px;padding:10px 13px;border:1px solid #665044;border-radius:10px;
