@@ -17,8 +17,21 @@ const rewrite = source => source
   .replace(/\b(?:index|about|accessories|account|admin|fashion|other|perfumes|phones|services|shoes|shop)\.html\b/g, match => routes[match]);
 const sdkUrl = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1';
 const sdkIntegrity = 'sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ';
+const brandColors = {
+  '#f3a847':'#fcba8a','#df8f25':'#efa675','#e99528':'#efa675',
+  '#e98e2f':'#efa675','#ffb95d':'#ffcca9','#ffb78f':'#fcba8a',
+  '#d89169':'#ad6840','#b65b25':'#874b2b','#975311':'#874b2b',
+  '#92500c':'#874b2b','#854714':'#874b2b'
+};
+const brandStyles = source => source.replace(/#[0-9a-f]{6}(?:[0-9a-f]{2})?\b/gi, color => {
+  const replacement = brandColors[color.slice(0, 7).toLowerCase()];
+  return replacement ? replacement + color.slice(7) : color;
+});
 const render = source => {
   let html = rewrite(source).replaceAll('src="' + sdkUrl + '"', 'src="' + sdkUrl + '" integrity="' + sdkIntegrity + '" crossorigin="anonymous"');
+  html = html.replace(/<link\s+rel="icon"[^>]*>/gi, '')
+    .replace(/<meta\s+name="theme-color"[^>]*>/gi, '<meta name="theme-color" content="#fcba8a">')
+    .replace(/width=device-width,\s*initial-scale=1(?:\.0)?/gi, 'width=device-width, initial-scale=1, viewport-fit=cover');
   html = html.replace(/src="([a-zA-Z0-9_-]+\.js)"/g, (_, file) => {
     const revision = createHash('sha256').update(readFileSync(path.join(root, file))).digest('hex').slice(0, 12);
     return 'src="' + file + '?v=' + revision + '"';
@@ -28,7 +41,17 @@ const render = source => {
     .map(match => "'sha256-" + createHash('sha256').update(match[2].replace(/\r\n?/g, '\n')).digest('base64') + "'");
   const policy = ["default-src 'self'", "script-src 'self' " + sdkUrl + ' ' + [...new Set(hashes)].join(' '), "script-src-attr 'none'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src 'self' https://fonts.gstatic.com data:", "img-src 'self' https: data: blob:", "connect-src 'self' https://dqxycplbpalxghendvmj.supabase.co wss://dqxycplbpalxghendvmj.supabase.co", "object-src 'none'", "base-uri 'self'", "form-action 'self'"].join('; ');
   const mobileRevision = createHash('sha256').update(readFileSync(path.join(root, 'mobile.css'))).digest('hex').slice(0, 12);
-  html = html.replace(/<\/head>/i, '  <link rel="stylesheet" href="mobile.css?v=' + mobileRevision + '">\n</head>');
+  const brandRevision = createHash('sha256').update(readFileSync(path.join(root, 'brand.css'))).digest('hex').slice(0, 12);
+  const appRevision = createHash('sha256').update(readFileSync(path.join(root, 'app-shell.js'))).digest('hex').slice(0, 12);
+  html = html.replace(/<\/head>/i,
+    '  <link rel="stylesheet" href="mobile.css?v=' + mobileRevision + '">\n' +
+    '  <link rel="stylesheet" href="brand.css?v=' + brandRevision + '">\n' +
+    '  <link rel="icon" type="image/png" href="public/euplexy-app-64.png">\n' +
+    '  <link rel="apple-touch-icon" href="public/euplexy-app-180.png">\n' +
+    '  <link rel="manifest" href="manifest.webmanifest">\n' +
+    '  <meta name="apple-mobile-web-app-capable" content="yes">\n' +
+    '  <meta name="apple-mobile-web-app-title" content="Euplexy">\n' +
+    '  <script src="app-shell.js?v=' + appRevision + '" defer></script>\n</head>');
   return html.replace(/<head>/i, '<head>\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">\n  <base href="' + base + '">');
 };
 const redirect = target => '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' + target + '"><title>Opening Euplexy</title><script>location.replace(' + JSON.stringify(target) + '+location.search+location.hash)</script></head><body><a href="' + target + '">Continue to Euplexy</a></body></html>';
@@ -38,9 +61,15 @@ await fs.mkdir(out);
 for (const entry of await fs.readdir(root, { withFileTypes: true })) {
   if (!entry.isFile() || !/\.(css|js)$/.test(entry.name)) continue;
   const source = await fs.readFile(path.join(root, entry.name), 'utf8');
-  await fs.writeFile(path.join(out, entry.name), entry.name.endsWith('.js') ? rewrite(source) : source);
+  await fs.writeFile(path.join(out, entry.name), entry.name.endsWith('.js') ? rewrite(source) : brandStyles(source));
 }
 await fs.cp(path.join(root, 'public'), path.join(out, 'public'), { recursive: true });
+await fs.copyFile(path.join(root, 'manifest.webmanifest'), path.join(out, 'manifest.webmanifest'));
+const offline = await fs.readFile(path.join(root, 'offline.html'), 'utf8');
+await fs.writeFile(path.join(out, 'offline.html'), offline.replace('src="public/', 'src="' + base + 'public/').replace('href="./"', 'href="' + base + '"'));
+const worker = await fs.readFile(path.join(root, 'sw.js'), 'utf8');
+const workerRevision = createHash('sha256').update(worker + offline).update(readFileSync(path.join(root, 'public/euplexy-app-192.png'))).digest('hex').slice(0, 12);
+await fs.writeFile(path.join(out, 'sw.js'), worker.replace('__BUILD_REVISION__', workerRevision));
 const shop = await fs.readFile(path.join(root, 'shop.html'), 'utf8');
 await fs.writeFile(path.join(out, 'index.html'), render(shop));
 for (const name of pages) {

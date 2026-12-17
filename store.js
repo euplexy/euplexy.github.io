@@ -60,18 +60,31 @@ function card(p,i){
 }
 function renderProducts(){if(!$('category-sections'))return;renderCategories();const q=$('search').value.trim().toLowerCase();let total=0;if(category==='all'){const all=promotedFirst(products.filter(p=>`${p.name} ${p.tone||''} ${p.description||''} ${inferSubcategory(p)} ${sectionLabel(p.category)}`.toLowerCase().includes(q)));$('category-sections').innerHTML=`<section class="category-section all-products">${all.length?`<div class="product-grid">${all.map(card).join('')}</div>`:`<p class="category-empty">${q?'No matching items.':'No products available yet.'}</p>`}</section>`;$('empty-results').hidden=all.length>0||!q;bindTilt();return}$('category-sections').innerHTML=CATEGORIES.filter(c=>category===c.key).map(c=>{const group=products.filter(p=>p.category===c.key);const terms=[...new Set([...(SUBCATEGORIES[c.key]||[]),...group.map(inferSubcategory)])];const selected=subcategoryFilters[c.key]||'all';const items=group.filter(p=>(selected==='all'||inferSubcategory(p)===selected)&&`${p.name} ${p.tone||''} ${p.description||''} ${inferSubcategory(p)} ${c.label}`.toLowerCase().includes(q));total+=items.length;return `<section class="category-section" id="section-${c.key}"><div class="category-section-heading"><div><span class="eyebrow">${esc(c.label)}</span><h3 class="serif">${esc(c.label)}</h3></div><span>${items.length} ${items.length===1?'item':'items'}</span></div><div class="subcategory-list"><button class="subcategory-chip ${selected==='all'?'active':''}" data-filter="${c.key}" data-value="all">All ${esc(c.label)}</button>${terms.map(t=>`<button class="subcategory-chip ${selected===t?'active':''}" data-filter="${c.key}" data-value="${esc(t)}">${esc(t)}</button>`).join('')}</div>${items.length?`<div class="product-grid">${items.map(card).join('')}</div>`:`<p class="category-empty">${q?'No matching items.':'New finds coming soon.'}</p>`}</section>`}).join('');$('empty-results').hidden=total>0||!q;bindTilt()}
 function sectionLabel(key){return CATEGORIES.find(c=>c.key===key)?.label||key}
+let productPageScroll=0;
 function openProductDetails(id){
   const p=products.find(x=>x.id===Number(id));if(!p)return;
   let index=0,selected='';const images=Array.isArray(p.images)&&p.images.length?p.images:[p.image],colors=p.colors||[];
   let dialog=document.getElementById('product-detail-dialog');
-  if(!dialog){dialog=document.createElement('dialog');dialog.id='product-detail-dialog';dialog.className='product-detail-dialog';document.body.append(dialog)}
+  if(!dialog){
+    dialog=document.createElement('dialog');dialog.id='product-detail-dialog';dialog.className='product-detail-dialog';document.body.append(dialog);
+    dialog.addEventListener('close',()=>{
+      document.body.classList.remove('product-detail-open');
+      document.body.style.removeProperty('--product-scroll-top');
+      window.scrollTo({top:productPageScroll,behavior:'instant'});
+    });
+  }
   const paint=()=>{
     dialog.innerHTML=`<button class="product-detail-close" type="button" aria-label="Close details">×</button><div class="product-detail-gallery"><img src="${esc(images[index])}" alt="${esc(p.name)} photo ${index+1}">${images.length>1?`<button class="gallery-arrow previous" type="button" data-gallery="-1" aria-label="Previous image">‹</button><button class="gallery-arrow next" type="button" data-gallery="1" aria-label="Next image">›</button><span class="gallery-counter">${index+1} / ${images.length}</span>`:''}</div><div class="product-detail-copy"><span class="eyebrow">${esc(sectionLabel(p.category))} · ${esc(p.subcategory||'')}</span><h2>${esc(p.name)}</h2><p class="detail-tone">${esc(p.tone||'')}</p><div class="detail-price">${discountLabel(p)?`<del>${money(p.price)}</del>`:''}<strong>${money(effectivePrice(p))}</strong></div><p class="product-description">${esc(p.description||'Product details available on request.')}</p>${colors.length?`<label class="color-picker">Choose a color<select required data-color><option value="">Select a color</option>${colors.map(c=>`<option value="${esc(c)}" ${selected===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`:''}<button class="button" type="button" data-detail-add="${p.id}" ${colors.length&&!selected?'disabled':''}>Add to cart</button></div>`;
     dialog.querySelector('.product-detail-close').onclick=()=>dialog.close();
     dialog.querySelectorAll('[data-gallery]').forEach(b=>b.onclick=()=>{index=(index+Number(b.dataset.gallery)+images.length)%images.length;paint()});
     const picker=dialog.querySelector('[data-color]');if(picker)picker.onchange=()=>{selected=picker.value;dialog.querySelector('[data-detail-add]').disabled=!selected};
     dialog.querySelector('[data-detail-add]').onclick=()=>{dialog.close();addToCart(p.id,selected)};
-  };paint();if(!dialog.open)dialog.showModal();dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+  };paint();if(!dialog.open){
+    productPageScroll=window.scrollY;
+    document.body.style.setProperty('--product-scroll-top',`-${productPageScroll}px`);
+    document.body.classList.add('product-detail-open');
+    dialog.showModal();
+  }dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 }
 function bindTilt(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.product-card').forEach(el=>{el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect();el.style.setProperty('--tilt-x',`${-((e.clientY-r.top)/r.height-.5)*7}deg`);el.style.setProperty('--tilt-y',`${((e.clientX-r.left)/r.width-.5)*9}deg`)});el.addEventListener('pointerleave',()=>{el.style.setProperty('--tilt-x','0deg');el.style.setProperty('--tilt-y','0deg')})})}
 function addToCart(id,color=''){
