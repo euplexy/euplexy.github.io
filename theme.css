@@ -66,3 +66,61 @@ body.marketplace-page .detail-media.network-logo .product-detail-gallery{backgro
   body.marketplace-page .site-header:has(.market-search) .market-about-top,
   body.marketplace-page .site-header:has(.market-search) .market-account-top{font-size:9px!important}
 }
+
+/* Product pages use a continuous dark surface with a light canvas for product photography. */
+html[data-theme=dark] body.marketplace-page[data-product-page=true]{
+  background:#171719;color:#f3eee9
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .product-page-main{
+  background:radial-gradient(ellipse at 75% 0%,#252222 0%,#171719 58%);color:#f3eee9
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .product-detail-copy,
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .product-description{
+  background:transparent;border-color:transparent;color:#f3eee9
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .product-detail-copy{
+  padding:4px 0
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] :is(.detail-topbar,.detail-price){
+  border-color:#423c38
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] :is(.detail-breadcrumb,.detail-tone,.detail-image-hint,.detail-delivery,.detail-purchase-note,.detail-selected-color,.detail-selected-option,.detail-price del,.detail-description .product-description){
+  color:#c7beb6
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] :is(.detail-kicker,.detail-back-link){
+  color:#fcba8a
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .detail-description .product-description h4{
+  color:#f3eee9
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .detail-purchase{
+  background:#262422;border:1px solid #4b4038;
+  box-shadow:0 12px 32px #0003
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .detail-media .product-detail-gallery{
+  background:#f8f7f5;border-color:#51463d;box-shadow:0 8px 24px #0003
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .detail-thumbnails button{
+  background:#f8f7f5;border-color:#635347
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .detail-thumbnails button[aria-pressed=true]{
+  border-color:#fcba8a;box-shadow:0 0 0 2px #fcba8a55
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .detail-options button[aria-pressed=true]{
+  background:#fcba8a;color:#211c19;border-color:#fcba8a;box-shadow:0 0 0 1px #fcba8a
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .detail-options button.option-unavailable{
+  color:#b6aaa1;text-decoration:line-through;opacity:.75
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .detail-purchase :is(.detail-add,.detail-buy){
+  background:#fcba8a;color:#211c19;border:1px solid #fcba8a
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .detail-purchase .detail-buy{
+  background:#302923;color:#ffca9f;border-color:#966e51
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .detail-purchase button:disabled{
+  opacity:1;background:#342e29;color:#c7beb6;border-color:#625349;cursor:not-allowed
+}
+html[data-theme=dark] body.marketplace-page[data-product-page=true] .product-page-content :is(button,select,a):focus-visible{
+  outline:2px solid #fcba8a;outline-offset:3px
+}
