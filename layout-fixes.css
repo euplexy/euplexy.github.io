@@ -106,3 +106,95 @@ html[data-theme=dark] body.marketplace-page .detail-options [data-option][aria-p
   border-color:#efb48e;background:#4b3529;color:#ffe3d0
 }
 @media(prefers-reduced-motion:reduce){.detail-options [data-option]{transition:none!important}}
+
+/* A single search surface, including photo search and submit. */
+html body.marketplace-page .site-header:has(.market-search) .market-search{
+  --search-bg:#fff;--search-fg:#25211e;--search-edge:#d6aa8c;
+  --search-divider:#e5d8cf;--search-action:#fcba8a;--search-action-fg:#251b14;
+  display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;
+  gap:0!important;min-width:0!important;padding:0!important;margin:0!important;
+  height:44px!important;border:1px solid var(--search-edge)!important;
+  border-radius:11px!important;background:var(--search-bg)!important;
+  color:var(--search-fg)!important;overflow:hidden;box-shadow:none!important
+}
+html body.marketplace-page .site-header:has(.market-search) .market-search .search-box{
+  flex:1 1 0!important;min-width:0!important;width:auto!important;height:auto!important;
+  padding:0 12px!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:inherit!important
+}
+html body.marketplace-page .site-header:has(.market-search) .market-search input{
+  width:100%;min-width:0;background:transparent!important;color:inherit!important;
+  border:0!important;border-radius:0!important;outline:none!important;box-shadow:none!important
+}
+html body.marketplace-page .site-header:has(.market-search) .market-search .photo-search-button{
+  display:grid!important;place-items:center;flex:0 0 44px!important;width:44px!important;
+  min-width:44px!important;height:auto!important;padding:0!important;margin:0!important;
+  border:0!important;border-left:1px solid var(--search-divider)!important;border-radius:0!important;
+  background:transparent!important;color:var(--search-fg)!important
+}
+html body.marketplace-page .site-header:has(.market-search) .market-search :is(#search-submit,button[type=submit]){
+  flex:0 0 70px!important;min-width:0!important;margin:0!important;padding:0 10px!important;
+  border:0!important;border-radius:0!important;background:var(--search-action)!important;
+  color:var(--search-action-fg)!important;font-weight:700
+}
+html body.marketplace-page .site-header:has(.market-search) .market-search:focus-within{
+  outline:2px solid #a56642;outline-offset:2px
+}
+html[data-theme=dark] body.marketplace-page .site-header:has(.market-search) .market-search{
+  --search-bg:#292725;--search-fg:#f5eee8;--search-edge:#695344;
+  --search-divider:#51443b;--search-action:#fcba8a;--search-action-fg:#241a13
+}
+html[data-theme=dark] body.marketplace-page .market-search input::placeholder{color:#bdb2a9;opacity:1}
+@media(max-width:1050px){
+  html body.marketplace-page .site-header:has(.market-search){
+    display:grid!important;grid-template-columns:minmax(0,1fr) 44px 44px!important;
+    grid-template-rows:44px 44px!important;align-items:center;gap:6px 8px!important;
+    height:110px!important
+  }
+  html body.marketplace-page .site-header:has(.market-search) :is(.header-right,.header-actions){display:contents!important}
+  html body.marketplace-page .site-header:has(.market-search) .store-location{display:none!important}
+  html body.marketplace-page .site-header:has(.market-search) .brand{grid-column:1!important;grid-row:1!important}
+  html body.marketplace-page .site-header:has(.market-search) .theme-toggle{grid-column:2!important;grid-row:1!important}
+  html body.marketplace-page .site-header:has(.market-search) .icon-button{grid-column:3!important;grid-row:1!important}
+  html body.marketplace-page .site-header:has(.market-search) .market-search{
+    grid-column:1/-1!important;grid-row:2!important;width:100%!important;max-width:none!important
+  }
+}
+
+/* Payment confirmation */
+html .purchase-thanks{
+  width:min(450px,calc(100vw - 32px));padding:clamp(24px,5vw,36px);
+  border:1px solid #dfd4cb;border-radius:20px;background:#fffdfb;color:#25211e;
+  box-shadow:0 22px 70px #21150e38;text-align:center
+}
+html .purchase-thanks .purchase-thanks-mark{
+  width:56px;height:56px;margin:0 auto 14px;background:#e4f3e9;color:#236240
+}
+.purchase-thanks-mark svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html .purchase-thanks .purchase-thanks-status{
+  margin:0 0 8px;color:#236240;font:700 12px/1.4 Arial,sans-serif;
+  letter-spacing:.07em;text-transform:uppercase
+}
+html .purchase-thanks h2{color:inherit;font:700 clamp(24px,5vw,32px)/1.18 Arial,sans-serif;letter-spacing:-.035em;margin:0 0 12px}
+html .purchase-thanks .purchase-thanks-description{color:#514b46;margin:0 0 18px;font:400 15px/1.55 Arial,sans-serif}
+.purchase-thanks-reference{
+  display:grid;gap:4px;padding:12px 15px;margin:0 0 20px;border:1px solid #e5d9cf;
+  border-radius:10px;background:#f8f3ee;text-align:left;overflow-wrap:anywhere
+}
+.purchase-thanks-reference span{font:600 12px/1.4 Arial,sans-serif;color:#62574f}
+.purchase-thanks-reference strong{font:700 15px/1.4 Arial,sans-serif;color:#25211e}
+html .purchase-thanks .purchase-thanks-actions :is(.button,.chip){
+  min-height:44px;border-radius:9px;padding:10px 15px;font:700 14px/1.3 Arial,sans-serif;
+  text-decoration:none!important
+}
+html .purchase-thanks .purchase-thanks-actions .button{background:#29231f;color:#fff;border:1px solid #29231f}
+html .purchase-thanks .purchase-thanks-actions .chip{background:transparent;color:#302923;border:1px solid #cbbeb3}
+html[data-theme=dark] .purchase-thanks{background:#252321;color:#f5eee8;border-color:#51453c;box-shadow:0 22px 70px #0008}
+html[data-theme=dark] .purchase-thanks .purchase-thanks-mark{background:#203c2d;color:#a7e1b9}
+html[data-theme=dark] .purchase-thanks .purchase-thanks-status{color:#a7e1b9}
+html[data-theme=dark] .purchase-thanks .purchase-thanks-description{color:#d4c9c0}
+html[data-theme=dark] .purchase-thanks-reference{background:#302a26;border-color:#51453c}
+html[data-theme=dark] .purchase-thanks-reference span{color:#c5b6aa}
+html[data-theme=dark] .purchase-thanks-reference strong{color:#f7eee6}
+html[data-theme=dark] .purchase-thanks .purchase-thanks-actions .button{background:#fcba8a;color:#251b14;border-color:#fcba8a}
+html[data-theme=dark] .purchase-thanks .purchase-thanks-actions .chip{background:#302a26;color:#f5eee8;border-color:#6b584a}

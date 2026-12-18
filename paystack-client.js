@@ -44,14 +44,26 @@
     document.getElementById('purchase-thanks')?.remove();
     const dialog=document.createElement('dialog');dialog.id='purchase-thanks';dialog.className='purchase-thanks';
     dialog.setAttribute('aria-labelledby','purchase-thanks-title');
-    const mark=document.createElement('div');mark.className='purchase-thanks-mark';mark.textContent='✓';mark.setAttribute('aria-hidden','true');
+    const mark=document.createElement('div');mark.className='purchase-thanks-mark';mark.setAttribute('aria-hidden','true');
+    mark.innerHTML='<svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>';
+    const status=document.createElement('p');status.className='purchase-thanks-status';status.textContent=test?'Test payment':'Payment confirmed';
     const title=document.createElement('h2');title.id='purchase-thanks-title';title.textContent=test?'Test completed':'Thank you for your purchase';
-    const description=document.createElement('p');description.textContent=test?'Your Paystack test finished. No real order or charge was created.':
-      'Your payment is confirmed. Order '+orderNumber+' is ready to track in your account.';
+    const description=document.createElement('p');description.id='purchase-thanks-description';description.className='purchase-thanks-description';
+    description.textContent=test?'Your Paystack test finished. No real order or charge was created.':
+      'Your payment is confirmed. You can follow your order in My Account.';
+    dialog.setAttribute('aria-describedby',description.id);
     const actions=document.createElement('div');actions.className='purchase-thanks-actions';
     if(!test){const link=document.createElement('a');link.className='button';link.href=new URL('account.html',document.baseURI).href+'#track-orders';link.textContent='Track order';actions.append(link)}
     const close=document.createElement('button');close.type='button';close.className='chip';close.textContent='Continue shopping';
-    close.onclick=()=>dialog.close();actions.append(close);dialog.append(mark,title,description,actions);
+    close.onclick=()=>dialog.close();actions.append(close);
+    dialog.append(mark,status,title,description);
+    if(!test&&orderNumber){
+      const reference=document.createElement('div');reference.className='purchase-thanks-reference';
+      const label=document.createElement('span');label.textContent='Order number';
+      const value=document.createElement('strong');value.textContent=orderNumber;
+      reference.append(label,value);dialog.append(reference);
+    }
+    dialog.append(actions);
     dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);
     if(typeof dialog.showModal==='function')dialog.showModal();else{dialog.remove();notice(description.textContent)}
   }

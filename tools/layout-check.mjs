@@ -64,6 +64,9 @@ try{
     const watermark=await ev("getComputedStyle(document.querySelector('.shop-discover-link'),'::after').backgroundImage");
     assert.ok(watermark.includes('euplexy-symbol.png'),'Shop panels should show the Euplexy watermark');
 
+    const search=await ev("(()=>{const n=document.querySelector('.site-header .market-search'),a=n.querySelector('.search-box').getBoundingClientRect(),b=n.querySelector('.photo-search-button').getBoundingClientRect(),c=n.querySelector('#search-submit').getBoundingClientRect();return {firstGap:b.left-a.right,secondGap:c.left-b.right,account:!!document.querySelector('.site-header .market-account-top')}})()");
+
+    assert.ok(Math.abs(search.firstGap)<2&&Math.abs(search.secondGap)<2&&!search.account,JSON.stringify(search));
     const image=await ev("(()=>{const i=document.querySelector('.product-image-link img'),s=getComputedStyle(i);return {fit:s.objectFit,background:s.backgroundColor}})()");
     assert.equal(image.fit,'contain');assert.equal(image.background,'rgb(255, 255, 255)');
     assert.ok(layout.page<=width,JSON.stringify(layout));
@@ -90,6 +93,20 @@ try{
   const size=await ev("(()=>{const b=document.querySelector('[data-option=\"100 ml\"]');return {selected:b?.getAttribute('aria-pressed'),canAdd:!document.querySelector('.detail-add').disabled}})()");
   assert.equal(size.selected,'true');assert.equal(size.canAdd,true);
   console.log('Passed perfume size selection');
+
+  // Exercise the confirmation dialog with a simulated verified Paystack response.
+  await send('Page.addScriptToEvaluateOnNewDocument',{source:"window.EuplexyAccounts={ready:Promise.resolve(),current:async()=>({id:'test',email:'test@example.com'})};window.EuplexySupabase={listProducts:async()=>[],getSettings:async()=>null,listVouchers:async()=>[],client:{functions:{invoke:async(_name,{body})=>({data:body.action==='verify'?{paid:true,order_number:'EUP-TEST-123'}:{mode:'live'}})}}};"});
+  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/?payment=return&reference=eup-0123456789abcdef0123456789abcdef'});
+  for(let i=0;i<60;i++){
+    if(await ev("!!document.querySelector('#purchase-thanks[open]')"))break;
+    await delay(200);
+  }
+  await ev("document.documentElement.dataset.theme='dark'");
+  const thanks=await ev("(()=>{const d=document.querySelector('#purchase-thanks'),p=d?.querySelector('.purchase-thanks-description');return {open:!!d?.open,background:d&&getComputedStyle(d).backgroundColor,text:p&&getComputedStyle(p).color,reference:d?.textContent.includes('EUP-TEST-123')}})()");
+  assert.ok(thanks.open&&thanks.reference,JSON.stringify(thanks));
+
+  assert.notEqual(thanks.background,thanks.text);
+  console.log('Passed dark payment confirmation');
 
   await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/admin/'});
   await delay(600);
