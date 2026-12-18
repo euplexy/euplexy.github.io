@@ -19,3 +19,18 @@ body.marketplace-page .market-search .photo-search-button svg{
   body.marketplace-page .market-search>button#search-submit{flex-basis:56px;font-size:12px}
   body.marketplace-page .market-search .search-box{padding-inline:7px;gap:5px}
 }
+.photo-search-dialog{
+  width:min(390px,calc(100% - 28px));padding:22px;border:1px solid #d8cfc6;
+  border-radius:16px;background:#fffaf5;color:#29221d;box-shadow:0 12px 40px #0003
+}
+.photo-search-dialog::backdrop{background:#0007}
+.photo-search-dialog h2{margin:0;font-size:22px;letter-spacing:-.035em}
+.photo-search-dialog p{font-size:14px;line-height:1.5}
+.photo-search-drop{border:1px dashed #ad9380;border-radius:9px;padding:22px;text-align:center;font-size:14px}
+.photo-search-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.photo-search-actions button{
+  min-height:42px;padding:0 12px;border:1px solid #cdb7a5;border-radius:8px;
+  background:transparent;color:inherit;font-weight:600;cursor:pointer
+}
+.photo-search-actions button:first-child{background:#29221d;color:#fffaf5;border-color:#29221d}
+html[data-theme=dark] .photo-search-dialog{background:#252220;color:#f4eee8;border-color:#55483e}
