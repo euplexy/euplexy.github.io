@@ -1,29 +1,41 @@
 // Search locally using colour, edges and spatial layout. Customer photos stay on the device.
 (()=>{
   const bar=document.querySelector('.market-search'), input=document.getElementById('search');
-  if(!bar||!input)return;
+  const button=bar?.querySelector('.photo-search-button');
+  if(!button||!input||button.dataset.ready)return;
+  button.dataset.ready='true';
   const pick=document.createElement('input'),camera=document.createElement('input');
   for(const field of [pick,camera]){field.type='file';field.accept='image/*';field.hidden=true}
   camera.setAttribute('capture','environment');
-  const button=document.createElement('button');
-  button.type='button';button.className='photo-search-button';
-  button.setAttribute('aria-label','Search by photo');button.title='Search by photo';
-  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>';
-  bar.insertBefore(button,bar.querySelector('#search-submit'));bar.append(pick,camera);
+  document.body.append(pick,camera);
   const dialog=document.createElement('dialog');dialog.className='photo-search-dialog';
   dialog.innerHTML='<h2>Search by photo</h2><p>Choose a product photo or take a new one. Your photo stays on this device.</p><div class="photo-search-drop">Drop an image here</div><div class="photo-search-actions"><button type="button" data-gallery>Choose photo</button><button type="button" data-camera>Take photo</button><button type="button" data-close>Cancel</button></div>';
   document.body.append(dialog);
   const notice=document.createElement('div');notice.className='photo-search-notice';notice.hidden=true;
   const status=document.createElement('span');status.setAttribute('role','status');
-  const spinner=document.createElement('span');spinner.className='photo-search-spinner';
-  spinner.setAttribute('aria-hidden','true');spinner.hidden=true;
+  const progress=document.createElement('dialog');
+  progress.className='photo-search-dialog photo-progress';
+  progress.setAttribute('aria-labelledby','photo-progress-title');
+  progress.innerHTML=`<div class="photo-brand"><img src="public/euplexy-symbol.png" alt="">Euplexy</div>
+    <div class="photo-frame"><img alt="Your search photo"></div>
+    <h2 id="photo-progress-title" role="status">Searching for similar products…</h2>
+    <p>Comparing your photo with our catalogue</p>
+    <button type="button">Cancel search</button>`;
+  document.body.append(progress);
+  const preview=progress.querySelector('.photo-frame img');
+  function dismiss(){
+    if(progress.open)progress.close();
+    preview.removeAttribute('src');
+  }
+  progress.querySelector('button').onclick=reset;
+  progress.oncancel=e=>{e.preventDefault();reset()};
   const clear=document.createElement('button');clear.type='button';clear.textContent='Clear photo search';
-  notice.append(spinner,status,clear);document.getElementById('shop')?.prepend(notice);
+  notice.append(status,clear);document.getElementById('shop')?.prepend(notice);
   let generation=0;
   const cache=new Map();
   window.EuplexyPhotoSearch={results:null};
   function reset(){
-    generation++;window.EuplexyPhotoSearch.results=null;notice.hidden=true;spinner.hidden=true;
+    generation++;window.EuplexyPhotoSearch.results=null;notice.hidden=true;dismiss();
     pick.value=camera.value='';renderProducts();
   }
   function vector(image){
@@ -75,7 +87,9 @@
     if(dialog.open)dialog.close();
     const run=++generation,url=URL.createObjectURL(file);
     const minimumSearchTime=new Promise(resolve=>setTimeout(resolve,5000));
-    notice.hidden=false;spinner.hidden=false;status.textContent='Searching for similar products…';
+    notice.hidden=true;
+    preview.src=url;
+    progress.showModal();
     try{
       const target=vector(await loadPhoto(url)),list=products.slice(),matches=[];
       let cursor=0;
@@ -91,20 +105,22 @@
       await Promise.all(Array.from({length:8},worker));
       await minimumSearchTime;
       if(run!==generation)return;
-      spinner.hidden=true;
+      dismiss();notice.hidden=false;
       matches.sort((a,b)=>a.score-b.score);
       if(!matches.length){status.textContent='No searchable photos are available right now.';return}
       window.EuplexyPhotoSearch.results=matches.slice(0,24).map(m=>m.product);
       category='all';input.value='';renderProducts();
+      notice.scrollIntoView({block:'start'});
       status.textContent='Similar photos · '+Math.min(24,matches.length)+' results';
     }catch{
       if(run===generation){
-        spinner.hidden=true;status.textContent='Could not read that photo. Try a JPG or PNG.';
+        dismiss();notice.hidden=false;status.textContent='Could not read that photo. Try a JPG or PNG.';
       }
     }
     finally{URL.revokeObjectURL(url);pick.value=camera.value=''}
   }
   button.onclick=()=>dialog.showModal();
+  dialog.setAttribute('aria-label','Search by photo');
   dialog.querySelector('[data-gallery]').onclick=()=>pick.click();
   dialog.querySelector('[data-camera]').onclick=()=>camera.click();
   dialog.querySelector('[data-close]').onclick=()=>dialog.close();
@@ -118,5 +134,5 @@
     if(file){e.preventDefault();search(file)}
   });
   clear.onclick=reset;
-  input.addEventListener('input',()=>{if(window.EuplexyPhotoSearch.results)reset()});
+  input.addEventListener('input',()=>{if(!notice.hidden)reset()});
 })();
