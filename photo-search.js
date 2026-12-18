@@ -15,13 +15,15 @@
   document.body.append(dialog);
   const notice=document.createElement('div');notice.className='photo-search-notice';notice.hidden=true;
   const status=document.createElement('span');status.setAttribute('role','status');
+  const spinner=document.createElement('span');spinner.className='photo-search-spinner';
+  spinner.setAttribute('aria-hidden','true');spinner.hidden=true;
   const clear=document.createElement('button');clear.type='button';clear.textContent='Clear photo search';
-  notice.append(status,clear);document.getElementById('shop')?.prepend(notice);
+  notice.append(spinner,status,clear);document.getElementById('shop')?.prepend(notice);
   let generation=0;
   const cache=new Map();
   window.EuplexyPhotoSearch={results:null};
   function reset(){
-    generation++;window.EuplexyPhotoSearch.results=null;notice.hidden=true;
+    generation++;window.EuplexyPhotoSearch.results=null;notice.hidden=true;spinner.hidden=true;
     pick.value=camera.value='';renderProducts();
   }
   function vector(image){
@@ -72,7 +74,8 @@
     if(!file||!file.type.startsWith('image/'))return;
     if(dialog.open)dialog.close();
     const run=++generation,url=URL.createObjectURL(file);
-    notice.hidden=false;status.textContent='Finding similar products…';
+    const minimumSearchTime=new Promise(resolve=>setTimeout(resolve,5000));
+    notice.hidden=false;spinner.hidden=false;status.textContent='Searching for similar products…';
     try{
       const target=vector(await loadPhoto(url)),list=products.slice(),matches=[];
       let cursor=0;
@@ -86,13 +89,19 @@
         }
       }
       await Promise.all(Array.from({length:8},worker));
+      await minimumSearchTime;
       if(run!==generation)return;
+      spinner.hidden=true;
       matches.sort((a,b)=>a.score-b.score);
       if(!matches.length){status.textContent='No searchable photos are available right now.';return}
       window.EuplexyPhotoSearch.results=matches.slice(0,24).map(m=>m.product);
       category='all';input.value='';renderProducts();
       status.textContent='Similar photos · '+Math.min(24,matches.length)+' results';
-    }catch{if(run===generation)status.textContent='Could not read that photo. Try a JPG or PNG.'}
+    }catch{
+      if(run===generation){
+        spinner.hidden=true;status.textContent='Could not read that photo. Try a JPG or PNG.';
+      }
+    }
     finally{URL.revokeObjectURL(url);pick.value=camera.value=''}
   }
   button.onclick=()=>dialog.showModal();

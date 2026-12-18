@@ -14,6 +14,13 @@ body.marketplace-page .market-search .photo-search-button svg{
   padding:10px 0;font-size:14px
 }
 .photo-search-notice button{border:1px solid #a78268;border-radius:8px;padding:8px;background:transparent;color:inherit;cursor:pointer}
+.photo-search-notice [role=status]{flex:1}
+.photo-search-spinner:not([hidden]){
+  width:20px;height:20px;flex:0 0 20px;border:2px solid #bda18c55;
+  border-top-color:#a45d35;border-radius:50%;animation:photo-search-spin .8s linear infinite
+}
+@keyframes photo-search-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.photo-search-spinner:not([hidden]){animation:none}}
 @media(max-width:480px){
   body.marketplace-page .market-search .photo-search-button{flex-basis:36px;min-width:36px}
   body.marketplace-page .market-search>button#search-submit{flex-basis:56px;font-size:12px}
