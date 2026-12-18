@@ -110,3 +110,7 @@ body.marketplace-page .quick-add:hover,.chat-launcher:hover,.chat-form button:ho
 @media(hover:hover) and (pointer:fine){
  .social-link:hover span{max-width:90px;opacity:1;visibility:visible;margin-right:8px}
 }
+
+/* Navigation controls */
+nav a, nav a:hover, nav a:focus, .category-tabs a, .category-tabs button { text-decoration: none !important; }
+

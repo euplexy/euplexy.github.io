@@ -305,3 +305,14 @@ body.marketplace-page .product-art .product-image-link img,
 .clear-cart:hover{background:#fce8df;border-color:#b96850}
 .clear-cart:focus-visible{outline:2px solid #873e2c;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.clear-cart{transition:none}}
+
+/* Store navigation and delivery ticker */
+.marketplace-page a,.marketplace-page button,.account-page a,.account-page button,
+.admin-body button,.admin-body .admin-menu a{ text-decoration:none!important }
+.announcement{overflow:hidden;white-space:nowrap;display:block}
+.announcement-ticker{display:inline-block;min-width:max-content;animation:delivery-ticker 18s linear infinite}
+@keyframes delivery-ticker{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+@media(prefers-reduced-motion:reduce){.announcement-ticker{animation:none;min-width:0}}
+img[src*="/public/catalog/"]{background:#fff}
+body.marketplace-page .product-art:has(img[src*="/public/catalog/"]){background:#fff}
+body.marketplace-page img[src*="/public/catalog/"]:not([src$=".svg"]){filter:brightness(1.04)}

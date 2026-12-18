@@ -1,0 +1,530 @@
+[
+  {
+    "name": "Apple iPhone 13",
+    "category": "phones",
+    "subcategory": "iPhone",
+    "price": 7500,
+    "source": "https://cdn.shopwice.com/products/166119/variation-184614-167746/v1/image-800.webp",
+    "description": "## Overview\nApple iPhone 13 from the Euplexy catalogue. Choose the storage configuration that suits your everyday use.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "storage",
+    "option_values": [
+      "128 GB"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/00.webp"
+  },
+  {
+    "name": "Samsung Galaxy A17",
+    "category": "phones",
+    "subcategory": "Samsung",
+    "price": 2500,
+    "source": "https://cdn.shopwice.com/products/205804/gallery-205761/v1/image-320.webp",
+    "description": "## Overview\nSamsung Galaxy A17 from the Euplexy catalogue. A Galaxy smartphone for everyday communication.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "storage",
+    "option_values": [
+      "128 GB"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/01.webp"
+  },
+  {
+    "name": "Infinix Hot 50i",
+    "category": "phones",
+    "subcategory": "Infinix",
+    "price": 1900,
+    "source": "https://cdn.shopwice.com/products/189359/variation-190411-190413/v1/image-800.webp",
+    "description": "## Overview\nInfinix Hot 50i from the Euplexy catalogue. A smartphone for daily browsing and calls.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "storage",
+    "option_values": [
+      "128 GB"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/02.webp"
+  },
+  {
+    "name": "Google Pixel 8",
+    "category": "phones",
+    "subcategory": "Google Pixel",
+    "price": 3800,
+    "source": "https://cdn.shopwice.com/products/198217/main-198214/v1/image-320.webp",
+    "description": "## Overview\nGoogle Pixel 8 from the Euplexy catalogue. An Android smartphone for photography and everyday apps.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "storage",
+    "option_values": [
+      "128 GB"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/03.webp"
+  },
+  {
+    "name": "Samsung Galaxy A06",
+    "category": "phones",
+    "subcategory": "Samsung",
+    "price": 1125,
+    "source": "https://api.tezeon.com/media/products/prod_4292_9351ab.jpg",
+    "image": "https://euplexy.github.io/public/catalog/04.jpg",
+    "description": "## Overview\nSamsung Galaxy A06 from the Euplexy catalogue. A Samsung smartphone for everyday use.\n\n## Before ordering\nConfirm availability and fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": []
+  },
+  {
+    "name": "JBL Live 500BT Headphone",
+    "category": "phone-accessories",
+    "subcategory": "Headphones",
+    "price": 350,
+    "source": "https://cdn.shopwice.com/products/163149/gallery-163155/v2/image-320.webp",
+    "image": "https://euplexy.github.io/public/catalog/05.webp",
+    "description": "## Overview\nJBL Live 500BT Headphone from the Euplexy catalogue. Wireless headphones for everyday listening.\n\n## Before ordering\nConfirm availability and fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": []
+  },
+  {
+    "name": "Oraimo Slice Link 10000mAh 12W Power Bank",
+    "category": "phone-accessories",
+    "subcategory": "Power banks",
+    "price": 220,
+    "source": "https://cdn.shopwice.com/products/186542/main-186543/v1/image-320.webp",
+    "description": "## Overview\nOraimo Slice Link 10000mAh 12W Power Bank from the Euplexy catalogue. A portable power bank for compatible devices.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": [],
+    "image": "https://euplexy.github.io/public/catalog/06.webp"
+  },
+  {
+    "name": "Apple 20W USB C Power Adapter",
+    "category": "phone-accessories",
+    "subcategory": "Chargers & cables",
+    "price": 149,
+    "source": "https://cdn.shopwice.com/products/186051/main-186055/v1/image-1200.webp",
+    "description": "## Overview\nApple 20W USB C Power Adapter from the Euplexy catalogue. A USB-C power adapter for compatible charging setups.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": [],
+    "image": "https://euplexy.github.io/public/catalog/07.webp"
+  },
+  {
+    "name": "Black Silicone Case for Samsung Galaxy A17",
+    "category": "phone-accessories",
+    "subcategory": "Cases & covers",
+    "price": 99,
+    "source": "https://cdn.shopwice.com/products/205776/gallery-205778/v1/image-320.webp",
+    "description": "## Overview\nBlack Silicone Case for Samsung Galaxy A17 from the Euplexy catalogue. A silicone case for the specified phone model.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": [],
+    "image": "https://euplexy.github.io/public/catalog/08.webp"
+  },
+  {
+    "name": "New Aluminum Frame Magnetic Case",
+    "category": "phone-accessories",
+    "subcategory": "Other accessories",
+    "price": 99,
+    "source": "https://api.tezeon.com/media/products/case_image_i8McMvF.webp",
+    "image": "https://euplexy.github.io/public/catalog/09.webp",
+    "description": "## Overview\nNew Aluminum Frame Magnetic Case from the Euplexy catalogue. A magnetic phone case. Check model compatibility before ordering.\n\n## Before ordering\nConfirm availability and fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": []
+  },
+  {
+    "name": "Lattafa Khamrah EDP 100ml",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "price": 480,
+    "source": "https://cdn.shopify.com/s/files/1/0668/6831/4368/files/lattafa-khamrah-edp-spray-3-4-oz-6291108737194_3-255743.webp?v=1764059761",
+    "description": "## Overview\nLattafa Khamrah EDP 100ml from the Euplexy catalogue. A Dubai fragrance from Lattafa. Check the bottle size and scent preference before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "volume",
+    "option_values": [
+      "100 ml"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/10.jpg"
+  },
+  {
+    "name": "Lattafa Eclaire EDP 100ml",
+    "category": "perfumes",
+    "subcategory": "Women’s fragrance",
+    "price": 480,
+    "source": "https://cdn.shopify.com/s/files/1/0668/6831/4368/files/lattafa-unisex-eclaire-edp-spray-34-oz-fragrances-6290362340638.jpg?v=1764059462",
+    "description": "## Overview\nLattafa Eclaire EDP 100ml from the Euplexy catalogue. A Dubai fragrance from Lattafa. Check the bottle size and scent preference before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "volume",
+    "option_values": [
+      "100 ml"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/11.jpg"
+  },
+  {
+    "name": "Lattafa Khamrah Qahwa EDP 100ml",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "price": 480,
+    "source": "https://cdn.shopify.com/s/files/1/0668/6831/4368/files/6290360593661_2.webp?v=1764059407",
+    "description": "## Overview\nLattafa Khamrah Qahwa EDP 100ml from the Euplexy catalogue. A Dubai fragrance from Lattafa. Check the bottle size and scent preference before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "volume",
+    "option_values": [
+      "100 ml"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/12.jpg"
+  },
+  {
+    "name": "Lattafa Yara EDP 100ml",
+    "category": "perfumes",
+    "subcategory": "Women’s fragrance",
+    "price": 480,
+    "source": "https://cdn.shopify.com/s/files/1/0668/6831/4368/files/lattafa-ladies-yara-edp-spray-338-oz-fragrances-6291108730515.jpg?v=1764059669",
+    "description": "## Overview\nLattafa Yara EDP 100ml from the Euplexy catalogue. A Dubai fragrance from Lattafa. Check the bottle size and scent preference before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "volume",
+    "option_values": [
+      "100 ml"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/13.jpg"
+  },
+  {
+    "name": "Lattafa Asad EDP 100ml",
+    "category": "perfumes",
+    "subcategory": "Men’s fragrance",
+    "price": 480,
+    "source": "https://cdn.shopify.com/s/files/1/0668/6831/4368/files/6291108735411HAS_f93f609f-17b0-4e52-8198-b49267a8dc5f.webp?v=1757502852",
+    "description": "## Overview\nLattafa Asad EDP 100ml from the Euplexy catalogue. A Dubai fragrance from Lattafa. Check the bottle size and scent preference before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "volume",
+    "option_values": [
+      "100 ml"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/14.jpg"
+  },
+  {
+    "name": "Lattafa Oud Mood EDP 100ml",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "price": 480,
+    "source": "https://cdn.shopify.com/s/files/1/0668/6831/4368/files/6291106065114-2-1000x1000h.png?v=1764059988",
+    "description": "## Overview\nLattafa Oud Mood EDP 100ml from the Euplexy catalogue. A Dubai fragrance from Lattafa. Check the bottle size and scent preference before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "volume",
+    "option_values": [
+      "100 ml"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/15.png"
+  },
+  {
+    "name": "Lattafa Badee Al Oud For Glory EDP 100ml",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "price": 480,
+    "source": "https://cdn.shopify.com/s/files/1/0668/6831/4368/files/51BBLePpyHL._SS1200.jpg?v=1764059508",
+    "description": "## Overview\nLattafa Badee Al Oud For Glory EDP 100ml from the Euplexy catalogue. A Dubai fragrance from Lattafa. Check the bottle size and scent preference before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "volume",
+    "option_values": [
+      "100 ml"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/16.jpg"
+  },
+  {
+    "name": "Lattafa Yara Candy EDP 100ml",
+    "category": "perfumes",
+    "subcategory": "Women’s fragrance",
+    "price": 480,
+    "source": "https://cdn.shopify.com/s/files/1/0668/6831/4368/files/lattafa-ladies-yara-candy-edp-spray-34-oz-fragrances-6290360599168_2.jpg?v=1764059344",
+    "description": "## Overview\nLattafa Yara Candy EDP 100ml from the Euplexy catalogue. A Dubai fragrance from Lattafa. Check the bottle size and scent preference before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "volume",
+    "option_values": [
+      "100 ml"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/17.jpg"
+  },
+  {
+    "name": "Lattafa Badee Al Oud Honor & Glory EDP 100ml",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "price": 480,
+    "source": "https://cdn.shopify.com/s/files/1/0668/6831/4368/files/lattafa-unisex-badee-al-oud-honor-glory-edp-spray-34-oz-fragrances-6290360593135.jpg?v=1757501593",
+    "description": "## Overview\nLattafa Badee Al Oud Honor & Glory EDP 100ml from the Euplexy catalogue. A Dubai fragrance from Lattafa. Check the bottle size and scent preference before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "volume",
+    "option_values": [
+      "100 ml"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/18.jpg"
+  },
+  {
+    "name": "Lattafa Ajwad EDP 60ml",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "price": 350,
+    "source": "https://cdn.shopify.com/s/files/1/0981/5703/5806/files/lattafa-ajwad-perfume-for-unisex-7396746.webp?v=1783810146",
+    "description": "## Overview\nLattafa Ajwad EDP 60ml from the Euplexy catalogue. A Lattafa fragrance in a 60 ml bottle.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "volume",
+    "option_values": [
+      "60 ml"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/19.jpg"
+  },
+  {
+    "name": "Lattafa Yara Tous Body Mist",
+    "category": "perfumes",
+    "subcategory": "Body mists",
+    "price": 220,
+    "source": "https://cdn.shopify.com/s/files/1/0763/4275/5544/files/lattafa-yara-tous-body-mist.webp?v=1796235166",
+    "description": "## Overview\nLattafa Yara Tous Body Mist from the Euplexy catalogue. A lighter fragrance format for everyday use.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": [],
+    "image": "https://euplexy.github.io/public/catalog/20.jpg"
+  },
+  {
+    "name": "Burgundy Tailored Blazer & Skirt Set",
+    "category": "fashion",
+    "subcategory": "Women’s clothing",
+    "price": 420,
+    "source": "AI-generated illustrative product image",
+    "description": "## Overview\nDUMAWomen Fall Ankora Red Wine Red Coat and Skirt Set from the Euplexy catalogue. A coordinated fashion piece. Review the fit and sizing before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "custom",
+    "option_values": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/21-studio.png"
+  },
+  {
+    "name": "Brown Patterned Long-Sleeve Shirt",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "price": 180,
+    "source": "AI-generated illustrative product image",
+    "description": "## Overview\nDUMA Cowboy Style Men Long Sleeve Shirt, 3D Digital Printed from the Euplexy catalogue. A coordinated fashion piece. Review the fit and sizing before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "custom",
+    "option_values": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/22-studio.png"
+  },
+  {
+    "name": "Puma Caven 2.0 White Sneaker",
+    "category": "fashion",
+    "subcategory": "Shoes",
+    "price": 350,
+    "source": "https://cdn.shopwice.com/products/204857/variation-204866-204908/v1/image-1200.webp",
+    "description": "## Overview\nPuma Caven 2.0 White Sneaker from the Euplexy catalogue. A white and black sneaker for casual styling.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "shoe_size",
+    "option_values": [
+      "EU 38",
+      "EU 39",
+      "EU 40",
+      "EU 41",
+      "EU 42"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/23.webp"
+  },
+  {
+    "name": "Designer Tote Bag",
+    "category": "fashion",
+    "subcategory": "Bags",
+    "price": 300,
+    "source": "AI-generated illustrative product image",
+    "description": "## Overview\nDesigner Tote Bag from the Euplexy catalogue. A tote for carrying everyday essentials.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": [],
+    "image": "https://euplexy.github.io/public/catalog/24-studio.png"
+  },
+  {
+    "name": "Square Frame Sunglasses",
+    "category": "fashion",
+    "subcategory": "Accessories",
+    "price": 150,
+    "source": "AI-generated illustrative product image",
+    "description": "## Overview\nSquare Frame Sunglasses from the Euplexy catalogue. Square-frame sunglasses for everyday styling.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": [],
+    "image": "https://euplexy.github.io/public/catalog/25-studio.png"
+  },
+  {
+    "name": "Puma Caven 2.0 White Sneaker",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "price": 350,
+    "source": "https://cdn.shopwice.com/products/204857/variation-204866-204908/v1/image-1200.webp",
+    "description": "## Overview\nPuma Caven 2.0 White Sneaker from the Euplexy catalogue. A white low-top sneaker for casual outfits.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "shoe_size",
+    "option_values": [
+      "EU 38",
+      "EU 39",
+      "EU 40",
+      "EU 41",
+      "EU 42"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/26.webp"
+  },
+  {
+    "name": "Woven Chunky Heel Slides",
+    "category": "shoes",
+    "subcategory": "Sandals",
+    "price": 250,
+    "source": "AI-generated illustrative product image",
+    "description": "## Overview\nWoven Chunky Heel Slides from the Euplexy catalogue. Woven slides with a chunky heel.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "shoe_size",
+    "option_values": [
+      "EU 36",
+      "EU 37",
+      "EU 38",
+      "EU 39",
+      "EU 40"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/27-studio.png"
+  },
+  {
+    "name": "Hanslet Black Leather Patterned Loafer",
+    "category": "shoes",
+    "subcategory": "Formal shoes",
+    "price": 300,
+    "source": "https://cdn.shopwice.com/products/170217/variation-170224-170218/v1/image-640.webp",
+    "description": "## Overview\nHanslet Black Leather Patterned Loafer from the Euplexy catalogue. A black patterned leather loafer for smart outfits.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "shoe_size",
+    "option_values": [
+      "EU 40",
+      "EU 41",
+      "EU 42",
+      "EU 43",
+      "EU 44"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/28.webp"
+  },
+  {
+    "name": "PVC Flip Flop Slides",
+    "category": "shoes",
+    "subcategory": "Other shoes",
+    "price": 90,
+    "source": "AI-generated illustrative product image",
+    "description": "## Overview\nPVC Flip Flop Slides from the Euplexy catalogue. A lightweight slide for casual wear.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "shoe_size",
+    "option_values": [
+      "EU 36",
+      "EU 37",
+      "EU 38",
+      "EU 39",
+      "EU 40"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/29-studio.png"
+  },
+  {
+    "name": "Playstation 5 Console Standard Disc Edition Slim 1TB",
+    "category": "other",
+    "subcategory": "Consoles",
+    "price": 6500,
+    "source": "https://cdn.shopwice.com/products/196565/main-196568/v1/image-1200.webp",
+    "description": "## Overview\nPlaystation 5 Console Standard Disc Edition Slim 1TB from the Euplexy catalogue. A PlayStation console for compatible games.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": [],
+    "image": "https://euplexy.github.io/public/catalog/30.webp"
+  },
+  {
+    "name": "Nintendo Switch Pro Controller",
+    "category": "other",
+    "subcategory": "Gaming",
+    "price": 550,
+    "source": "https://cdn.shopwice.com/products/198675/main-198703/v1/image-800.webp",
+    "image": "https://euplexy.github.io/public/catalog/31.webp",
+    "description": "## Overview\nNintendo Switch Pro Controller from the Euplexy catalogue. A controller for compatible Nintendo Switch setups.\n\n## Before ordering\nConfirm availability and fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": []
+  },
+  {
+    "name": "Netflix subscription · 1 month",
+    "category": "services",
+    "subcategory": "Netflix subscriptions",
+    "price": 85,
+    "source": "logo:netflix",
+    "description": "## Overview\nNetflix subscription · 1 month from the Euplexy catalogue. A digital service. Confirm eligibility and fulfilment details before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": [],
+    "image": "https://euplexy.github.io/public/catalog/33-netflix.svg"
+  },
+  {
+    "name": "Spotify Premium · 1 month",
+    "category": "services",
+    "subcategory": "Spotify subscriptions",
+    "price": 45,
+    "source": "logo:spotify",
+    "description": "## Overview\nSpotify Premium · 1 month from the Euplexy catalogue. A digital service. Confirm eligibility and fulfilment details before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": [],
+    "image": "https://euplexy.github.io/public/catalog/34-spotify.svg"
+  },
+  {
+    "name": "MTN Ghana Data Bundle",
+    "category": "services",
+    "subcategory": "MTN Data",
+    "price": 10,
+    "source": "logo:mtn",
+    "description": "## Overview\nMTN Ghana Data Bundle from the Euplexy catalogue. A digital service. Confirm eligibility and fulfilment details before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "data",
+    "option_values": [
+      "1 GB",
+      "2 GB",
+      "5 GB",
+      "10 GB"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/35-mtn.svg"
+  },
+  {
+    "name": "AT Ghana Data Bundle",
+    "category": "services",
+    "subcategory": "AirtelTigo Data",
+    "price": 10,
+    "source": "logo:at",
+    "description": "## Overview\nAT Ghana Data Bundle from the Euplexy catalogue. A digital service. Confirm eligibility and fulfilment details before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "data",
+    "option_values": [
+      "1 GB",
+      "2 GB",
+      "5 GB",
+      "10 GB"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/36-at.svg"
+  },
+  {
+    "name": "Telecel Ghana Data Bundle",
+    "category": "services",
+    "subcategory": "Telecel Data",
+    "price": 10,
+    "source": "logo:telecel",
+    "description": "## Overview\nTelecel Ghana Data Bundle from the Euplexy catalogue. A digital service. Confirm eligibility and fulfilment details before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "data",
+    "option_values": [
+      "1 GB",
+      "2 GB",
+      "5 GB",
+      "10 GB"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/37-telecel.svg"
+  },
+  {
+    "name": "Ghana Mobile Data Bundle",
+    "category": "services",
+    "subcategory": "Data subscriptions",
+    "price": 10,
+    "source": "logo:data",
+    "description": "## Overview\nGhana Mobile Data Bundle from the Euplexy catalogue. A digital service. Confirm eligibility and fulfilment details before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "data",
+    "option_values": [
+      "1 GB",
+      "2 GB",
+      "5 GB",
+      "10 GB"
+    ],
+    "image": "https://euplexy.github.io/public/catalog/38-data.svg"
+  },
+  {
+    "name": "Game Account Boosting",
+    "category": "services",
+    "subcategory": "Account boosting",
+    "price": 250,
+    "source": "logo:gamingservice",
+    "description": "## Overview\nGame Account Boosting from the Euplexy catalogue. A digital service. Confirm eligibility and fulfilment details before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": [],
+    "image": "https://euplexy.github.io/public/catalog/39-gamingservice.svg"
+  },
+  {
+    "name": "Digital Service Request",
+    "category": "services",
+    "subcategory": "Other services",
+    "price": 50,
+    "source": "logo:service",
+    "description": "## Overview\nDigital Service Request from the Euplexy catalogue. A digital service. Confirm eligibility and fulfilment details before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "option_type": "",
+    "option_values": [],
+    "image": "https://euplexy.github.io/public/catalog/40-service.svg"
+  }
+]
