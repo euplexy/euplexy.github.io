@@ -131,7 +131,7 @@
       ['Delivery',()=>{message('Euplexy serves Ghana. Enter your region and landmark or location at checkout for physical deliveries. Contact us for delivery timing and fees.');link('Contact on WhatsApp','https://wa.me/233509936719',true);back()}],
       ['Payments & vouchers',()=>{message('Sign in and continue to checkout. You can enter a voucher there. Payment instructions are shown after saving your order.');back()}],
       ['My account',()=>{message('Open My Account to sign in, create an account or reset your password.');link('Open My Account','account.html');back()}],
-      ['About us',()=>{message('Learn about Euplexy, our store in Accra and the collections we offer.');link('Open About Us','about.html');back()}],
+      ['About us',()=>{message('Learn about Euplexy, our store in Ghana and the collections we offer.');link('Open About Us','about.html');back()}],
       ['Contact support',()=>{message('The Euplexy team can assist you on WhatsApp.');link('Chat on WhatsApp','https://wa.me/233509936719',true);back()}]
     ]);
   }

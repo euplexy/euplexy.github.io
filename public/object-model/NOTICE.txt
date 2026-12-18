@@ -1,0 +1,13 @@
+Euplexy on-device object search
+
+TensorFlow.js 4.22.0
+Copyright 2024 Google LLC
+Licensed under Apache License 2.0.
+https://www.npmjs.com/package/@tensorflow/tfjs
+
+MobileNetV2 1.0 224 TensorFlow.js model
+Source: https://storage.googleapis.com/tfjs-models/savedmodel/mobilenet_v2_1.0_224/
+TensorFlow Models project: https://github.com/tensorflow/tfjs-models
+
+The catalogue embedding index was generated from grayscale images using
+this model. Customer photos are processed in the browser.

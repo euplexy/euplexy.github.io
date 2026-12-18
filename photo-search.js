@@ -1,4 +1,4 @@
-// Search locally using colour, edges and spatial layout. Customer photos stay on the device.
+// Search locally using grayscale object embeddings. Customer photos stay on the device.
 (()=>{
   const bar=document.querySelector('.market-search'), input=document.getElementById('search');
   const button=bar?.querySelector('.photo-search-button');
@@ -30,8 +30,9 @@
   const title=progress.querySelector('h2'),description=progress.querySelector('p');
   let activeUrl='',sampleRequest;
   function samples(){
-    return sampleRequest??=fetch('public/photo-samples.json',{cache:'no-cache'})
-      .then(r=>r.json()).catch(()=>({}));
+    return sampleRequest??=fetch('public/object-embeddings.json')
+      .then(r=>{if(!r.ok)throw new Error('Object index unavailable');return r.json()})
+      .catch(error=>{sampleRequest=null;throw error});
   }
   function dismiss(){
     if(activeUrl)URL.revokeObjectURL(activeUrl);
@@ -52,29 +53,6 @@
     generation++;window.EuplexyPhotoSearch.results=null;notice.hidden=true;dismiss();
     pick.value=camera.value='';renderProducts();
   }
-  function vector(image){
-    const canvas=document.createElement('canvas');canvas.width=canvas.height=16;
-    const ctx=canvas.getContext('2d');
-    ctx.fillStyle='#fff';ctx.fillRect(0,0,16,16);
-    ctx.drawImage(image,0,0,16,16);
-    return describe(ctx.getImageData(0,0,16,16).data,4);
-  }
-  function describe(data,stride){
-    const colour=new Array(64).fill(0),gray=[],edges=new Array(64).fill(0);
-    let count=0;
-    for(let i=0;i<data.length;i+=stride){
-      const r=data[i],g=data[i+1],b=data[i+2];
-      gray.push((r*.299+g*.587+b*.114)/255);
-      if(Math.min(r,g,b)>235)continue;
-      colour[(r>>6)*16+(g>>6)*4+(b>>6)]++;count++;
-    }
-    for(let y=1;y<15;y++)for(let x=1;x<15;x++){
-      const i=y*16+x;
-      edges[(y>>1)*8+(x>>1)]+=Math.abs(gray[i+1]-gray[i-1])+Math.abs(gray[i+16]-gray[i-16]);
-    }
-    const strength=edges.reduce((a,b)=>a+b,0);
-    return {colour:colour.map(n=>n/Math.max(1,count)),edges:edges.map(n=>n/Math.max(1,strength)),gray};
-  }
   function loadPhoto(url,remote=false){
     return new Promise((resolve,reject)=>{
       const image=new Image();
@@ -87,15 +65,11 @@
   }
   function features(src){
     if(!cache.has(src.href)){
-      const promise=loadPhoto(src.href,src.origin!==location.origin).then(vector)
+      const promise=loadPhoto(src.href,src.origin!==location.origin).then(image=>EuplexyObjectModel.embed(image))
         .catch(error=>{cache.delete(src.href);throw error});
       cache.set(src.href,promise);
     }
     return cache.get(src.href);
-  }
-  function distance(a,b){
-    const diff=(x,y)=>x.reduce((sum,n,i)=>sum+Math.abs(n-y[i]),0);
-    return .25*diff(a.colour,b.colour)+.35*diff(a.edges,b.edges)+.4*diff(a.gray,b.gray)/256;
   }
   function search(file){
     if(!file?.type.startsWith('image/'))return;
@@ -112,17 +86,20 @@
     other.onclick=()=>{reset();dialog.showModal()};
     confirm.onclick=()=>scan(run);
     progress.showModal();
-    samples();
+    // Warm the index and model while the customer reviews the photo.
+    samples().catch(()=>{});
+    EuplexyObjectModel.load().catch(()=>{});
   }
   async function scan(run){
     confirm.hidden=other.hidden=true;
     progress.classList.add('scanning');
-    title.textContent='Searching for similar products…';
-    description.textContent='Comparing your photo with our catalogue';
+    title.textContent='Searching for similar objects…';
+    description.textContent='Comparing shapes and features with our catalogue';
     try{
       const [index]=await Promise.all([samples(),preview.decode(),window.euplexyCatalogueReady]);
       if(run!==generation)return;
-      const target=vector(preview),matches=[],pending=[];
+      const target=await EuplexyObjectModel.embed(preview),matches=[],pending=[];
+      if(run!==generation)return;
       const base=new URL('public/',document.baseURI).href;
       for(const product of products){
         let best;
@@ -132,9 +109,8 @@
           const href=new URL(photo,document.baseURI).href;
           const key=href.startsWith(base)?decodeURIComponent(href.slice(base.length).split(/[?#]/)[0]):'';
           if(!Object.hasOwn(index,key))continue;
-          if(!cache.has(href))cache.set(href,describe(Uint8Array.from(atob(index[key]),c=>c.charCodeAt(0)),3));
-          const score=distance(target,cache.get(href));
-          if(!best||score<best.score)best={product,photo,score};
+          const score=EuplexyObjectModel.similarity(target,index[key]);
+          if(score>=0&&(!best||score>best.score))best={product,photo,score};
         }
         if(best)matches.push(best);
         else if(product.image)pending.push(product);
@@ -146,7 +122,7 @@
           try{
             const photo=product.image;
             const data=await features(new URL(photo,document.baseURI));
-            if(!finished)matches.push({product,photo,score:distance(target,data)});
+            if(!finished)matches.push({product,photo,score:EuplexyObjectModel.similarity(target,data)});
           }catch{}
         }
       }
@@ -157,7 +133,7 @@
       }
       if(run!==generation)return;
       finished=true;
-      matches.sort((a,b)=>a.score-b.score);
+      matches.sort((a,b)=>b.score-a.score);
       if(!matches.length)throw new Error('No matches');
       const best=matches[0];
       progress.classList.remove('scanning');
@@ -168,15 +144,14 @@
       confirm.hidden=other.hidden=false;
       confirm.textContent='Yes, view product';
       confirm.onclick=()=>{
-        const colour=Object.keys(best.product.colorImages||{}).find(c=>best.product.colorImages[c]===best.photo);
-        dismiss();openProductDetails(best.product.id,colour||'');
+        dismiss();openProductDetails(best.product.id);
       };
       other.textContent='See similar products';
       other.onclick=()=>{
         dismiss();notice.hidden=false;
         window.EuplexyPhotoSearch.results=matches.slice(0,24).map(m=>m.product);
         category='all';input.value='';renderProducts();
-        status.textContent='Similar photos · '+Math.min(24,matches.length)+' results';
+        status.textContent='Similar objects · '+Math.min(24,matches.length)+' results';
         notice.scrollIntoView({block:'start'});
       };
       confirm.focus();

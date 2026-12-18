@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><base href="/"><script src="object-search-model.js"></script></head>
+<body>Indexing catalogue images…
+<script>
+(async()=>{
+  const report=async data=>fetch('/__index/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  try{
+    const paths=Object.keys(await (await fetch('public/photo-samples.json')).json());
+    await EuplexyObjectModel.load();
+    const batch={};let count=0;
+    for(const path of paths){
+      try{
+        const image=new Image();image.src='public/'+path.split('/').map(encodeURIComponent).join('/');
+        await image.decode();batch[path]=await EuplexyObjectModel.embed(image);count++;
+      }catch(error){await report({warning:path+': '+error.message})}
+      if(count && count%10===0){
+        await report({batch,count});for(const key of Object.keys(batch))delete batch[key];
+      }
+    }
+    await report({batch,count,done:true});
+  }catch(error){await report({error:String(error.stack||error)})}
+})();
+</script></body></html>

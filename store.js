@@ -19,7 +19,7 @@ const DEFAULT_PRODUCTS=[
  {id:11,name:'Netflix subscription · 1 month',category:'services',subcategory:'Netflix subscriptions',price:85,image:'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=900&q=85',badge:'Digital service',tone:'1 month'},
  {id:12,name:'Spotify Premium · 1 month',category:'services',subcategory:'Spotify subscriptions',price:45,image:'https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=900&q=85',badge:'Digital service',tone:'1 month'},
 ];
-const DEFAULT_SETTINGS={announcement:'Accra, Ghana · Fast delivery across Ghana',heroTitle:'QUALITY &',heroAccent:'EXCELLENCE',heroDescription:'Thoughtfully selected phones, accessories, fragrance, fashion and digital services. Proudly serving you since 2022.',sections:DEFAULT_SECTIONS};
+const DEFAULT_SETTINGS={announcement:'Ghana · Fast delivery across Ghana',heroTitle:'QUALITY &',heroAccent:'EXCELLENCE',heroDescription:'Thoughtfully selected phones, accessories, fragrance, fashion and digital services. Proudly serving you since 2022.',sections:DEFAULT_SECTIONS};
 const $=id=>document.getElementById(id);
 const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
 const esc=(value='')=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
