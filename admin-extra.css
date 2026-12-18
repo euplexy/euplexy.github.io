@@ -71,3 +71,11 @@
   .admin-body .admin-sidebar.is-menu-open{animation:admin-drawer-in .2s ease-out}
   @keyframes admin-drawer-in{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 }
+/* Product options and colour photos */
+.admin-product-options{display:grid;gap:12px;border:1px solid #ded6ce;border-radius:12px;padding:16px;min-width:0}
+.admin-product-options h3,.admin-product-options p{margin:0}
+.admin-product-options p,.admin-product-options small{font-size:12px;color:#6c625b;line-height:1.5}
+.admin-product-options .admin-secondary{justify-self:start}
+#color-photo-rows{display:grid;gap:10px}
+.color-photo-row{display:grid;gap:8px;padding:10px;border:1px solid #ded6ce;border-radius:8px;min-width:0}
+.color-photo-row input{width:100%;min-width:0;border:1px solid #d8d0c8;border-radius:6px;padding:8px;background:#fff;color:#222}

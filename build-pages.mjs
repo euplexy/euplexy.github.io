@@ -44,6 +44,11 @@ const render = source => {
   html = html.replace(/<link\s+rel="icon"[^>]*>/gi, '')
     .replace(/<meta\s+name="theme-color"[^>]*>/gi, '<meta name="theme-color" content="#fcba8a">')
     .replace(/width=device-width,\s*initial-scale=1(?:\.0)?/gi, 'width=device-width, initial-scale=1, viewport-fit=cover');
+  if (html.includes('src="store.js"') || html.includes('src="admin.js"')) {
+    const scripts = '<script src="product-options.js" defer></script>' +
+      (html.includes('src="admin.js"') ? '<script src="admin-product-options.js" defer></script>' : '');
+    html = html.replace('</head>', scripts + '\n</head>');
+  }
   if (html.includes('src="store.js"'))
     html = html.replace(/<\/head>/i, '<script src="paystack-client.js" defer></script>\n<script src="ghana-address.js" defer></script>\n</head>');
   html = html.replace(/src="([a-zA-Z0-9_-]+\.js)"/g, (_, file) => {

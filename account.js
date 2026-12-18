@@ -30,7 +30,7 @@
     return '<div class="purchase-heading"><div><span class="eyebrow">Your orders</span><h2 class="serif">Purchase history</h2></div><a class="account-submit" href="shop.html">Shop products</a></div>'+
       (orders.length?'<div class="purchase-list">'+orders.map(order=>
         '<article class="purchase-card"><header><div><strong>Order '+esc(order.id)+'</strong><span>'+date(order.createdAt)+'</span></div><span class="purchase-status">'+esc(track.label(order.status))+'</span></header><ul>'+
-        (order.items||[]).map(item=>'<li><span>'+esc(item.name)+(item.color?' · '+esc(item.color):'')+' × '+(Number(item.quantity)||1)+'</span><strong>'+money(item.lineTotal??Number(item.unitPrice||0)*Number(item.quantity||1))+'</strong></li>').join('')+
+        (order.items||[]).map(item=>'<li><span>'+esc(item.name)+(item.color?' · '+esc(item.color):'')+(item.option?' · '+esc(item.option):'')+' × '+(Number(item.quantity)||1)+'</span><strong>'+money(item.lineTotal??Number(item.unitPrice||0)*Number(item.quantity||1))+'</strong></li>').join('')+
         '</ul><footer><span>'+(order.voucher?'Voucher '+esc(order.voucher)+' · ':'')+'Total</span><strong>'+money(order.total)+'</strong></footer></article>'
       ).join('')+'</div>':'<div class="account-empty"><h3>No purchases yet</h3><p>Orders placed while signed in will appear here.</p><a class="account-submit" href="shop.html">Browse products</a></div>');
   }

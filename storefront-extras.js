@@ -184,22 +184,29 @@
     const colors=Array.isArray(product.colors)?product.colors:[];
     if(colors.length){
       message('Choose a color for '+product.name+'.');
-      options([...colors.map(color=>[color,()=>chooseQuantity(product,color,category,page),true]),
+      options([...colors.map(color=>[color,()=>chooseOption(product,color,category,page),true]),
         ['Back to products',()=>orderPage(category,page)]]);return;
     }
-    chooseQuantity(product,'',category,page);
+    chooseOption(product,'',category,page);
   }
-  function chooseQuantity(product,color,category,page){
-    message('How many '+product.name+' would you like?');
-    options([... [1,2,3,4,5,10,20].map(qty=>[String(qty),()=>confirmItem(product,color,qty,category,page)]),
+  function chooseOption(product,color,category,page){
+    const values=Array.isArray(product.optionValues)?product.optionValues:[];
+    if(!values.length){chooseQuantity(product,color,category,page,'');return}
+    message('Choose an option for '+product.name+'.');
+    options([...values.map(option=>[option,()=>chooseQuantity(product,color,category,page,option)]),
       ['Back to products',()=>orderPage(category,page)]]);
   }
-  function confirmItem(product,color,quantity,category,page){
-    message(product.name+(color?' · '+color:'')+' × '+quantity+' · '+price(product.displayPrice*quantity));
+  function chooseQuantity(product,color,category,page,option){
+    message('How many '+product.name+' would you like?');
+    options([... [1,2,3,4,5,10,20].map(qty=>[String(qty),()=>confirmItem(product,color,qty,category,page,option)]),
+      ['Back to products',()=>orderPage(category,page)]]);
+  }
+  function confirmItem(product,color,quantity,category,page,option){
+    message(product.name+(color?' · '+color:'')+(option?' · '+option:'')+' × '+quantity+' · '+price(shopping().price(product.id,option)*quantity));
     options([['Add to cart',()=>{
-      if(!shopping()?.add(product.id,color,quantity)){
+      if(!shopping()?.add(product.id,color,quantity,option)){
         message('This item could not be added. Check the available color or the limit of 20 per item.');
-        options([['Choose quantity',()=>chooseQuantity(product,color,category,page)],['Review cart',reviewCart]]);return;
+        options([['Choose quantity',()=>chooseQuantity(product,color,category,page,option)],['Review cart',reviewCart]]);return;
       }
       message('Added to your cart. What would you like to do next?');
       options([['Checkout',openCheckout],['Review cart',reviewCart],['Add another product',orderSections],['Main menu',mainMenu]]);
@@ -208,7 +215,7 @@
   function reviewCart(){
     const rows=shopping()?.cart()||[];
     if(!rows.length){message('Your cart is empty.');options([['Choose a product',startOrder],['Main menu',mainMenu]]);return}
-    message(rows.map(row=>row.name+(row.color?' · '+row.color:'')+' × '+row.quantity+' — '+price(row.price*row.quantity)).join('\n'));
+    message(rows.map(row=>row.name+(row.color?' · '+row.color:'')+(row.option?' · '+row.option:'')+' × '+row.quantity+' — '+price(row.price*row.quantity)).join('\n'));
     message('Subtotal: '+price(rows.reduce((sum,row)=>sum+row.price*row.quantity,0)));
     options([['Checkout',openCheckout],['Add another product',orderSections],['Main menu',mainMenu]]);
   }

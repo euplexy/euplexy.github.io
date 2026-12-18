@@ -221,3 +221,10 @@ body.marketplace-page .account-local-note{font-size:11px!important}
  .product-page-content .product-detail-copy h1{font-size:25px}
  .product-page-content .detail-purchase{padding:15px}
 }
+/* Selectable sizes and capacities */
+.detail-options{display:grid;gap:9px;margin:18px 0}
+.detail-options>span{font-size:13px;font-weight:700}
+.detail-selected-option{font-weight:500;color:#625b55}
+.detail-options [role=group]{display:flex;flex-wrap:wrap;gap:8px}
+.detail-options button{background:#fff;border:1px solid #ccc5be;border-radius:8px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.detail-options button[aria-pressed=true]{border-color:#92552e;background:#fff0e5;box-shadow:0 0 0 1px #92552e}

@@ -78,7 +78,7 @@
       const values=new FormData(form);
       const payload={name:String(values.get('name')||'').trim(),phone:String(values.get('phone')||'').trim(),
         region:String(values.get('region')||''),address:String(values.get('address')||''),
-        items:cart.map(row=>({product_id:Number(row.id),quantity:Number(row.quantity),color:row.color||''})),
+        items:cart.map(row=>({product_id:Number(row.id),quantity:Number(row.quantity),color:row.color||'',option:row.option||''})),
         voucher:activePromo?.code||null};
       const fingerprint=await digest([currentCustomer.id,payload]), cartHash=await digest(cart);
       const previous=read(), requestId=previous?.fingerprint===fingerprint?previous.requestId:crypto.randomUUID();
