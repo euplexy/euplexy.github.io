@@ -53,7 +53,7 @@
     if(field.value.trim()&&field.value!==previous)return;
     const sub=$('product-subcategory').value||'',category=$('product-category').value;
     const match=guides.find(([pattern])=>pattern.test(sub));
-    const guide=match||fallback[category]||fallback.other;
+    const guide=match||[null,...(fallback[category]||fallback.other)];
     const name=$('product-name').value.trim();
     previous='## Overview\n'+(name?name+' is available from Euplexy. ':(!match&&sub?'Explore our '+sub+' selection. ':''))+guide[1]+'\n\n## Things to consider\nCheck '+guide[2].toLowerCase()+' when choosing this item.\n\n## Before ordering\nConfirm available options and any additional details with Euplexy.';
     field.value=previous;refresh();

@@ -111,3 +111,27 @@
 .visual-description .admin-secondary{justify-self:start;font-size:12px;padding:8px 11px}
 .visual-description textarea,.visual-description input{width:100%;min-width:0}
 .visual-description>button{background:#28231f;color:white}
+
+#reward-settings{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+#reward-settings .reward-switch{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600}
+#reward-settings .reward-switch input{width:18px;height:18px;accent-color:#26201d}
+#reward-message,.reward-hint,#referral-count{font-size:14px;line-height:1.6}
+#referrals-panel .admin-table-wrap{margin-top:18px}
+#referrals-panel td{white-space:normal;overflow-wrap:anywhere}
+#referrals-panel small{display:block;margin-top:5px;opacity:.8}
+@media(max-width:700px){
+ #reward-settings{grid-template-columns:minmax(0,1fr)}
+ #referrals-panel .admin-table{min-width:0;width:100%}
+ #referrals-panel thead{display:none}
+ #referrals-panel tr{display:grid;padding:12px 0;border-bottom:1px solid #8885}
+ #referrals-panel td{display:grid;grid-template-columns:96px minmax(0,1fr);padding:7px 0;border:0}
+ #referrals-panel td:before{content:attr(data-title);font-size:12px;font-weight:bold}
+ #referrals-panel td small{grid-column:2}
+}
+
+#referrals-panel .admin-card-title p{font-size:14px;line-height:1.5}
+#referrals-panel #reward-state{display:inline-block;padding:5px 12px;border-radius:20px;background:#eeeae6;color:#24201c;font-weight:700}
+#referrals-panel:has(#reward-enabled:checked) #reward-state{background:#d4f3df;color:#135732}
+html[data-theme=dark] .admin-body :is(.admin-secondary,.admin-top-actions button,#referral-rows small){color:#fff!important}
+#reward-settings .admin-primary{background:#fcba8a;color:#171717;min-height:46px;border:0;border-radius:8px}
+#reward-settings .admin-primary:disabled{opacity:.6}

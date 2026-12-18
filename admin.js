@@ -61,14 +61,15 @@
     }
   }
   function openPanel(name){
+    if(name==='referrals')window.loadReferrals();
     if(matchMedia('(max-width:700px)').matches){
       const focusInMenu=document.querySelector('.admin-menu').contains(document.activeElement);
       setMobileMenu(false);
       if(focusInMenu)document.querySelector('.admin-menu-toggle').focus();
     }
-    for(const key of ['dashboard','orders','progress','customers','feedback','products','promos','content'])$(key+'-panel').hidden=key!==name;
+    for(const key of ['dashboard','orders','progress','customers','referrals','feedback','products','promos','content'])$(key+'-panel').hidden=key!==name;
     document.querySelectorAll('.admin-menu button').forEach(b=>{const selected=b.dataset.panel===name;b.classList.toggle('selected',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-    $('page-heading').textContent=({dashboard:'Overview',orders:'Orders',progress:'Delivery progress',customers:'Customer signups',feedback:'Private feedback',products:'Products',promos:'Vouchers',content:'Store content'})[name]||'Overview';
+    $('page-heading').textContent=({dashboard:'Overview',orders:'Orders',progress:'Delivery progress',customers:'Customer signups',referrals:'Referrals',feedback:'Private feedback',products:'Products',promos:'Vouchers',content:'Store content'})[name]||'Overview';
   }
   $('product-category').addEventListener('change',()=>{const items=sections.find(s=>s.key===$('product-category').value)?.subcategories||[];$('product-subcategory').innerHTML=items.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')});
   $('section-form').addEventListener('submit',async event=>{event.preventDefault();const label=$('new-section-name').value.trim(),base=slugify(label);if(!base){flash('Enter a section name using letters or numbers');return}let key=base,suffix=2;while(sections.some(s=>s.key===key))key=`${base}-${suffix++}`;sections=[...sections,{key,label,subcategories:[]}];try{await saveSections();event.target.reset()}catch(error){sections=normalizeSections(settings.sections);fail(error)}});

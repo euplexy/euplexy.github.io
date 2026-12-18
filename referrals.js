@@ -30,11 +30,13 @@
     host.innerHTML='<p role="status">Getting your invitation…</p>';
     try{
       const {code,joined}=await register();
+      if(!host.querySelector('[role=status]')||location.hash!=='#referrals')return;
       const link=new URL('./?r='+code,document.baseURI).href;
       const title='Shop with me at Euplexy',url=encodeURIComponent(link);
       host.innerHTML='<h2>Invite friends</h2><p>Share your personal link. Friends who join and sign in with a confirmed email will count here.</p><div class="invite-box"><label>Your referral link<input readonly></label><button class="account-submit" type="button">Copy link</button></div><div class="share-row"></div><p role="status"></p><strong></strong>';
       const input=host.querySelector('input'),status=host.querySelector('[role=status]'),row=host.querySelector('.share-row');
       input.value=link;
+      const wallet=document.createElement('div');host.append(wallet);rewards(wallet);
       host.querySelector('strong').textContent=joined+' confirmed '+(joined===1?'signup':'signups');
       host.querySelector('button').onclick=async()=>{
         try{await navigator.clipboard.writeText(link);status.textContent='Link copied.'}
@@ -49,5 +51,31 @@
       }
     }catch{host.innerHTML='<p>Sign in with a confirmed email to get your link.</p><button class="account-submit">Try again</button>';host.querySelector('button').onclick=()=>panel(host)}
   }
-  window.EuplexyInvites={panel,code:()=>valid(read())?read():undefined};
+  async function rewards(host,checkout=false){
+    try{
+      const {data,error}=await window.EuplexySupabase.client.rpc('my_referral_rewards');
+      if(error)throw error;
+      if(!host.isConnected||!data.length)return;
+      const box=document.createElement('div');box.className='earned-rewards';
+      const title=document.createElement('strong');title.textContent='Your referral vouchers';box.append(title);
+      for(const reward of data){
+        const row=document.createElement('div'),label=document.createElement('span'),button=document.createElement('button');
+        label.textContent=(reward.kind==='percent'?reward.amount+'%':'GH₵ '+Number(reward.amount).toFixed(2))+' off';
+        button.type='button';button.textContent=checkout?'Apply':'Copy code';
+        const code=document.createElement('code');code.textContent=reward.code;
+        button.onclick=async()=>{
+          if(checkout){
+            document.getElementById('checkout-promo').value=reward.code;
+            document.getElementById('apply-promo').click();
+          }else{
+            try{await navigator.clipboard.writeText(reward.code);button.textContent='Copied'}
+            catch{button.textContent='Select code';window.getSelection().selectAllChildren(code)}
+          }
+        };
+        row.append(label,button);if(!checkout)row.append(code);box.append(row);
+      }
+      host.append(box);
+    }catch{if(!checkout&&host.isConnected)host.insertAdjacentHTML('beforeend','<p>Could not load your vouchers. Reopen this tab to retry.</p>')}
+  }
+  window.EuplexyInvites={panel,rewards,code:()=>valid(read())?read():undefined};
 })();

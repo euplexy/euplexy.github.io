@@ -4,7 +4,7 @@
   <script src="theme.js"></script><script src="catalogue-sync.js" defer></script><link rel="stylesheet" href="theme.css">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f1ec">
   <title>Store manager — Euplexy</title>
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="admin-extra.css?v=mobile-nav-4"><link rel="stylesheet" href="order-progress.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="admin-extra.css"><link rel="stylesheet" href="order-progress.css">
 </head>
 <body class="admin-body">
   <section class="admin-login-page" id="admin-auth">
@@ -23,6 +23,7 @@
         <button type="button" data-panel="progress"><span aria-hidden="true">⇢</span><b>Delivery progress</b></button>
         <button type="button" data-panel="feedback"><span aria-hidden="true">✉</span><b>Feedback</b></button>
         <button type="button" data-panel="customers"><span aria-hidden="true">◎</span><b>Customers</b></button>
+        <button type="button" data-panel="referrals"><span aria-hidden="true">↗</span><b>Referrals</b></button>
         <button type="button" data-panel="products"><span aria-hidden="true">▦</span><b>Products</b></button>
         <button type="button" data-panel="promos"><span aria-hidden="true">%</span><b>Vouchers</b></button>
         <button type="button" data-panel="content"><span aria-hidden="true">✎</span><b>Store content</b></button>
@@ -40,6 +41,24 @@
       <section id="orders-panel" hidden><div class="admin-card inventory"><div class="admin-card-title"><div><h2>Orders</h2><p>Mark an order paid after you confirm payment directly.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEMS</th><th>TOTAL</th><th>STATUS</th><th>DATE / ACTION</th></tr></thead><tbody id="order-rows"></tbody></table></div></div></section>
       <section id="progress-panel" hidden><div class="admin-card inventory"><div class="admin-card-title"><div><h2>Order progress</h2><p>Update the customer’s order stage as it moves through fulfillment.</p></div></div><div id="order-progress-list" class="order-progress-list"></div></div></section>
       <section id="feedback-panel" hidden><div class="admin-card inventory"><div class="admin-card-title"><div><h2>Private customer feedback</h2><p>Feedback is visible only to store administrators.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>CUSTOMER</th><th>RATING</th><th>FEEDBACK</th><th>DATE</th></tr></thead><tbody id="feedback-rows"></tbody></table></div></div></section>
+      <section id="referrals-panel" hidden>
+        <div class="admin-card">
+          <div class="admin-card-title"><div><h2>First purchase reward</h2><p>Give the referrer a single-use voucher when their friend’s first paid order is confirmed.</p></div><span id="reward-state" class="admin-status">Off</span></div>
+          <form id="reward-settings" class="admin-form">
+            <label class="admin-field">Reward type<select id="reward-kind"><option value="fixed">Amount in GH₵</option><option value="percent">Percentage off</option></select></label>
+            <label class="admin-field">Value<input type="number" min="0.01" step="0.01" required id="reward-value" placeholder="Enter amount"></label>
+            <label class="reward-switch"><input type="checkbox" id="reward-enabled"> Enable rewards</label>
+            <button type="submit" class="admin-primary" disabled>Save settings</button>
+          </form>
+          <p id="reward-message" role="status"></p>
+          <p class="reward-hint">Changes apply to future first payments. Pausing keeps issued vouchers valid. Refunding a qualifying order disables its unused reward.</p>
+        </div>
+        <div class="admin-card inventory">
+          <div class="admin-card-title"><div><h2>Referral history</h2><p id="referral-count"></p></div><button type="button" class="admin-secondary" id="referral-refresh">Refresh</button></div>
+          <label class="admin-field">Find a referral<input id="referral-filter" type="search" placeholder="Search either email or order number"></label>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Referred by</th><th>New customer</th><th>First payment</th><th>Reward</th></tr></thead><tbody id="referral-rows"></tbody></table></div>
+        </div>
+      </section>
       <section id="customers-panel" hidden><div class="admin-card inventory"><div class="admin-card-title"><div><h2>Customer contacts</h2><p>Contact information from checkout orders. </p></div><span id="customer-list-count" class="admin-status"></span></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>NAME</th><th>EMAIL</th><th>PHONE</th><th>ORDERS</th></tr></thead><tbody id="customer-rows"></tbody></table></div></div></section>
       <section id="products-panel" hidden>
         <div class="admin-statrow"><div class="admin-stat"><span>PRODUCTS IN CATALOGUE</span><strong id="product-count">0</strong></div><div class="admin-stat"><span>STORE SECURITY</span><strong>Euplexy</strong></div></div>
@@ -54,7 +73,7 @@
       <p class="admin-footnote">Your store content is shared with Euplexy customers.</p>
     </main>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="supabase-client.js" defer></script><script src="customer-auth.js" defer></script><script src="order-progress.js" defer></script><script src="admin.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="supabase-client.js" defer></script><script src="customer-auth.js" defer></script><script src="order-progress.js" defer></script><script src="admin-referrals.js" defer></script><script src="admin.js" defer></script>
   <script src="admin-auth.js" defer></script>
 </body>
 </html>

@@ -115,3 +115,17 @@ html #cart-content .checkout-auth{padding:0;box-shadow:none;border:none}
  body.account-page #account-app :is(button,a,input,select,textarea){scroll-margin-bottom:105px}
 }
 html[data-theme=dark] body.marketplace-page .market-search .photo-search-button{background:#302d2b!important;color:#ffd6b6!important}
+
+html .cart-drawer:has(.checkout-auth) .drawer-heading{padding-bottom:14px;margin-bottom:0;border:0}
+html #cart-content .checkout-strip{display:flex;align-items:center;gap:12px;padding:13px 15px;background:var(--wash);color:var(--ink2);border-radius:10px;margin:0 0 26px;font-size:14px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+#cart-content .checkout-strip button{margin-right:auto;color:var(--ink2);background:none;padding:5px 0;border:0;font-weight:700;cursor:pointer}
+html #cart-content .checkout-auth .checkout-auth-tabs{margin:16px 0 22px}
+html #cart-content #checkout-auth-form .button,html #cart-content .checkout-auth-form .button{display:flex;justify-content:center;align-items:center;width:100%;background:var(--accent)!important;color:#171719!important;font-size:16px}
+html #cart-content .checkout-auth-form .account-text-button{display:block;border:0;background:none;color:var(--ink2)!important;cursor:pointer;font-size:14px;font-weight:600;padding:8px;margin:0 auto}
+html #cart-content .checkout-auth-links{margin:0;display:block}
+html #cart-content .checkout-auth-form{gap:15px}
+html #cart-content .checkout-auth-form input{margin:0}
+.earned-rewards{margin:20px 0;background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink2)}
+.earned-rewards>div{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;gap:8px}
+.earned-rewards code{grid-column:1/-1;overflow-wrap:anywhere;user-select:all}
+.earned-rewards button{background:var(--accent);border:0;color:#141414;padding:10px 15px;border-radius:8px;font-weight:700;cursor:pointer}
