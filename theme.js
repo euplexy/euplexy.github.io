@@ -20,10 +20,9 @@
     updateIcons(dark);
     const button=document.getElementById('euplexy-theme-toggle');
     if(button){
-      const action=dark?'Switch to light mode':'Switch to dark mode';
-      button.setAttribute('aria-label',action);
-      button.title=action;
-      button.textContent=dark?'Light mode':'Dark mode';
+      button.value=preference;
+      button.setAttribute('aria-label','Color theme');
+      button.title='Color theme';
     }
   }
   apply();
@@ -37,12 +36,11 @@
     updateIcons(document.documentElement.dataset.theme==='dark');
     const header=document.querySelector('.site-header .header-right')||document.querySelector('.site-header');
     if(!header)return;
-    const button=document.createElement('button');
-    button.type='button';button.id='euplexy-theme-toggle';button.className='theme-toggle';
-
-    button.addEventListener('click',()=>{
-      preference=document.documentElement.dataset.theme==='dark'?'light':'dark';
-      if(preference===(media.matches?'dark':'light'))preference='system';
+    const button=document.createElement('select');
+    button.id='euplexy-theme-toggle';button.className='theme-toggle';
+    button.innerHTML='<option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>';
+    button.addEventListener('change',()=>{
+      preference=['system','light','dark'].includes(button.value)?button.value:'system';
       try{localStorage.setItem(key,preference)}catch{}apply();
     });
     const actions=header.querySelector('.header-actions');

@@ -248,3 +248,28 @@ html body.marketplace-page .site-header .search-submit-icon{display:none}
 
 html body.marketplace-page .site-header .search-submit-icon{display:none!important}
 html body.marketplace-page .site-header .search-submit-label{display:inline!important}
+
+/* Compact brand tagline and native theme selector */
+html body.marketplace-page .site-header:has(.market-search) .store-tagline{
+  display:block!important;white-space:nowrap;font:700 11px/1.2 Arial,sans-serif;
+  letter-spacing:.055em;text-transform:uppercase;color:#73523c
+}
+html[data-theme=dark] body.marketplace-page .site-header:has(.market-search) .store-tagline{color:#e5b495}
+html body.marketplace-page .site-header select.theme-toggle{
+  display:block!important;appearance:auto;cursor:pointer;padding:0 7px!important;
+  min-width:76px!important;width:76px!important;text-align:left;
+  color-scheme:light
+}
+html[data-theme=dark] body.marketplace-page .site-header select.theme-toggle{color-scheme:dark}
+html body.marketplace-page .site-header select.theme-toggle:focus-visible{
+  outline:2px solid #a56642;outline-offset:2px
+}
+@media(max-width:400px){
+  html body.marketplace-page .site-header:has(.market-search){
+    grid-template-columns:30px minmax(0,1fr) 70px 38px!important;
+    gap:5px!important;padding-inline:7px
+  }
+  html body.marketplace-page .site-header:has(.market-search) .brand{width:30px!important}
+  html body.marketplace-page .site-header:has(.market-search) .store-tagline{font-size:9px;letter-spacing:.015em}
+  html body.marketplace-page .site-header select.theme-toggle{width:70px!important;min-width:70px!important;font-size:12px;padding:0 4px!important}
+}

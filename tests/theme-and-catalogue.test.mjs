@@ -17,29 +17,29 @@ test('theme follows the device until a preference is saved',()=>{
   events.storage({key:'euplexy-theme',newValue:'system'});assert.equal(html.dataset.theme,'light');
 });
 
-test('theme text button toggles and saves the selected mode',()=>{
+test('theme dropdown saves preferences and follows system mode',()=>{
   const html={dataset:{},style:{}},stored=new Map(),events={};
-  const button={attributes:{},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,fn){this[k]=fn}};
-  const cart={},actions={querySelector:()=>cart,insertBefore:(b,c)=>{assert.equal(b,button);assert.equal(c,cart)}};
+  const select={attributes:{},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,fn){this[k]=fn}};
+  const cart={},actions={querySelector:()=>cart,insertBefore:(b,c)=>{assert.equal(b,select);assert.equal(c,cart)}};
   const header={querySelector:()=>actions};
   let mounted=false;
-  const document={documentElement:html,getElementById:()=>mounted?button:null,
-    querySelector:()=>header,createElement:()=>button,
+  const document={documentElement:html,getElementById:()=>mounted?select:null,
+    querySelector:()=>header,createElement:tag=>{assert.equal(tag,'select');return select},
     addEventListener:(k,fn)=>events[k]=()=>{mounted=true;fn()}};
-  const media={matches:false,addEventListener(){}};
+  const media={matches:false,addEventListener(k,fn){this.change=fn}};
   vm.runInNewContext(read('theme.js'),{document,matchMedia:()=>media,
     localStorage:{getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v)},
     window:{addEventListener(){}}});
   events.DOMContentLoaded();
-  assert.equal(button.attributes['aria-label'],'Switch to dark mode');
-  assert.equal(button.textContent,'Dark mode');
-  button.click();
+  assert.equal(select.attributes['aria-label'],'Color theme');
+  assert.equal(select.value,'system');
+  select.value='dark';select.change();
   assert.equal(html.dataset.theme,'dark');
   assert.equal(stored.get('euplexy-theme'),'dark');
-  assert.equal(button.attributes['aria-label'],'Switch to light mode');
-  assert.equal(button.textContent,'Light mode');
-  button.click();
-  assert.equal(html.dataset.theme,'light');
+  select.value='light';select.change();assert.equal(html.dataset.theme,'light');
+  select.value='system';select.change();media.matches=true;media.change();
+  assert.equal(html.dataset.theme,'dark');
+  assert.equal(stored.get('euplexy-theme'),'system');
 });
 
 test('catalogue refresh reports changes only and stops cleanly',async()=>{
