@@ -1,51 +1,43 @@
 (()=>{
   const build=document.querySelector('meta[name="euplexy-build"]')?.content;
-  let registration,hiddenAt=0,dirty=false,reloading=false,checking=false,pendingVersion='',banner;
-  const storageKey='euplexy-refresh-attempt';
+  const dismissedKey='euplexy-update-dismissed';
+  let registration,dirty=false,reloading=false,checking=false,pendingVersion='',banner,lastCheck=0;
   function safeToRefresh(){
     const url=new URL(location.href),hash=new URLSearchParams(url.hash.slice(1));
     const authOrPayment=['code','token_hash','access_token','payment','reference','trxref','admin_signin']
       .some(key=>url.searchParams.has(key)||hash.has(key));
     return !dirty&&!authOrPayment&&!document.querySelector('#cart-overlay:not([hidden]), dialog[open]');
   }
-  function refresh(version){
-    if(reloading||!navigator.onLine||!safeToRefresh())return;
-    if(version){
-      try{
-        const previous=JSON.parse(sessionStorage.getItem(storageKey)||'null');
-        // Avoid repeated reloads if a CDN temporarily serves an older HTML page.
-        if(previous?.version===version&&Date.now()-previous.time<120000)return;
-        sessionStorage.setItem(storageKey,JSON.stringify({version,time:Date.now()}));
-      }catch{}
-    }
-    reloading=true;location.reload();
+  function dismissed(version){
+    try{return sessionStorage.getItem(dismissedKey)===version}catch{return false}
   }
   function showUpdate(){
-    if(banner)return;
+    if(banner||dismissed(pendingVersion))return;
     banner=document.createElement('aside');banner.className='euplexy-update-notice';banner.setAttribute('role','status');
-    const text=document.createElement('span');text.textContent='An Euplexy update is available.';
-    const button=document.createElement('button');button.type='button';button.textContent='Refresh';
-    button.onclick=()=>{if(safeToRefresh())refresh(pendingVersion);else text.textContent='Finish your current activity before refreshing.'};
-    banner.append(text,button);document.body.append(banner);
+    const icon=document.createElement('span');icon.className='update-icon';icon.textContent='↻';icon.setAttribute('aria-hidden','true');
+    const text=document.createElement('span');text.className='update-message';text.textContent='A fresh Euplexy update is ready.';
+    const button=document.createElement('button');button.type='button';button.textContent='Refresh now';
+    const later=document.createElement('button');later.type='button';later.className='update-later';later.textContent='Later';
+    button.onclick=()=>{
+      if(!safeToRefresh()){text.textContent='Finish your current activity before refreshing.';return}
+      if(reloading||!navigator.onLine)return;
+      reloading=true;button.disabled=true;text.textContent='Refreshing Euplexy…';
+      try{sessionStorage.setItem(dismissedKey,pendingVersion)}catch{}
+      location.reload();
+    };
+    later.onclick=()=>{try{sessionStorage.setItem(dismissedKey,pendingVersion)}catch{}banner.remove();banner=null};
+    banner.append(icon,text,button,later);document.body.append(banner);
   }
-  async function checkVersion(resumed=false){
-    if(!build||checking||reloading||!navigator.onLine)return;
-    checking=true;
+  async function checkVersion(){
+    if(!build||checking||reloading||!navigator.onLine||document.visibilityState==='hidden')return;
+    checking=true;lastCheck=Date.now();
     try{
       const response=await fetch(new URL('version.json',document.baseURI),{cache:'no-store'});
       if(!response.ok)return;
       const {version}=await response.json();
       if(typeof version!=='string')return;
-      if(version!==build){
-        pendingVersion=version;
-        if(safeToRefresh())refresh(version);
-        if(!reloading)showUpdate();
-      }else{
-        pendingVersion='';
-        if(banner){banner.remove();banner=null}
-        try{sessionStorage.removeItem(storageKey)}catch{}
-        if(resumed&&safeToRefresh())refresh();
-      }
+      if(version!==build){pendingVersion=version;showUpdate()}
+      else{pendingVersion='';if(banner){banner.remove();banner=null}}
     }catch{}finally{checking=false}
   }
   document.addEventListener('input',event=>{
@@ -56,19 +48,15 @@
   document.addEventListener('reset',()=>{dirty=false});
   function resume(){
     if(document.visibilityState!=='visible')return;
-    const returning=hiddenAt>0;
-    hiddenAt=0;checkVersion(returning);
-    registration?.update().catch(()=>{});
+    // Refresh data in place. Returning from a browser prompt must never reload the page.
+    if(Date.now()-lastCheck>30000){checkVersion();registration?.update().catch(()=>{})}
   }
-  document.addEventListener('visibilitychange',()=>{
-    if(document.visibilityState==='hidden')hiddenAt=Date.now();else resume();
-  });
-  window.addEventListener('pagehide',()=>{hiddenAt=Date.now()});
+  document.addEventListener('visibilitychange',resume);
   window.addEventListener('pageshow',event=>{if(event.persisted)resume()});
-  window.addEventListener('online',()=>checkVersion());
+  window.addEventListener('online',checkVersion);
   if('serviceWorker' in navigator){
     const register=()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
-      .then(reg=>{registration=reg;return reg.update()}).catch(()=>{});
+      .then(reg=>{registration=reg}).catch(()=>{});
     if(document.readyState==='complete')register();else window.addEventListener('load',register,{once:true});
   }
   if(build)checkVersion();

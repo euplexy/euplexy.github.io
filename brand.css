@@ -28,6 +28,27 @@
   cursor: pointer;
 }
 :root{--euplexy-peach:#fcba8a;--euplexy-peach-hover:#efa675;--euplexy-ink:#211c19}
+.euplexy-update-notice{
+  background:linear-gradient(120deg,#211c19,#3c3028);border:1px solid #795c49;
+  border-radius:16px;box-shadow:0 12px 32px #211c1940;gap:10px;
+  max-width:calc(100vw - 24px);padding:10px 12px;z-index:1000
+}
+.euplexy-update-notice .update-icon{
+  display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;
+  background:#fcba8a;color:#211c19;font-size:21px
+}
+.euplexy-update-notice button{white-space:nowrap}
+.euplexy-update-notice .update-later{background:transparent;color:#ffdabd;padding:8px}
+@media(prefers-reduced-motion:no-preference){
+  .euplexy-update-notice{animation:update-arrive .3s ease-out both}
+  .euplexy-update-notice .update-icon{animation:update-turn .65s ease-out}
+  @keyframes update-arrive{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+  @keyframes update-turn{from{transform:rotate(-180deg)}to{transform:rotate(0)}}
+}
+@media(max-width:480px){
+  .euplexy-update-notice{width:calc(100% - 24px);flex-wrap:wrap;justify-content:center}
+  .euplexy-update-notice .update-message{flex:1;min-width:130px}
+}
 body.product-detail-open{
   position:fixed;top:var(--product-scroll-top,0);left:0;right:0;
   width:100%;overflow:hidden;overscroll-behavior:none
