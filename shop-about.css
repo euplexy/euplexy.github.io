@@ -26,3 +26,23 @@ html[data-theme=dark] .shop-about-action{color:#fcba8a}
   .shop-about-mark{flex-basis:36px;height:36px}
 }
 @media(prefers-reduced-motion:reduce){.shop-about-link{transition:none!important}}
+body.marketplace-page #shop .shop-about-link{
+  background:#f7f2ed;border:1px solid #e3d6ca;border-radius:14px;
+  padding:15px 18px;gap:14px
+}
+.shop-about-mark{background:#e9d8c8;border-radius:12px;flex-basis:48px;height:48px}
+.shop-about-copy strong{font-size:18px;font-weight:750}
+.shop-about-action{
+  display:inline-flex;align-items:center;gap:4px;padding:9px 12px;
+  border:1px solid #d8c3b1;border-radius:9px
+}
+.shop-about-action span{margin:0}
+html[data-theme=dark] body.marketplace-page #shop .shop-about-link{background:#25211e;border-color:#554338}
+html[data-theme=dark] .shop-about-action{border-color:#71543f}
+@media(max-width:480px){
+  body.marketplace-page #shop .shop-about-link{padding:11px;gap:9px}
+  .shop-about-mark{flex-basis:36px;height:36px}
+  .shop-about-copy strong{font-size:15px}
+  .shop-about-copy>span{font-size:11px}
+  .shop-about-action{padding:8px;font-size:12px}
+}

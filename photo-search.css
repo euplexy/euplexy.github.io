@@ -113,3 +113,15 @@ html[data-theme=dark] body.marketplace-page .site-header .market-search .photo-s
 .photo-progress .photo-actions button{width:100%}
 .photo-progress .photo-actions [hidden],.photo-compare [hidden]{display:none}
 .photo-progress p{overflow-wrap:anywhere}
+.photo-brand img{animation:scan-logo 1.8s ease-in-out infinite}
+@keyframes scan-logo{50%{transform:scale(1.14);filter:drop-shadow(0 0 8px #fcba8a88)}}
+.photo-progress.scanning .photo-brand img{width:42px;height:44px}
+@media(prefers-reduced-motion:reduce){.photo-brand img{animation:none}}
+.photo-progress.scanning .photo-brand{
+  flex-direction:column;gap:8px;margin-bottom:14px
+}
+.photo-progress.scanning .photo-brand img{
+  width:68px;height:70px;animation:scan-logo 1.2s ease-in-out infinite
+}
+.photo-progress.scanning .photo-frame::after{animation-duration:1.2s}
+@media(prefers-reduced-motion:reduce){.photo-progress.scanning .photo-brand img{animation:none}}

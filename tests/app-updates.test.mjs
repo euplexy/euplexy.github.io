@@ -17,7 +17,7 @@ function setup(version='current'){
     createElement:()=>({children:[],setAttribute(){},append(...children){this.children.push(...children)},remove(){this.removed=true}})
   };
   const context={document,window:{addEventListener:(name,fn)=>windowListeners[name]=fn},
-    navigator:{onLine:true},location:{href:'https://euplexy.github.io/',reload:()=>reloads++},
+    setInterval:()=>{},navigator:{onLine:true},location:{href:'https://euplexy.github.io/',reload:()=>reloads++},
     sessionStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},
     fetch:async()=>({ok:true,json:async()=>({version})}),URL,URLSearchParams,Element:Field};
   vm.runInNewContext(source,context);
@@ -32,18 +32,15 @@ test('returning to the app never reloads the current page',async()=>{
   }
   assert.equal(app.reloads,0);assert.equal(app.nodes.length,0);
 });
-test('a new build offers one manual refresh and can be dismissed',async()=>{
+test('a new build refreshes automatically once',async()=>{
   const app=setup('new-build');await flush();
-  assert.equal(app.reloads,0);assert.equal(app.nodes.length,1);
-  const [, ,refresh,later]=app.nodes[0].children;
-  assert.equal(refresh.textContent,'Refresh now');
-  later.onclick();assert.equal(app.storage.get('euplexy-update-dismissed'),'new-build');
-  assert.equal(app.nodes[0].removed,true);
+  assert.equal(app.reloads,1);assert.equal(app.nodes.length,0);
+  assert.equal(app.storage.get('euplexy-update-dismissed'),'new-build');
 });
-test('manual refresh preserves an active checkout and edits',async()=>{
-  const app=setup('new-build');await flush();
-  const refresh=app.nodes[0].children[2];
-  app.overlay=true;refresh.onclick();assert.equal(app.reloads,0);
-  app.overlay=false;app.listeners.input({target:new app.Field()});refresh.onclick();assert.equal(app.reloads,0);
-  app.listeners.reset();refresh.onclick();refresh.onclick();assert.equal(app.reloads,1);
+test('automatic refresh waits for checkout and edits to finish',async()=>{
+  const app=setup('new-build');app.overlay=true;await flush();
+  assert.equal(app.reloads,0);
+  app.listeners.input({target:new app.Field()});app.overlay=false;
+  app.listeners.change();assert.equal(app.reloads,0);
+  app.listeners.reset();assert.equal(app.reloads,1);
 });

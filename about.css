@@ -79,3 +79,24 @@ html[data-theme=dark] .about-shell .about-primary{background:#fcba8a;color:#211c
   .about-collection-grid strong{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.about-collection-grid a{transition:none;transform:none}}
+/* Clear, consistent navigation controls and gentle brand motion. */
+.about-shell :is(.about-primary,.about-secondary){min-height:46px;gap:8px}
+.about-shell :is(.about-primary,.about-secondary) svg,
+.about-collection-grid b svg,.shop-about-action svg{
+  width:17px;height:17px;display:block;fill:none;stroke:currentColor;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round
+}
+.about-collection-grid b,.shop-about-action span{display:inline-flex;align-items:center}
+.about-identity img{animation:about-mark-float 5s ease-in-out infinite}
+.about-orbit{animation:about-orbit-pulse 5s ease-in-out infinite}
+@keyframes about-mark-float{50%{transform:translateY(-8px) scale(1.035)}}
+@keyframes about-orbit-pulse{50%{transform:scale(1.06);opacity:.65}}
+@media(max-width:760px){
+  .about-actions{display:grid;grid-template-columns:1fr 1fr}
+  .about-shell :is(.about-primary,.about-secondary){padding:0 10px;font-size:13px;text-align:center}
+  .about-contact .about-primary{width:100%}
+  .about-collection-grid a{min-height:100px}
+}
+@media(prefers-reduced-motion:reduce){
+  .about-identity img,.about-orbit{animation:none}
+}

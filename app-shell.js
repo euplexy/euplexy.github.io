@@ -8,25 +8,13 @@
       .some(key=>url.searchParams.has(key)||hash.has(key));
     return !dirty&&!authOrPayment&&!document.querySelector('#cart-overlay:not([hidden]), dialog[open]');
   }
-  function dismissed(version){
-    try{return sessionStorage.getItem(dismissedKey)===version}catch{return false}
-  }
-  function showUpdate(){
-    if(banner||dismissed(pendingVersion))return;
-    banner=document.createElement('aside');banner.className='euplexy-update-notice';banner.setAttribute('role','status');
-    const icon=document.createElement('span');icon.className='update-icon';icon.textContent='↻';icon.setAttribute('aria-hidden','true');
-    const text=document.createElement('span');text.className='update-message';text.textContent='A fresh Euplexy update is ready.';
-    const button=document.createElement('button');button.type='button';button.textContent='Refresh now';
-    const later=document.createElement('button');later.type='button';later.className='update-later';later.textContent='Later';
-    button.onclick=()=>{
-      if(!safeToRefresh()){text.textContent='Finish your current activity before refreshing.';return}
-      if(reloading||!navigator.onLine)return;
-      reloading=true;button.disabled=true;text.textContent='Refreshing Euplexy…';
-      try{sessionStorage.setItem(dismissedKey,pendingVersion)}catch{}
-      location.reload();
-    };
-    later.onclick=()=>{try{sessionStorage.setItem(dismissedKey,pendingVersion)}catch{}banner.remove();banner=null};
-    banner.append(icon,text,button,later);document.body.append(banner);
+  function refreshWhenSafe(){
+    if(!pendingVersion||reloading||!navigator.onLine||document.visibilityState!=='visible'||!safeToRefresh())return;
+    try{
+      if(sessionStorage.getItem(dismissedKey)===pendingVersion)return;
+      sessionStorage.setItem(dismissedKey,pendingVersion);
+    }catch{return}
+    reloading=true;location.reload();
   }
   async function checkVersion(){
     if(!build||checking||reloading||!navigator.onLine||document.visibilityState==='hidden')return;
@@ -36,7 +24,7 @@
       if(!response.ok)return;
       const {version}=await response.json();
       if(typeof version!=='string')return;
-      if(version!==build){pendingVersion=version;showUpdate()}
+      if(version!==build){pendingVersion=version;refreshWhenSafe()}
       else{pendingVersion='';if(banner){banner.remove();banner=null}}
     }catch{}finally{checking=false}
   }
@@ -45,10 +33,14 @@
     if(field instanceof Element&&field.matches('input:not([type="search"]), textarea, select, [contenteditable="true"]')&&
       (field.closest('form')||field.closest('#admin-shell')))dirty=true;
   });
-  document.addEventListener('reset',()=>{dirty=false});
+  document.addEventListener('reset',()=>{dirty=false;refreshWhenSafe()});
+  document.addEventListener('change',refreshWhenSafe);
+  document.addEventListener('focusout',refreshWhenSafe);
+  if(build)setInterval(()=>{refreshWhenSafe();checkVersion()},30000);
   function resume(){
     if(document.visibilityState!=='visible')return;
     // Refresh data in place. Returning from a browser prompt must never reload the page.
+    refreshWhenSafe();
     if(Date.now()-lastCheck>30000){checkVersion();registration?.update().catch(()=>{})}
   }
   document.addEventListener('visibilitychange',resume);
