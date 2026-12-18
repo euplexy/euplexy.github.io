@@ -3,10 +3,21 @@
   const key='euplexy-theme',media=matchMedia('(prefers-color-scheme: dark)');
   let preference='system';
   try{const saved=localStorage.getItem(key);if(['system','light','dark'].includes(saved))preference=saved}catch{}
+  function updateIcons(dark){
+    for(const meta of document.querySelectorAll?.('meta[name="theme-color"]')||[]){
+      meta.setAttribute('content',dark?'#171719':'#fcba8a');
+    }
+    for(const link of document.querySelectorAll?.('link[rel="icon"],link[rel="apple-touch-icon"]')||[]){
+      if(!link.dataset.euplexyLightIcon)link.dataset.euplexyLightIcon=link.getAttribute('href');
+      const size=link.rel==='apple-touch-icon'?180:64;
+      link.setAttribute('href',dark?'public/euplexy-app-dark-'+size+'.png':link.dataset.euplexyLightIcon);
+    }
+  }
   function apply(){
     const dark=preference==='dark'||(preference==='system'&&media.matches);
     document.documentElement.dataset.theme=dark?'dark':'light';
     document.documentElement.style.colorScheme=dark?'dark':'light';
+    updateIcons(dark);
   }
   apply();
   media.addEventListener('change',()=>{if(preference==='system')apply()});
@@ -16,6 +27,7 @@
     apply();const select=document.getElementById('euplexy-theme-select');if(select)select.value=preference;
   });
   document.addEventListener('DOMContentLoaded',()=>{
+    updateIcons(document.documentElement.dataset.theme==='dark');
     const header=document.querySelector('.site-header .header-right')||document.querySelector('.site-header');
     if(!header)return;
     const label=document.createElement('label');label.className='theme-control';

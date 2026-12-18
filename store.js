@@ -60,11 +60,12 @@ function subtotal(){return cart.reduce((sum,row)=>sum+effectivePrice(products.fi
 function promoBase(promo){return cart.reduce((sum,row)=>{const p=products.find(x=>x.id===row.id);if(!p||(promo.scope==='product'&&p.id!==Number(promo.productId)))return sum;return sum+effectivePrice(p,row.option)*row.quantity},0)}
 function promoDiscount(){if(!activePromo)return 0;const base=promoBase(activePromo);return Math.min(base,activePromo.type==='percent'?base*Number(activePromo.value)/100:Number(activePromo.value))}
 function cartCount(){return cart.reduce((n,row)=>n+row.quantity,0)}
-function renderSettings(){const announcement=$('announcement'),heroTitle=$('hero-title'),heroAccent=$('hero-accent'),heroDescription=$('hero-description');if(announcement){
-    const text=String(settings.announcement||DEFAULT_SETTINGS.announcement).replace(/\s*[·|•-]?\s*prices in (?:ghana cedis|ghs|cedis)/gi,'').trim();
-    const line=document.createElement('span');line.className='announcement-ticker';line.textContent=text;
-    announcement.replaceChildren(line);announcement.setAttribute('aria-label',text);
-  }if(heroTitle)heroTitle.textContent=settings.heroTitle;if(heroAccent)heroAccent.textContent=settings.heroAccent;if(heroDescription)heroDescription.textContent=settings.heroDescription}
+function renderSettings(){
+  const heroTitle=$('hero-title'),heroAccent=$('hero-accent'),heroDescription=$('hero-description');
+  if(heroTitle)heroTitle.textContent=settings.heroTitle;
+  if(heroAccent)heroAccent.textContent=settings.heroAccent;
+  if(heroDescription)heroDescription.textContent=settings.heroDescription;
+}
 function isStorefrontProduct(p){return p.category!=='phones'||['iPhone','Samsung'].includes(p.subcategory)}
 products=products.filter(isStorefrontProduct);
 function renderCategories(){$('category-list').innerHTML=[{key:'all',label:'All sections'},...CATEGORIES].map(c=>`<button class="chip ${category===c.key?'active':''}" data-category="${esc(c.key)}">${esc(c.label)}</button>`).join('')}

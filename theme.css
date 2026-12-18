@@ -15,7 +15,26 @@ html[data-theme=dark] body.marketplace-page :is(.detail-options button,.color-sw
 html[data-theme=dark] body.marketplace-page .product-art,html[data-theme=dark] body.marketplace-page .product-art .product-image-link,
 html[data-theme=dark] body.marketplace-page .detail-media .product-detail-gallery{background:#fff}
 html[data-theme=dark] body.marketplace-page .product-meta .price-current{color:#ffca9f}
-html[data-theme=dark] body.marketplace-page .site-header .brand{background-color:#fff;border-radius:9px}
+html[data-theme=dark] body.marketplace-page .site-header .brand{
+  background:transparent url('public/euplexy-logo-dark.png') center/contain no-repeat;border-radius:0
+}
+html[data-theme=dark] .site-loader{background:radial-gradient(ellipse at 50% 40%,#292321,#171719 72%)}
+html[data-theme=dark] .loader-mark{background:transparent url('public/euplexy-logo-dark.png') center/contain no-repeat}
+html[data-theme=dark] .loader-caption{color:#f4e9df}
+html[data-theme=dark] body.marketplace-page :is(.footer-brand,.footer-grid h3,.footer-grid a,.footer-grid p,.footer-location,.copyright){color:#f4e9df}
+html[data-theme=dark] body.admin-body{background:#171719;color:#f4eee9}
+html[data-theme=dark] body.admin-body :is(.admin-shell,.admin-main,.admin-top h1){color:#f4eee9}
+html[data-theme=dark] body.admin-body :is(.admin-stat,.admin-card,.admin-login-card,.progress-order,.managed-section,.admin-login-page){
+  background:#252321;color:#f4eee9;border-color:#49423d
+}
+html[data-theme=dark] body.admin-body :is(.admin-field input,.admin-field select,.admin-field textarea,.admin-body select,.admin-body input,.admin-body textarea){
+  background:#302c29;color:#fff4eb;border-color:#625349
+}
+html[data-theme=dark] body.admin-body :is(.admin-field>span,.admin-card-title p,.admin-table td,.admin-table th,.admin-product-info strong,.admin-stat span,.admin-login-card>p,.admin-kicker,.managed-section small,.login-wordmark){
+  color:#f4e9df
+}
+html[data-theme=dark] body.admin-body :is(.admin-table td,.admin-table th){border-color:#49423d}
+html[data-theme=dark] body.admin-body .admin-wordmark{color:#fff}
 html[data-theme=dark] body.marketplace-page :is(.chat-panel,.chat-messages,.chat-options button,.chat-form input,.chat-bubble.bot){
   background:#292623;color:#f3eee9;border-color:#625349
 }
