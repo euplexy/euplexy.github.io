@@ -11,3 +11,20 @@
   search.addEventListener('input',apply);filter.addEventListener('change',apply);
   new MutationObserver(apply).observe(rows,{childList:true});
 })();
+
+// Label table cells when the manager switches to the compact card layout.
+(()=>{
+  function labelTables(){
+    document.querySelectorAll('.admin-table').forEach(table=>{
+      const headings=Array.from(table.querySelectorAll('thead th'),th=>th.textContent.trim());
+      table.querySelectorAll('tbody tr').forEach(row=>{
+        Array.from(row.cells).forEach((cell,i)=>{
+          if(cell.dataset.title) cell.dataset.column=cell.dataset.title;
+          else cell.dataset.column=headings[i]||'';
+        });
+      });
+    });
+  }
+  labelTables();
+  new MutationObserver(labelTables).observe(document.body,{childList:true,subtree:true});
+})();

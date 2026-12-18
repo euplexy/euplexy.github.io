@@ -1,0 +1,63 @@
+/* Shared layout and scroll treatment */
+:root{--scroll-thumb:#96877e;--scroll-track:transparent;scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track)}
+html[data-theme=dark]{--scroll-thumb:#70655e;--scroll-track:transparent}
+*,*::before,*::after{box-sizing:border-box}
+::-webkit-scrollbar{width:7px;height:0}
+::-webkit-scrollbar:horizontal{display:none!important;height:0!important}
+::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:12px}
+::-webkit-scrollbar-track{background:var(--scroll-track)}
+html,body{max-width:100%;overflow-x:clip}
+html body.marketplace-page .market-category-nav .category-list{
+  display:flex!important;flex-wrap:wrap!important;overflow:visible!important;
+  min-width:0!important;max-width:100%!important;scrollbar-width:auto!important;
+  gap:8px!important;padding:10px 0!important
+}
+html body.marketplace-page .market-category-nav .category-list::-webkit-scrollbar{display:none!important}
+html body.marketplace-page .market-category-nav .chip{white-space:normal!important;text-align:center}
+html #account-app :is(.account-tabs,.account-tab-nav),html #cart-content .checkout-auth-tabs{
+  flex-wrap:wrap!important;overflow:visible!important;min-width:0
+}
+html #account-app :is(.account-tabs,.account-tab-nav) button,html #cart-content .checkout-auth-tabs button{min-width:0;white-space:normal}
+html .detail-media .detail-thumbnails{
+  display:flex;flex-wrap:wrap;overflow:visible!important;min-width:0;max-width:100%
+}
+html .product-page-content .detail-media .detail-thumbnails{
+  flex-wrap:nowrap;overflow-y:auto!important;overflow-x:hidden!important
+}
+@media(max-width:800px){
+  html body.marketplace-page .market-category-nav{position:relative!important;top:auto!important}
+  html .product-page-content .detail-media .detail-thumbnails,html .detail-media .detail-thumbnails{
+    display:flex;flex-direction:row!important;flex-wrap:wrap!important;max-height:none!important;overflow:visible!important
+  }
+  html body.marketplace-page .market-category-nav .chip{padding:8px 11px!important;font-size:12px!important}
+}
+html .cart-drawer{overflow-x:hidden;overscroll-behavior:contain}
+html .cart-drawer .drawer-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:16px!important;min-height:48px
+}
+html .cart-drawer .drawer-heading h2{min-width:0;margin:0!important;line-height:1.18!important}
+html .cart-drawer #close-cart{
+  display:inline-grid!important;place-items:center!important;flex:0 0 44px!important;
+  width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;
+  margin:0!important;border:1px solid var(--line,#d8d0ca)!important;border-radius:50%!important;
+  background:var(--wash,#f1eeeb)!important;color:var(--ink2,#211d1b)!important;
+  line-height:1!important;cursor:pointer;transition:background .16s,transform .16s
+}
+html .cart-drawer #close-cart svg{display:block;width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+html .cart-drawer #close-cart:hover{transform:scale(1.04);border-color:currentColor!important}
+html .cart-drawer #close-cart:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html body.admin-body .admin-table-wrap{overflow:visible!important;min-width:0;max-width:100%}
+html body.admin-body .admin-table{width:100%;min-width:0!important;table-layout:auto;overflow-wrap:anywhere}
+@media(max-width:900px){
+  html body.admin-body .admin-table thead{display:none}
+  html body.admin-body .admin-table,html body.admin-body .admin-table tbody{display:block;width:100%}
+  html body.admin-body .admin-table tr{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--studio-line,#8885)}
+  html body.admin-body .admin-table td{display:grid;grid-template-columns:minmax(75px,26%) minmax(0,1fr);gap:8px;padding:4px 0!important;border:0!important;min-width:0}
+  html body.admin-body .admin-table td::before{content:attr(data-column);font-size:12px;font-weight:700;color:var(--studio-muted,#766d66)}
+  html body.admin-body .admin-table td > *{min-width:0;max-width:100%}
+  html body.admin-body .admin-product{min-width:0;flex-wrap:wrap}
+  html body.admin-body .admin-actions{flex-wrap:wrap;justify-content:flex-start}
+  html body.admin-body .admin-menu{overflow:visible!important;max-width:100%!important}
+}
+@media(prefers-reduced-motion:reduce){html .cart-drawer #close-cart{transition:none}}
