@@ -1,0 +1,21 @@
+body.marketplace-page .market-search .photo-search-button{
+  display:grid;place-items:center;flex:0 0 40px;min-width:40px;padding:0;
+  border:0;background:transparent;color:inherit;cursor:pointer
+}
+body.marketplace-page .market-search .photo-search-button svg{
+  width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round
+}
+.photo-search-button:focus-visible,.photo-search-notice button:focus-visible{
+  outline:2px solid #a45d35;outline-offset:-2px
+}
+.photo-search-notice:not([hidden]){
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 0;font-size:14px
+}
+.photo-search-notice button{border:1px solid #a78268;border-radius:8px;padding:8px;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:480px){
+  body.marketplace-page .market-search .photo-search-button{flex-basis:36px;min-width:36px}
+  body.marketplace-page .market-search>button#search-submit{flex-basis:56px;font-size:12px}
+  body.marketplace-page .market-search .search-box{padding-inline:7px;gap:5px}
+}

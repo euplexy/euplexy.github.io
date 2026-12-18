@@ -1,10 +1,10 @@
 body.marketplace-page #shop .shop-about-link{
   display:flex;align-items:center;gap:14px;margin:0 0 20px;padding:12px 18px;
-  border:1px solid #e5d6c8;border-radius:14px;text-decoration:none;
-  color:#2b211c;background:linear-gradient(110deg,#fff7ee,#f8e9dc);
+  border:1px solid #e3dcd4;border-radius:10px;text-decoration:none;
+  color:#2b211c;background:#faf7f3;
   transition:border-color .18s,box-shadow .18s
 }
-.shop-about-mark{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:12px;background:#30251f}
+.shop-about-mark{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:8px;background:#f1e5da}
 .shop-about-mark img{width:24px;height:26px;object-fit:contain}
 .shop-about-copy{display:grid;gap:3px;min-width:0}
 .shop-about-copy strong{font-size:16px;letter-spacing:-.025em}
@@ -12,10 +12,10 @@ body.marketplace-page #shop .shop-about-link{
 .shop-about-action{margin-left:auto;white-space:nowrap;font-size:13px;font-weight:700;color:#70432a}
 .shop-about-action span{margin-left:5px}
 body.marketplace-page #shop .shop-about-link:hover,
-body.marketplace-page #shop .shop-about-link:focus-visible{border-color:#ae7957;box-shadow:0 3px 14px #62402818}
+body.marketplace-page #shop .shop-about-link:focus-visible{border-color:#ae7957;box-shadow:none}
 .shop-about-link:focus-visible{outline:2px solid #ae7957;outline-offset:3px}
 html[data-theme=dark] body.marketplace-page #shop .shop-about-link{
-  background:linear-gradient(110deg,#302720,#24201d);border-color:#554338;color:#f6eee6
+  background:#25211e;border-color:#554338;color:#f6eee6
 }
 html[data-theme=dark] .shop-about-copy>span{color:#cbb7a8}
 html[data-theme=dark] .shop-about-action{color:#fcba8a}
