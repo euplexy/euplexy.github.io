@@ -143,7 +143,7 @@ function renderProductPage(){
     dialog.querySelector('.detail-selected-color').textContent=selected;
     const photo=p.colorImages&&Object.hasOwn(p.colorImages,selected)?p.colorImages[selected]:'';
     if(photo&&images.includes(photo)){showImage(images.indexOf(photo))}else{zoom.hidden=true;const preview=gallery.querySelector('.finish-preview');preview.hidden=false;preview.style.setProperty('--finish-color',window.EuplexyColors?.value(selected)||'#aaa');preview.querySelector('span').textContent=selected;}
-    const note=dialog.querySelector('.detail-color-photo-note');if(note){const closeup=!!photo&&photo.includes('/iphone-18-');note.hidden=!!photo&&!closeup;note.textContent=closeup?'Finish close-up shown.':'A matching photo has not been added for this colour.';}
+    const note=dialog.querySelector('.detail-color-photo-note');if(note)note.hidden=!!photo;
     updateSelection();
   });
   dialog.querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>{

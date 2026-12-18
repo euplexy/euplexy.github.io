@@ -14,6 +14,7 @@ test('iPhone catalogue has distinct models and model-specific options',()=>{
   for(const model of models){
     assert.equal(model.option_type,'storage');
     assert.ok(model.colors.length&&model.option_values.length);
+    assert.ok(model.colors.every(c=>model.color_images[c]),model.name+' has a photo for every finish');
     assert.ok(Object.keys(model.color_images).every(c=>model.colors.includes(c)));
     assert.ok(model.images.length<=12);
     for(const url of [model.image,...model.images,...Object.values(model.color_images)]){

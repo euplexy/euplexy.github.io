@@ -53,16 +53,19 @@
     "name": "Samsung Galaxy A17",
     "colors": [
       "Black",
-      "Light Blue"
+      "Light Blue",
+      "Gray"
     ],
     "color_images": {
       "Black": "https://euplexy.github.io/public/catalog/phone-colours/a17-black.png",
-      "Light Blue": "https://euplexy.github.io/public/catalog/phone-colours/a17-blue.png"
+      "Light Blue": "https://euplexy.github.io/public/catalog/phone-colours/a17-blue.png",
+      "Gray": "https://euplexy.github.io/public/catalog/phone-colours/a17-gray.png"
     },
     "image": "https://euplexy.github.io/public/catalog/phone-colours/a17-black.png",
     "images": [
       "https://euplexy.github.io/public/catalog/phone-colours/a17-black.png",
-      "https://euplexy.github.io/public/catalog/phone-colours/a17-blue.png"
+      "https://euplexy.github.io/public/catalog/phone-colours/a17-blue.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/a17-gray.png"
     ]
   },
   {
@@ -71,18 +74,21 @@
     "colors": [
       "Black",
       "Light Blue",
-      "Gold"
+      "Gold",
+      "Light Green"
     ],
     "color_images": {
       "Black": "https://euplexy.github.io/public/catalog/phone-colours/a06-black.png",
       "Light Blue": "https://euplexy.github.io/public/catalog/phone-colours/a06-blue.png",
-      "Gold": "https://euplexy.github.io/public/catalog/phone-colours/a06-gold.png"
+      "Gold": "https://euplexy.github.io/public/catalog/phone-colours/a06-gold.png",
+      "Light Green": "https://euplexy.github.io/public/catalog/phone-colours/a06-light-green.png"
     },
     "image": "https://euplexy.github.io/public/catalog/phone-colours/a06-black.png",
     "images": [
       "https://euplexy.github.io/public/catalog/phone-colours/a06-black.png",
       "https://euplexy.github.io/public/catalog/phone-colours/a06-blue.png",
-      "https://euplexy.github.io/public/catalog/phone-colours/a06-gold.png"
+      "https://euplexy.github.io/public/catalog/phone-colours/a06-gold.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/a06-light-green.png"
     ]
   },
   {
@@ -91,18 +97,27 @@
     "colors": [
       "Prism Black",
       "Prism White",
-      "Prism Green"
+      "Prism Green",
+      "Prism Blue",
+      "Flamingo Pink",
+      "Cardinal Red"
     ],
     "color_images": {
       "Prism Black": "https://euplexy.github.io/public/catalog/expanded/133.webp",
       "Prism White": "https://euplexy.github.io/public/catalog/phone-colours/s10-white.png",
-      "Prism Green": "https://euplexy.github.io/public/catalog/phone-colours/s10-green.png"
+      "Prism Green": "https://euplexy.github.io/public/catalog/phone-colours/s10-green.png",
+      "Prism Blue": "https://euplexy.github.io/public/catalog/phone-colours/s10-blue.png",
+      "Flamingo Pink": "https://euplexy.github.io/public/catalog/phone-colours/s10-flamingo-pink.png",
+      "Cardinal Red": "https://euplexy.github.io/public/catalog/phone-colours/s10-cardinal-red.png"
     },
     "image": "https://euplexy.github.io/public/catalog/expanded/133.webp",
     "images": [
       "https://euplexy.github.io/public/catalog/expanded/133.webp",
       "https://euplexy.github.io/public/catalog/phone-colours/s10-white.png",
-      "https://euplexy.github.io/public/catalog/phone-colours/s10-green.png"
+      "https://euplexy.github.io/public/catalog/phone-colours/s10-green.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/s10-blue.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/s10-flamingo-pink.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/s10-cardinal-red.png"
     ]
   }
 ]

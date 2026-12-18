@@ -7,10 +7,10 @@
     "image": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max.png",
     "images": [
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-black.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-burgundy.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-silver.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-glacier.png"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-black-full.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-burgundy-full.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-silver-full.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-glacier-full.png"
     ],
     "colors": [
       "Black",
@@ -19,10 +19,10 @@
       "Burgundy"
     ],
     "color_images": {
-      "Black": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-black.png",
-      "Burgundy": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-burgundy.png",
-      "Silver": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-silver.png",
-      "Glacier": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-glacier.png"
+      "Black": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-black-full.png",
+      "Burgundy": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-burgundy-full.png",
+      "Silver": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-silver-full.png",
+      "Glacier": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-max-glacier-full.png"
     },
     "option_type": "storage",
     "option_values": [
@@ -42,10 +42,10 @@
     "image": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro.png",
     "images": [
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-black.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-silver.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-burgundy.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-glacier.png"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-black-full.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-silver-full.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-burgundy-full.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-glacier-full.png"
     ],
     "colors": [
       "Black",
@@ -54,10 +54,10 @@
       "Burgundy"
     ],
     "color_images": {
-      "Black": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-black.png",
-      "Silver": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-silver.png",
-      "Burgundy": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-burgundy.png",
-      "Glacier": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-glacier.png"
+      "Black": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-black-full.png",
+      "Silver": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-silver-full.png",
+      "Burgundy": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-burgundy-full.png",
+      "Glacier": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-18-pro-glacier-full.png"
     },
     "option_type": "storage",
     "option_values": [
@@ -578,7 +578,8 @@
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-purple.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-starlight.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-blue.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-yellow.png"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-yellow.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-product-red.jpg"
     ],
     "colors": [
       "Midnight",
@@ -593,7 +594,8 @@
       "Purple": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-purple.png",
       "Starlight": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-starlight.png",
       "Blue": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-blue.png",
-      "Yellow": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-yellow.png"
+      "Yellow": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-yellow.png",
+      "Product Red": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-plus-product-red.jpg"
     },
     "option_type": "storage",
     "option_values": [
@@ -615,7 +617,8 @@
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-starlight.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-blue.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-midnight.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-yellow.png"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-yellow.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-product-red.jpg"
     ],
     "colors": [
       "Midnight",
@@ -630,7 +633,8 @@
       "Starlight": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-starlight.png",
       "Blue": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-blue.png",
       "Midnight": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-midnight.png",
-      "Yellow": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-yellow.png"
+      "Yellow": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-yellow.png",
+      "Product Red": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-14-product-red.jpg"
     },
     "option_type": "storage",
     "option_values": [
@@ -648,14 +652,21 @@
     "price": 0,
     "image": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-3rd-generation.png",
     "images": [
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-3rd-generation.png"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-3rd-generation.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-3rd-generation-product-red.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-3rd-generation-starlight.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-3rd-generation-midnight.jpg"
     ],
     "colors": [
       "Product Red",
       "Starlight",
       "Midnight"
     ],
-    "color_images": {},
+    "color_images": {
+      "Product Red": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-3rd-generation-product-red.jpg",
+      "Starlight": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-3rd-generation-starlight.jpg",
+      "Midnight": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-3rd-generation-midnight.jpg"
+    },
     "option_type": "storage",
     "option_values": [
       "64 GB",
@@ -789,7 +800,8 @@
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-pink.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-midnight.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-blue.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-green.png"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-green.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-product-red.jpg"
     ],
     "colors": [
       "Product Red",
@@ -804,7 +816,8 @@
       "Pink": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-pink.png",
       "Midnight": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-midnight.png",
       "Blue": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-blue.png",
-      "Green": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-green.png"
+      "Green": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-green.png",
+      "Product Red": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-13-mini-product-red.jpg"
     },
     "option_type": "storage",
     "option_values": [
@@ -822,7 +835,11 @@
     "price": 0,
     "image": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-max.jpg",
     "images": [
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-max.jpg"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-max.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-max-silver.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-max-graphite.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-max-gold.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-max-pacific-blue.jpg"
     ],
     "colors": [
       "Silver",
@@ -830,7 +847,12 @@
       "Gold",
       "Pacific Blue"
     ],
-    "color_images": {},
+    "color_images": {
+      "Silver": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-max-silver.jpg",
+      "Graphite": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-max-graphite.jpg",
+      "Gold": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-max-gold.jpg",
+      "Pacific Blue": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-max-pacific-blue.jpg"
+    },
     "option_type": "storage",
     "option_values": [
       "128 GB",
@@ -847,7 +869,11 @@
     "price": 0,
     "image": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro.jpg",
     "images": [
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro.jpg"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-silver.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-graphite.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-gold.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-pacific-blue.jpg"
     ],
     "colors": [
       "Silver",
@@ -855,7 +881,12 @@
       "Gold",
       "Pacific Blue"
     ],
-    "color_images": {},
+    "color_images": {
+      "Silver": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-silver.jpg",
+      "Graphite": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-graphite.jpg",
+      "Gold": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-gold.jpg",
+      "Pacific Blue": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-pro-pacific-blue.jpg"
+    },
     "option_type": "storage",
     "option_values": [
       "128 GB",
@@ -876,7 +907,8 @@
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-product-red.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-white.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-green.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-blue.png"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-blue.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-purple.jpg"
     ],
     "colors": [
       "Black",
@@ -891,7 +923,8 @@
       "Product Red": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-product-red.png",
       "White": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-white.png",
       "Green": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-green.png",
-      "Blue": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-blue.png"
+      "Blue": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-blue.png",
+      "Purple": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-purple.jpg"
     },
     "option_type": "storage",
     "option_values": [
@@ -913,7 +946,8 @@
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-green.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-black.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-product-red.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-blue.png"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-blue.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-purple.jpg"
     ],
     "colors": [
       "Black",
@@ -928,7 +962,8 @@
       "Green": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-green.png",
       "Black": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-black.png",
       "Product Red": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-product-red.png",
-      "Blue": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-blue.png"
+      "Blue": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-blue.png",
+      "Purple": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-12-mini-purple.jpg"
     },
     "option_type": "storage",
     "option_values": [
@@ -946,14 +981,21 @@
     "price": 0,
     "image": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-2nd-generation.jpg",
     "images": [
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-2nd-generation.jpg"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-2nd-generation.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-2nd-generation-white.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-2nd-generation-black.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-2nd-generation-product-red.jpg"
     ],
     "colors": [
       "White",
       "Black",
       "Product Red"
     ],
-    "color_images": {},
+    "color_images": {
+      "White": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-2nd-generation-white.jpg",
+      "Black": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-2nd-generation-black.jpg",
+      "Product Red": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-se-2nd-generation-product-red.jpg"
+    },
     "option_type": "storage",
     "option_values": [
       "64 GB",
@@ -972,7 +1014,8 @@
     "images": [
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-silver.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-gold.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-midnight-green.png"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-midnight-green.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-space-gray.jpg"
     ],
     "colors": [
       "Silver",
@@ -983,7 +1026,8 @@
     "color_images": {
       "Silver": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-silver.png",
       "Gold": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-gold.png",
-      "Midnight Green": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-midnight-green.png"
+      "Midnight Green": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-midnight-green.png",
+      "Space Gray": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-space-gray.jpg"
     },
     "option_type": "storage",
     "option_values": [
@@ -1003,7 +1047,8 @@
     "images": [
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-max-gold.png",
       "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-max-silver.png",
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-max-midnight-green.png"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-max-midnight-green.png",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-max-space-gray.jpg"
     ],
     "colors": [
       "Silver",
@@ -1014,7 +1059,8 @@
     "color_images": {
       "Gold": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-max-gold.png",
       "Silver": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-max-silver.png",
-      "Midnight Green": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-max-midnight-green.png"
+      "Midnight Green": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-max-midnight-green.png",
+      "Space Gray": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-11-pro-max-space-gray.jpg"
     },
     "option_type": "storage",
     "option_values": [
@@ -1071,14 +1117,21 @@
     "price": 0,
     "image": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs.jpg",
     "images": [
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs.jpg"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-silver.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-space-gray.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-gold.jpg"
     ],
     "colors": [
       "Silver",
       "Space Gray",
       "Gold"
     ],
-    "color_images": {},
+    "color_images": {
+      "Silver": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-silver.jpg",
+      "Space Gray": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-space-gray.jpg",
+      "Gold": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-gold.jpg"
+    },
     "option_type": "storage",
     "option_values": [
       "64 GB",
@@ -1095,14 +1148,21 @@
     "price": 0,
     "image": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-max.jpg",
     "images": [
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-max.jpg"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-max.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-max-silver.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-max-space-gray.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-max-gold.jpg"
     ],
     "colors": [
       "Silver",
       "Space Gray",
       "Gold"
     ],
-    "color_images": {},
+    "color_images": {
+      "Silver": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-max-silver.jpg",
+      "Space Gray": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-max-space-gray.jpg",
+      "Gold": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xs-max-gold.jpg"
+    },
     "option_type": "storage",
     "option_values": [
       "64 GB",
@@ -1119,7 +1179,13 @@
     "price": 0,
     "image": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr.jpg",
     "images": [
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr.jpg"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-black.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-white.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-blue.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-yellow.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-coral.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-product-red.jpg"
     ],
     "colors": [
       "Black",
@@ -1129,7 +1195,14 @@
       "Coral",
       "Product Red"
     ],
-    "color_images": {},
+    "color_images": {
+      "Black": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-black.jpg",
+      "White": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-white.jpg",
+      "Blue": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-blue.jpg",
+      "Yellow": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-yellow.jpg",
+      "Coral": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-coral.jpg",
+      "Product Red": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-xr-product-red.jpg"
+    },
     "option_type": "storage",
     "option_values": [
       "64 GB",
@@ -1146,13 +1219,18 @@
     "price": 0,
     "image": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-x.jpg",
     "images": [
-      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-x.jpg"
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-x.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-x-silver.jpg",
+      "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-x-space-gray.jpg"
     ],
     "colors": [
       "Silver",
       "Space Gray"
     ],
-    "color_images": {},
+    "color_images": {
+      "Silver": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-x-silver.jpg",
+      "Space Gray": "https://euplexy.github.io/public/catalog/iphone-lineup/iphone-x-space-gray.jpg"
+    },
     "option_type": "storage",
     "option_values": [
       "64 GB",
