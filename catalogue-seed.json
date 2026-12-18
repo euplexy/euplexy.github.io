@@ -272,7 +272,13 @@
       "L",
       "XL"
     ],
-    "image": "https://euplexy.github.io/public/catalog/21-studio.png"
+    "image": "https://euplexy.github.io/public/catalog/21-studio.png",
+    "colors": [
+      "Burgundy"
+    ],
+    "color_images": {
+      "Burgundy": "https://euplexy.github.io/public/catalog/21-studio.png"
+    }
   },
   {
     "name": "Brown Patterned Long-Sleeve Shirt",
@@ -288,7 +294,13 @@
       "L",
       "XL"
     ],
-    "image": "https://euplexy.github.io/public/catalog/22-studio.png"
+    "image": "https://euplexy.github.io/public/catalog/22-studio.png",
+    "colors": [
+      "Brown"
+    ],
+    "color_images": {
+      "Brown": "https://euplexy.github.io/public/catalog/22-studio.png"
+    }
   },
   {
     "name": "Puma Caven 2.0 White Sneaker",
@@ -316,7 +328,13 @@
     "description": "## Overview\nDesigner Tote Bag from the Euplexy catalogue. A tote for carrying everyday essentials.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
     "option_type": "",
     "option_values": [],
-    "image": "https://euplexy.github.io/public/catalog/24-studio.png"
+    "image": "https://euplexy.github.io/public/catalog/24-studio.png",
+    "colors": [
+      "Beige"
+    ],
+    "color_images": {
+      "Beige": "https://euplexy.github.io/public/catalog/24-studio.png"
+    }
   },
   {
     "name": "Square Frame Sunglasses",
@@ -327,7 +345,13 @@
     "description": "## Overview\nSquare Frame Sunglasses from the Euplexy catalogue. Square-frame sunglasses for everyday styling.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
     "option_type": "",
     "option_values": [],
-    "image": "https://euplexy.github.io/public/catalog/25-studio.png"
+    "image": "https://euplexy.github.io/public/catalog/25-studio.png",
+    "colors": [
+      "Black"
+    ],
+    "color_images": {
+      "Black": "https://euplexy.github.io/public/catalog/25-studio.png"
+    }
   },
   {
     "name": "Puma Caven 2.0 White Sneaker",
@@ -361,7 +385,13 @@
       "EU 39",
       "EU 40"
     ],
-    "image": "https://euplexy.github.io/public/catalog/27-studio.png"
+    "image": "https://euplexy.github.io/public/catalog/27-studio.png",
+    "colors": [
+      "Tan"
+    ],
+    "color_images": {
+      "Tan": "https://euplexy.github.io/public/catalog/27-studio.png"
+    }
   },
   {
     "name": "Hanslet Black Leather Patterned Loafer",
@@ -395,7 +425,13 @@
       "EU 39",
       "EU 40"
     ],
-    "image": "https://euplexy.github.io/public/catalog/29-studio.png"
+    "image": "https://euplexy.github.io/public/catalog/29-studio.png",
+    "colors": [
+      "Black"
+    ],
+    "color_images": {
+      "Black": "https://euplexy.github.io/public/catalog/29-studio.png"
+    }
   },
   {
     "name": "Playstation 5 Console Standard Disc Edition Slim 1TB",
