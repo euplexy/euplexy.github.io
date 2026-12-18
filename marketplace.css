@@ -228,3 +228,11 @@ body.marketplace-page .account-local-note{font-size:11px!important}
 .detail-options [role=group]{display:flex;flex-wrap:wrap;gap:8px}
 .detail-options button{background:#fff;border:1px solid #ccc5be;border-radius:8px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .detail-options button[aria-pressed=true]{border-color:#92552e;background:#fff0e5;box-shadow:0 0 0 1px #92552e}
+
+/* Structured product descriptions */
+.detail-description .product-description,.description-preview{white-space:normal;line-height:1.65;color:#403a35;overflow-wrap:anywhere}
+.detail-description .product-description h4,.description-preview h4{font-size:1rem;line-height:1.35;color:#211d1a;margin:1.2em 0 .4em;font-weight:750}
+.detail-description .product-description h4:first-child,.description-preview h4:first-child{margin-top:.35em}
+.detail-description .product-description p,.description-preview p{margin:.35em 0 .8em}
+.detail-description .product-description ul,.description-preview ul{padding-left:1.35em;margin:.4em 0 .9em;list-style:disc}
+.detail-description .product-description li,.description-preview li{padding-left:.1em;margin:.25em 0}
