@@ -1,0 +1,49 @@
+.theme-control{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:600 12px/1.2 system-ui,sans-serif;color:inherit}
+.theme-control select{font:inherit;border:1px solid #c8b8ad;border-radius:8px;background:#fff;color:#25201c;padding:7px 5px;cursor:pointer;max-width:84px}
+.theme-control select:focus-visible{outline:2px solid #ac6740;outline-offset:2px}
+html[data-theme=dark] body.marketplace-page{background:#161616;color:#f3eee9;--text:#f3eee9;--muted:#bbb2ab;--line:#44403c}
+html[data-theme=dark] body.marketplace-page :is(.site-header,.market-category-nav,.account-category-nav){background:#22201e;color:#f3eee9;border-color:#48413c}
+html[data-theme=dark] body.marketplace-page :is(.market-about-top,.market-account-top,.store-location,.nav-links a,.theme-control){color:#f1e9e2}
+html[data-theme=dark] body.marketplace-page :is(.market-search,.search-box,.icon-button,.theme-control select){background:#302c29;color:#f3eee9;border-color:#66594f}
+html[data-theme=dark] body.marketplace-page :is(input,select,textarea){background:#302c29;color:#f3eee9;border-color:#66594f}
+html[data-theme=dark] body.marketplace-page input::placeholder,html[data-theme=dark] body.marketplace-page textarea::placeholder{color:#bdb3ab}
+html[data-theme=dark] body.marketplace-page :is(.product-card,.account-card,.account-dashboard,.purchase-card,.cart-drawer,.drawer,.checkout-auth,.order-summary,.chat-panel,.chat-box,.chat-window,.detail-purchase,.product-detail-copy,.product-detail-content,.product-description,.description-preview,.about-details article,.about-story,.subcategory-chip,.chip){background:#252321;color:#f3eee9;border-color:#49423d}
+html[data-theme=dark] body.marketplace-page :is(h1,h2,h3,h4,.product-view-link,.price-current,.price,.summary-total,.product-meta,.detail-description,.product-description h4,.account-welcome,.account-help,.account-static-note,.purchase-card li,.checkout-intro,.account-text-button){color:#f3eee9}
+html[data-theme=dark] body.marketplace-page :is(.price-old,.account-help,.account-static-note,.detail-selected-option,.product-meta span,.purchase-card>header span){color:#bdb3ab}
+html[data-theme=dark] body.marketplace-page :is(.chip.active,.subcategory-chip.active,.detail-options button[aria-pressed=true]){background:#fcba8a;color:#211c19;border-color:#fcba8a}
+html[data-theme=dark] body.marketplace-page :is(.detail-options button,.color-swatch,.chat-answer,.chat-option,.account-quick-actions button){background:#342e2a;color:#f3eee9;border-color:#685a50}
+html[data-theme=dark] body.marketplace-page .product-art,html[data-theme=dark] body.marketplace-page .product-art .product-image-link,
+html[data-theme=dark] body.marketplace-page .detail-media .product-detail-gallery{background:#fff}
+html[data-theme=dark] body.marketplace-page .product-meta .price-current{color:#ffca9f}
+html[data-theme=dark] body.marketplace-page .site-header .brand{background-color:#fff;border-radius:9px}
+html[data-theme=dark] body.marketplace-page :is(.chat-panel,.chat-messages,.chat-options button,.chat-form input,.chat-bubble.bot){
+  background:#292623;color:#f3eee9;border-color:#625349
+}
+html[data-theme=dark] body.marketplace-page .chat-bubble.user{background:#fcba8a;color:#211c19}
+html[data-theme=dark] body.marketplace-page :is(.detail-purchase-price,.detail-price strong,.detail-purchase-note,.detail-tone,.order-summary span){
+  color:#f3eee9
+}
+html[data-theme=dark] body.marketplace-page :is(.account-notice,.auth-notice,.paystack-notice,.paystack-error){background:#392b20;color:#ffdbbd;border-color:#805b42}
+/* Network marks remain fully visible on white at every screen size. */
+body.marketplace-page .product-art.network-logo .product-image-link img,
+body.marketplace-page .detail-media.network-logo .detail-image-zoom img{
+  width:100%;height:100%;object-fit:contain!important;object-position:center;padding:9%!important;
+  transform:none!important;filter:none!important;background:#fff
+}
+body.marketplace-page .product-art.network-logo .product-image-link,
+body.marketplace-page .detail-media.network-logo .product-detail-gallery{background:#fff}
+.admin-product img,.color-photo-preview{object-fit:contain;background:#fff}
+.admin-photo-previews{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.admin-photo-previews img{width:70px;height:70px;object-fit:contain;background:#fff;border:1px solid #b9aaa0;border-radius:8px}
+@media(max-width:800px){
+  body.marketplace-page .site-header:has(.market-search){grid-template-columns:minmax(74px,1fr) auto auto auto 44px!important}
+  body.marketplace-page .site-header:has(.market-search) .theme-control{grid-column:4;grid-row:1;gap:0}
+  body.marketplace-page .site-header:has(.market-search) .theme-control span{display:none}
+  body.marketplace-page .site-header:has(.market-search) .icon-button{grid-column:5;grid-row:1}
+  body.marketplace-page .site-header:has(.market-search) .theme-control select{font-size:11px;max-width:65px;padding:6px 2px}
+}
+@media(max-width:390px){
+  body.marketplace-page .site-header:has(.market-search){gap:4px!important;padding-inline:8px!important}
+  body.marketplace-page .site-header:has(.market-search) .market-about-top,
+  body.marketplace-page .site-header:has(.market-search) .market-account-top{font-size:9px!important}
+}

@@ -47,6 +47,15 @@ function isPromoted(p){
 }
 function promotedFirst(items){return items.map((product,index)=>({product,index,promoted:isPromoted(product)}))
   .sort((a,b)=>Number(b.promoted)-Number(a.promoted)||a.index-b.index).map(x=>x.product)}
+// Keep a stable random order for this visit. Promotions always remain first.
+const catalogueRanks=new Map();
+function shuffledCatalogue(items){
+  for(const p of items)if(!catalogueRanks.has(p.id))catalogueRanks.set(p.id,Math.random());
+  return [...items].sort((a,b)=>catalogueRanks.get(a.id)-catalogueRanks.get(b.id));
+}
+window.addEventListener('pageshow',event=>{
+  if(event.persisted){catalogueRanks.clear();renderProducts()}
+});
 function subtotal(){return cart.reduce((sum,row)=>sum+effectivePrice(products.find(p=>p.id===row.id),row.option)*row.quantity,0)}
 function promoBase(promo){return cart.reduce((sum,row)=>{const p=products.find(x=>x.id===row.id);if(!p||(promo.scope==='product'&&p.id!==Number(promo.productId)))return sum;return sum+effectivePrice(p,row.option)*row.quantity},0)}
 function promoDiscount(){if(!activePromo)return 0;const base=promoBase(activePromo);return Math.min(base,activePromo.type==='percent'?base*Number(activePromo.value)/100:Number(activePromo.value))}
@@ -64,7 +73,7 @@ function card(p,i){
   const sale=discountLabel(p),price=effectivePrice(p);
   return `<article class="product-card" style="animation-delay:${Math.min(i,8)*35}ms"><div class="product-art ${isNetworkLogo(p)?'network-logo':''}"><button type="button" class="product-image-link" data-view="${p.id}" aria-label="Open ${esc(p.name)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"></button>${sale?`<span class="sale-badge">${esc(sale)}</span>`:''}</div><div class="product-meta has-view">${isNetworkLogo(p)?'':`<button class="product-view-link" type="button" data-view="${p.id}">${esc(p.name)}</button>`}<div class="price ${sale?'is-discounted':''}">${sale?`<del class="price-old" aria-label="Original price ${money(p.price)}">${money(p.price)}</del>`:''}<strong class="price-current">${configuredPrice(p)>0?money(price):'Price coming soon'}</strong></div></div>${renderCardColours(p)}</article>`;
 }
-function renderProducts(){if(!$('category-sections'))return;renderCategories();const q=$('search').value.trim().toLowerCase();let total=0;if(category==='all'){const all=promotedFirst(products.filter(p=>`${p.name} ${p.tone||''} ${p.description||''} ${inferSubcategory(p)} ${sectionLabel(p.category)}`.toLowerCase().includes(q)));$('category-sections').innerHTML=`<section class="category-section all-products">${all.length?`<div class="product-grid">${all.map(card).join('')}</div>`:`<p class="category-empty">${q?'No matching items.':'No products available yet.'}</p>`}</section>`;$('empty-results').hidden=all.length>0||!q;bindTilt();return}$('category-sections').innerHTML=CATEGORIES.filter(c=>category===c.key).map(c=>{const group=products.filter(p=>p.category===c.key);const terms=[...new Set([...(SUBCATEGORIES[c.key]||[]),...group.map(inferSubcategory)])];const selected=subcategoryFilters[c.key]||'all';const items=group.filter(p=>(selected==='all'||inferSubcategory(p)===selected)&&`${p.name} ${p.tone||''} ${p.description||''} ${inferSubcategory(p)} ${c.label}`.toLowerCase().includes(q));total+=items.length;return `<section class="category-section" id="section-${c.key}"><div class="category-section-heading"><div><span class="eyebrow">${esc(c.label)}</span><h3 class="serif">${esc(c.label)}</h3></div><span>${items.length} ${items.length===1?'item':'items'}</span></div><div class="subcategory-list"><button class="subcategory-chip ${selected==='all'?'active':''}" data-filter="${c.key}" data-value="all">All ${esc(c.label)}</button>${terms.map(t=>`<button class="subcategory-chip ${selected===t?'active':''}" data-filter="${c.key}" data-value="${esc(t)}">${esc(t)}</button>`).join('')}</div>${items.length?`<div class="product-grid">${items.map(card).join('')}</div>`:`<p class="category-empty">${q?'No matching items.':'New finds coming soon.'}</p>`}</section>`}).join('');$('empty-results').hidden=total>0||!q;bindTilt()}
+function renderProducts(){if(!$('category-sections'))return;renderCategories();const q=$('search').value.trim().toLowerCase();let total=0;if(category==='all'){const all=promotedFirst(shuffledCatalogue(products.filter(p=>`${p.name} ${p.tone||''} ${p.description||''} ${inferSubcategory(p)} ${sectionLabel(p.category)}`.toLowerCase().includes(q))));$('category-sections').innerHTML=`<section class="category-section all-products">${all.length?`<div class="product-grid">${all.map(card).join('')}</div>`:`<p class="category-empty">${q?'No matching items.':'No products available yet.'}</p>`}</section>`;$('empty-results').hidden=all.length>0||!q;bindTilt();return}$('category-sections').innerHTML=CATEGORIES.filter(c=>category===c.key).map(c=>{const group=products.filter(p=>p.category===c.key);const terms=[...new Set([...(SUBCATEGORIES[c.key]||[]),...group.map(inferSubcategory)])];const selected=subcategoryFilters[c.key]||'all';const items=group.filter(p=>(selected==='all'||inferSubcategory(p)===selected)&&`${p.name} ${p.tone||''} ${p.description||''} ${inferSubcategory(p)} ${c.label}`.toLowerCase().includes(q));total+=items.length;return `<section class="category-section" id="section-${c.key}"><div class="category-section-heading"><div><span class="eyebrow">${esc(c.label)}</span><h3 class="serif">${esc(c.label)}</h3></div><span>${items.length} ${items.length===1?'item':'items'}</span></div><div class="subcategory-list"><button class="subcategory-chip ${selected==='all'?'active':''}" data-filter="${c.key}" data-value="all">All ${esc(c.label)}</button>${terms.map(t=>`<button class="subcategory-chip ${selected===t?'active':''}" data-filter="${c.key}" data-value="${esc(t)}">${esc(t)}</button>`).join('')}</div>${items.length?`<div class="product-grid">${items.map(card).join('')}</div>`:`<p class="category-empty">${q?'No matching items.':'New finds coming soon.'}</p>`}</section>`}).join('');$('empty-results').hidden=total>0||!q;bindTilt()}
 function sectionLabel(key){return CATEGORIES.find(c=>c.key===key)?.label||key}
 function openProductDetails(id,colour=''){
   if(!products.some(p=>p.id===Number(id)))return;
@@ -234,7 +243,21 @@ const hero=document.querySelector('.hero-visual');if(hero&&!matchMedia('(prefers
 window.addEventListener('storage',e=>{if(e.key===PRODUCT_KEY){products=read(PRODUCT_KEY,DEFAULT_PRODUCTS);renderProducts()}if(e.key===SETTINGS_KEY){settings={...DEFAULT_SETTINGS,...read(SETTINGS_KEY,{})};applySections(settings.sections);renderSettings();renderProducts()}if(e.key===PROMO_KEY){promos=read(PROMO_KEY,[])}if(e.key===ORDER_KEY){orders=read(ORDER_KEY,[])}});
 async function connectStoreBackend(){try{await window.EuplexyAccounts.ready;currentCustomer=await window.EuplexyAccounts.current();const [cloudProducts,cloudSettings]=await Promise.all([window.EuplexySupabase.listProducts(),window.EuplexySupabase.getSettings()]);products=cloudProducts.filter(isStorefrontProduct);cart=cart.filter(row=>products.some(p=>p.id===Number(row.id)&&configuredPrice(p,row.option)>0));persist(CART_KEY,cart);renderProductPage();promos=[];if(cloudSettings)settings={...DEFAULT_SETTINGS,...cloudSettings};applySections(settings.sections);renderSettings();renderProducts();renderCart()}catch(error){console.error('Euplexy store data could not be refreshed.',error);if($('product-page-content'))$('product-page-content').innerHTML='<div class="product-not-found"><h1>Product details unavailable</h1><p>Please refresh to try again.</p><a class="button" href="shop.html">Back to shop</a></div>';const host=$('category-sections');if(host){const note=document.createElement('p');note.className='backend-status';note.textContent='Products are temporarily unavailable. Please refresh the page to try again.';host.before(note)}}}
 if($('search'))$('search').value=new URLSearchParams(location.search).get('q')?.slice(0,300)||'';
-renderSettings();renderProducts();renderCart();connectStoreBackend();
+renderSettings();renderProducts();renderCart();
+connectStoreBackend().then(()=>{
+  window.EuplexyCatalogueSync.watch({onChange:(list,cloudSettings)=>{
+    const next=list.filter(isStorefrontProduct);
+    const changed=JSON.stringify(next)!==JSON.stringify(products);
+    products=next;
+    if(cloudSettings){settings={...DEFAULT_SETTINGS,...cloudSettings};applySections(settings.sections);renderSettings()}
+    renderProducts();
+    if(changed){
+      if($('product-page-content'))renderProductPage();
+      // Leave checkout input and an open cart intact during background refresh.
+      if($('cart-overlay')?.hidden)renderCart();
+    }
+  }});
+});
 const cartQuery=new URLSearchParams(location.search);
 if(cartQuery.get('cart')==='1'){
   cartQuery.delete('cart');history.replaceState(null,'',location.pathname+(cartQuery.size?'?'+cartQuery:'')+location.hash);

@@ -14,7 +14,7 @@
   const slugify=value=>String(value).trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48);
   function normalizeSections(value){if(!Array.isArray(value)||!value.length)return defaultSections.map(s=>({...s,subcategories:[...s.subcategories]}));const valid=value.filter(s=>s&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s.key)&&String(s.label||'').trim()).map(s=>({key:s.key,label:String(s.label).trim(),subcategories:[...new Set((Array.isArray(s.subcategories)?s.subcategories:[]).map(x=>String(x).trim()).filter(Boolean))]}));return valid.length?valid:defaultSections.map(s=>({...s,subcategories:[...s.subcategories]}))}
   function renderTaxonomy(){settings.sections=sections;const category=$('product-category'),subcat=$('product-subcategory'),subsectionSection=$('subcategory-section'),previous=category.value,subsectionPrevious=subcat.value,sectionPrevious=subsectionSection.value;category.innerHTML=sections.map(s=>`<option value="${esc(s.key)}">${esc(s.label)}</option>`).join('');subsectionSection.innerHTML=sections.map(s=>`<option value="${esc(s.key)}">${esc(s.label)}</option>`).join('');category.value=sections.some(s=>s.key===previous)?previous:sections[0]?.key||'';subsectionSection.value=sections.some(s=>s.key===sectionPrevious)?sectionPrevious:sections[0]?.key||'';const items=sections.find(s=>s.key===category.value)?.subcategories||[];subcat.innerHTML=(items.length?items:['General']).map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');if(items.includes(subsectionPrevious))subcat.value=subsectionPrevious;$('section-manager-list').innerHTML=sections.map(s=>{const target=sections.find(x=>x.key==='other'&&x.key!==s.key)||sections.find(x=>x.key!==s.key);return `<article class="managed-section"><div class="managed-section-head"><div><strong>${esc(s.label)}</strong><small>${esc(s.key)}</small></div><button type="button" data-remove-section="${esc(s.key)}" ${sections.length<2?'disabled':''}>Remove</button></div><div class="managed-subcategories">${s.subcategories.length?s.subcategories.map(x=>`<span>${esc(x)}<button type="button" data-remove-subcategory="${esc(x)}" data-section-key="${esc(s.key)}" aria-label="Remove ${esc(x)} from ${esc(s.label)}">×</button></span>`).join(''):'<small>No subsections yet</small>'}</div>${target?`<small>Removing this section moves its products to ${esc(target.label)}.</small>`:''}</article>`}).join('');}
-  async function saveSections(){const next=sections;await window.EuplexySupabase.saveSettings({...settings,sections:next});settings={...settings,sections:next};renderTaxonomy();flash('Sections and subsections saved')}
+  async function saveSections(){const next=sections;await window.EuplexySupabase.saveSettings({...settings,sections:next});settings={...settings,sections:next};settingsDirty=false;renderTaxonomy();flash('Sections and subsections saved')}
   async function loadData(){try{[products,promos,orders,customers]=await Promise.all([window.EuplexySupabase.listProducts({includeInactive:true}),window.EuplexySupabase.listVouchers(),window.EuplexySupabase.listOrders(),window.EuplexySupabase.listCustomers()]);feedback=await window.EuplexySupabase.listFeedback();settings={...settings,...(await window.EuplexySupabase.getSettings()||{})};sections=normalizeSections(settings.sections);settings.sections=sections;renderAll();if(!$('product-id').value)$('product-category').dispatchEvent(new Event('change'));flash('Store data refreshed')}catch(error){fail(error)}}
   function renderProducts(){$('product-count').textContent=products.length;$('catalogue-subtitle').textContent=`${products.length} products in the catalogue`;$('product-rows').innerHTML=products.map(p=>`<tr><td><div class="admin-product"><img src="${esc(p.image)}" alt=""><span class="admin-product-info"><strong>${esc(p.name)}</strong><small>${(p.images||[p.image]).length} photos · ${esc(p.tone||'')}</small></span></div></td><td>${esc(sections.find(s=>s.key===p.category)?.label||p.category)}<br><small>${esc(p.subcategory||'General')}</small></td><td>${(Number(p.discountPercent||0)||Number(p.discountAmount||0))?`<del>${money(p.price)}</del> `:''}${money(Math.max(0,Number(p.price)*(1-Number(p.discountPercent||0)/100)-Number(p.discountAmount||0)))}</td><td><div class="admin-actions"><button data-edit="${p.id}" aria-label="Edit ${esc(p.name)}">✎</button><button data-delete="${p.id}" aria-label="Delete ${esc(p.name)}">⌫</button></div></td></tr>`).join('')||'<tr><td colspan="4">No products in the catalogue.</td></tr>';$('promo-product').innerHTML=products.filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');renderPromos()}
   function renderPromos(){$('promo-rows').innerHTML=promos.length?promos.map(p=>{const item=products.find(x=>x.id===Number(p.productId));return `<tr><td><strong>${esc(p.code)}</strong></td><td>${p.type==='percent'?`${Number(p.value)}%`:money(p.value)}</td><td>${p.scope==='all'?'All products':esc(item?.name||'Selected product')}</td><td><div class="admin-actions"><button data-voucher-toggle="${esc(p.code)}">${p.active===false?'Enable':'Pause'}</button><button data-voucher-delete="${esc(p.code)}" aria-label="Delete ${esc(p.code)}">⌫</button></div></td></tr>`}).join(''):'<tr><td colspan="4" class="promo-empty">No vouchers yet.</td></tr>'}
@@ -102,7 +102,7 @@
   $('generate-promo').addEventListener('click',()=>$('promo-code').value='EUPLEXY-'+crypto.randomUUID().slice(0,6).toUpperCase());
   $('promo-form').addEventListener('submit',async event=>{event.preventDefault();const code=$('promo-code').value.trim().toUpperCase(),type=$('promo-type').value,value=Number($('promo-value').value),scope=$('promo-scope').value;if(type==='percent'&&value>100){alert('Percentage discounts cannot exceed 100%.');return}try{await window.EuplexySupabase.saveVoucher({code,type,value,scope,productId:scope==='product'?Number($('promo-product').value):null,active:true});promos=await window.EuplexySupabase.listVouchers();renderPromos();event.target.reset();$('promo-product-wrap').hidden=true;flash('Voucher saved')}catch(error){fail(error)}});
   $('promo-rows').addEventListener('click',async event=>{const toggle=event.target.closest('[data-voucher-toggle]'),del=event.target.closest('[data-voucher-delete]');try{if(toggle){const item=promos.find(x=>x.code===toggle.dataset.voucherToggle);await window.EuplexySupabase.updateVoucher(item.code,{active:!item.active})}if(del)await window.EuplexySupabase.deleteVoucher(del.dataset.voucherDelete);if(toggle||del){promos=await window.EuplexySupabase.listVouchers();renderPromos();flash('Voucher updated')}}catch(error){fail(error)}});
-  $('content-panel').addEventListener('submit',async event=>{event.preventDefault();settings={...settings,announcement:$('setting-announcement').value.trim(),heroTitle:$('setting-title').value.trim(),heroAccent:$('setting-accent').value.trim(),heroDescription:$('setting-description').value.trim(),sections};try{await window.EuplexySupabase.saveSettings(settings);flash('Store content saved')}catch(error){fail(error)}});
+  $('content-panel').addEventListener('submit',async event=>{event.preventDefault();settings={...settings,announcement:$('setting-announcement').value.trim(),heroTitle:$('setting-title').value.trim(),heroAccent:$('setting-accent').value.trim(),heroDescription:$('setting-description').value.trim(),sections};try{await window.EuplexySupabase.saveSettings(settings);settingsDirty=false;flash('Store content saved')}catch(error){fail(error)}});
   const handleOrderAction=async event=>{
     const button=event.target.closest('[data-order-action]');if(!button)return;
     const order=orders.find(o=>o.id===button.dataset.orderNumber);if(!order)return;
@@ -133,8 +133,39 @@
     if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
   });
+  const photoPreview=document.createElement('div');
+  photoPreview.className='admin-photo-previews';photoPreview.setAttribute('aria-label','Product photo previews');
+  const imageField=$('product-images'),fileField=$('product-image-files');
+  fileField.parentElement.after(photoPreview);
+  let previewUrls=[];
+  function showPhotoPreviews(){
+    previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];
+    const urls=imageField.value.split(/[\n,]+/).map(x=>x.trim()).filter(x=>/^https?:\/\//i.test(x));
+    for(const file of fileField.files){const url=URL.createObjectURL(file);previewUrls.push(url);urls.push(url)}
+    photoPreview.replaceChildren();
+    for(const url of urls.slice(0,12)){
+      const img=document.createElement('img');img.alt='Product photo preview';img.src=url;photoPreview.append(img);
+    }
+  }
+  imageField.addEventListener('input',showPhotoPreviews);fileField.addEventListener('change',showPhotoPreviews);
+  document.addEventListener('reset',event=>{if(event.target===$('product-form'))setTimeout(showPhotoPreviews,0)});
+  $('product-rows').addEventListener('click',event=>{if(event.target.closest('[data-edit]'))queueMicrotask(showPhotoPreviews)});
   setMobileMenu(false);
   matchMedia('(max-width:700px)').addEventListener('change',()=>setMobileMenu(false));
   document.querySelector('.admin-menu').addEventListener('click',event=>{const button=event.target.closest('[data-panel]');if(button)openPanel(button.dataset.panel)});document.querySelectorAll('[data-open-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.openPanel)));$('refresh-dashboard').addEventListener('click',loadData);
-  window.addEventListener('euplexy-admin-ready',loadData);
+  let catalogueWatch,settingsDirty=false;
+  for(const id of ['content-panel','section-form','subcategory-form','section-manager-list']){
+    $(id)?.addEventListener('input',()=>settingsDirty=true);
+  }
+  window.addEventListener('euplexy-admin-ready',()=>{
+    loadData();
+    catalogueWatch?.stop();
+    catalogueWatch=window.EuplexyCatalogueSync.watch({includeInactive:true,onChange:(list,cloudSettings)=>{
+      if($('admin-shell').hidden){catalogueWatch?.stop();return}
+      if(JSON.stringify(list)!==JSON.stringify(products)){products=list;renderProducts()}
+      if(cloudSettings&&!settingsDirty&&JSON.stringify(cloudSettings)!==JSON.stringify(settings)){
+        settings={...settings,...cloudSettings};sections=normalizeSections(settings.sections);settings.sections=sections;renderSettings();
+      }
+    }});
+  });
 })();
