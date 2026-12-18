@@ -18,10 +18,10 @@ test('brand ribbon repeats text without controls or decorative icons',()=>{
   vm.runInNewContext(read('announcement.js'),{document});
   const [label,track]=bar.children;
   assert.equal(bar.children.length,2);
-  assert.equal(label.textContent,'Euplexy');
+  assert.equal(label.textContent,'Quality and Excellence');
   assert.equal(track.children.length,2);
   for(const group of track.children){
-    assert.equal(group.children.filter(n=>n.textContent==='Euplexy').length,16);
+    assert.equal(group.children.filter(n=>n.textContent==='Quality and Excellence').length,16);
     assert.equal(group.children.length,16);
   }
   assert.equal(track.attributes['aria-hidden'],'true');
