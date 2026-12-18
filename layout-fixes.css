@@ -7,13 +7,23 @@ html[data-theme=dark]{--scroll-thumb:#70655e;--scroll-track:transparent}
 ::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:12px}
 ::-webkit-scrollbar-track{background:var(--scroll-track)}
 html,body{max-width:100%;overflow-x:clip}
+/* Categories stay in one swipeable row without a visible scrollbar. */
 html body.marketplace-page .market-category-nav .category-list{
-  display:flex!important;flex-wrap:wrap!important;overflow:visible!important;
-  min-width:0!important;max-width:100%!important;scrollbar-width:auto!important;
-  gap:8px!important;padding:10px 0!important
+  display:flex!important;flex:1 1 0%;flex-wrap:nowrap!important;
+  overflow-x:auto!important;overflow-y:hidden!important;min-width:0!important;
+  max-width:100%!important;scrollbar-width:none!important;
+  -ms-overflow-style:none;gap:8px!important;padding:10px 0!important;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain
 }
-html body.marketplace-page .market-category-nav .category-list::-webkit-scrollbar{display:none!important}
-html body.marketplace-page .market-category-nav .chip{white-space:normal!important;text-align:center}
+html body.marketplace-page .market-category-nav .category-list::-webkit-scrollbar{
+  display:none!important;width:0!important;height:0!important
+}
+html body.marketplace-page .market-category-nav .chip{
+  flex:0 0 auto!important;white-space:nowrap!important;text-align:center
+}
+html body.marketplace-page .market-category-nav .category-list:focus-visible{
+  outline:2px solid var(--scroll-thumb);outline-offset:-2px
+}
 html #account-app :is(.account-tabs,.account-tab-nav),html #cart-content .checkout-auth-tabs{
   flex-wrap:wrap!important;overflow:visible!important;min-width:0
 }

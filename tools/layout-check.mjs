@@ -58,10 +58,14 @@ try{
     await send('Emulation.setDeviceMetricsOverride',{width,height:850,deviceScaleFactor:1,mobile:false});
     await ev("document.documentElement.dataset.theme='"+(width<800?'dark':'light')+"'");
     await delay(150);
-    const layout=await ev("(()=>{let n=document.querySelector('.category-list');return {page:document.documentElement.scrollWidth,viewport:innerWidth,nav:n.scrollWidth,navWidth:n.clientWidth,wrap:getComputedStyle(n).flexWrap}})()");
+    const layout=await ev("(()=>{let n=document.querySelector('.category-list');return {page:document.documentElement.scrollWidth,viewport:innerWidth,nav:n.scrollWidth,navWidth:n.clientWidth,wrap:getComputedStyle(n).flexWrap,bar:getComputedStyle(n).scrollbarWidth}})()");
     assert.ok(layout.page<=width,JSON.stringify(layout));
-    assert.ok(layout.nav<=layout.navWidth+1,JSON.stringify(layout));
-    assert.equal(layout.wrap,'wrap');
+    assert.equal(layout.wrap,'nowrap');assert.equal(layout.bar,'none');
+    if(width<500){
+      assert.ok(layout.nav>layout.navWidth,JSON.stringify(layout));
+      const moved=await ev("(()=>{const n=document.querySelector('.category-list');n.scrollLeft=0;n.dispatchEvent(new WheelEvent('wheel',{deltaY:120,bubbles:true,cancelable:true}));return n.scrollLeft})()");
+      assert.ok(moved>0,'Menu should scroll with the mouse wheel');
+    }
     await ev("document.getElementById('open-cart').click();cart=[{id:1,quantity:1}];currentCustomer={id:1,name:'Alex',email:'test@example.com'};showCheckout=true;renderCart()");
     await delay(100);
     const close=await ev("(()=>{let b=document.querySelector('#close-cart'),s=b.getBoundingClientRect(),i=b.querySelector('svg').getBoundingClientRect();return {width:s.width,height:s.height,dx:Math.abs(s.x+s.width/2-i.x-i.width/2),dy:Math.abs(s.y+s.height/2-i.y-i.height/2)}})()");
