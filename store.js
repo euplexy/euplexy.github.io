@@ -4,7 +4,7 @@ const PROMO_KEY='euplexy-promos-gh-v2';
 const CART_KEY='euplexy-cart-v1';
 const ORDER_KEY='euplexy-orders-local-v1';
 const WHATSAPP_NUMBER='233509936719';
-const DEFAULT_SECTIONS=[{key:'phones',label:'Phones',subcategories:['iPhone','Samsung']},{key:'phone-accessories',label:'Phone accessories',subcategories:['Headphones','Power banks','Chargers & cables','Cases & covers','Other accessories']},{key:'perfumes',label:'Perfumes',subcategories:['Women’s fragrance','Men’s fragrance','Unisex fragrance','Body mists']},{key:'fashion',label:'Fashion',subcategories:['Women’s clothing','Men’s clothing','Shoes','Bags','Accessories']},{key:'services',label:'Services',subcategories:['Netflix subscriptions','Spotify subscriptions','MTN Data','Telecel Data','AirtelTigo Data','Data subscriptions','Account boosting','Other services']},{key:'shoes',label:'Shoes',subcategories:['Sneakers','Sandals','Formal shoes','Sports shoes','Other shoes']},{key:'other',label:'Other',subcategories:['Consoles','Gaming','Laptops','Tablets','Other']}];
+const DEFAULT_SECTIONS=[{key:'phones',label:'Phones',subcategories:['iPhone','Samsung']},{key:'phone-accessories',label:'Phone accessories',subcategories:['Headphones','Power banks','Chargers & cables','Cases & covers','Other accessories']},{key:'perfumes',label:'Perfumes',subcategories:['Women’s fragrance','Men’s fragrance','Unisex fragrance','Body mists']},{key:'fashion',label:'Fashion',subcategories:['Women’s clothing','Men’s clothing','Shoes','Bags','Accessories']},{key:'services',label:'Services',subcategories:['Netflix subscriptions','Spotify subscriptions','MTN Data','Telecel Data','AirtelTigo Data']},{key:'shoes',label:'Shoes',subcategories:['Sneakers','Sandals','Formal shoes','Sports shoes','Other shoes']},{key:'other',label:'Other',subcategories:['Consoles','Gaming','Laptops','Tablets','Other']}];
 let CATEGORIES=DEFAULT_SECTIONS.map(({key,label})=>({key,label})),SUBCATEGORIES=Object.fromEntries(DEFAULT_SECTIONS.map(({key,subcategories})=>[key,subcategories]));
 const DEFAULT_PRODUCTS=[
  {id:1,name:'iPhone 13 · 128GB',category:'phones',subcategory:'iPhone',price:6999,image:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85',badge:'Popular',tone:'Midnight'},
@@ -18,8 +18,6 @@ const DEFAULT_PRODUCTS=[
  {id:10,name:'Classic Streetwear Tee',category:'fashion',subcategory:'Men’s clothing',price:180,image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85',badge:'',tone:'Sizes S–XXL'},
  {id:11,name:'Netflix subscription · 1 month',category:'services',subcategory:'Netflix subscriptions',price:85,image:'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=900&q=85',badge:'Digital service',tone:'1 month'},
  {id:12,name:'Spotify Premium · 1 month',category:'services',subcategory:'Spotify subscriptions',price:45,image:'https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=900&q=85',badge:'Digital service',tone:'1 month'},
- {id:13,name:'Mobile data bundle · 10GB',category:'services',subcategory:'Data subscriptions',price:95,image:'https://images.unsplash.com/photo-1557200134-90327ee9fafa?auto=format&fit=crop&w=900&q=85',badge:'Data',tone:'10GB · Ghana networks'},
- {id:14,name:'Game account boosting',category:'services',subcategory:'Account boosting',price:250,image:'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85',badge:'Service',tone:'Scope confirmed after order'}
 ];
 const DEFAULT_SETTINGS={announcement:'Accra, Ghana · Fast delivery across Ghana',heroTitle:'QUALITY &',heroAccent:'EXCELLENCE',heroDescription:'Thoughtfully selected phones, accessories, fragrance, fashion and digital services. Proudly serving you since 2022.',sections:DEFAULT_SECTIONS};
 const $=id=>document.getElementById(id);
@@ -37,6 +35,7 @@ let category=document.body.dataset.category||'all',showCheckout=false,activeProm
 const subcategoryFilters={};
 function persist(key,value){localStorage.setItem(key,JSON.stringify(value))}
 
+function configuredPrice(p,option=''){return Number(p?.optionPrices&&Object.hasOwn(p.optionPrices,option)?p.optionPrices[option]:p?.price||0)}
 function effectivePrice(p,option=''){return Math.max(0,Math.round((Number(p?.optionPrices&&Object.hasOwn(p.optionPrices,option)?p.optionPrices[option]:p?.price||0)*(100-Math.min(99,Number(p?.discountPercent||0)))/100-Number(p?.discountAmount||0))*100)/100)}
 function discountLabel(p){return Number(p.discountPercent)>0?`${Number(p.discountPercent)}% OFF`:Number(p.discountAmount)>0?`− ${money(p.discountAmount)}`:''}
 function isPromoted(p){
@@ -63,7 +62,7 @@ function renderCategories(){$('category-list').innerHTML=[{key:'all',label:'All 
 function renderCardColours(p){if(p.category!=='phones'||!p.colors?.length)return '';return '<div class="card-colours" aria-label="Available colours">'+p.colors.map(c=>{const shade=window.EuplexyColors?.value(c)||'#aaa';return '<button type="button" data-view="'+p.id+'" data-colour="'+esc(c)+'" aria-label="View '+esc(p.name)+' in '+esc(c)+'" title="'+esc(c)+'" style="--swatch:'+shade+'"></button>'}).join('')+'</div>'}
 function card(p,i){
   const sale=discountLabel(p),price=effectivePrice(p);
-  return `<article class="product-card" style="animation-delay:${Math.min(i,8)*35}ms"><div class="product-art ${isNetworkLogo(p)?'network-logo':''}"><button type="button" class="product-image-link" data-view="${p.id}" aria-label="Open ${esc(p.name)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"></button>${sale?`<span class="sale-badge">${esc(sale)}</span>`:''}</div><div class="product-meta has-view">${isNetworkLogo(p)?'':`<button class="product-view-link" type="button" data-view="${p.id}">${esc(p.name)}</button>`}<div class="price ${sale?'is-discounted':''}">${sale?`<del class="price-old" aria-label="Original price ${money(p.price)}">${money(p.price)}</del>`:''}<strong class="price-current" aria-label="Price ${money(price)}">${money(price)}</strong></div></div>${renderCardColours(p)}</article>`;
+  return `<article class="product-card" style="animation-delay:${Math.min(i,8)*35}ms"><div class="product-art ${isNetworkLogo(p)?'network-logo':''}"><button type="button" class="product-image-link" data-view="${p.id}" aria-label="Open ${esc(p.name)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"></button>${sale?`<span class="sale-badge">${esc(sale)}</span>`:''}</div><div class="product-meta has-view">${isNetworkLogo(p)?'':`<button class="product-view-link" type="button" data-view="${p.id}">${esc(p.name)}</button>`}<div class="price ${sale?'is-discounted':''}">${sale?`<del class="price-old" aria-label="Original price ${money(p.price)}">${money(p.price)}</del>`:''}<strong class="price-current">${configuredPrice(p)>0?money(price):'Price coming soon'}</strong></div></div>${renderCardColours(p)}</article>`;
 }
 function renderProducts(){if(!$('category-sections'))return;renderCategories();const q=$('search').value.trim().toLowerCase();let total=0;if(category==='all'){const all=promotedFirst(products.filter(p=>`${p.name} ${p.tone||''} ${p.description||''} ${inferSubcategory(p)} ${sectionLabel(p.category)}`.toLowerCase().includes(q)));$('category-sections').innerHTML=`<section class="category-section all-products">${all.length?`<div class="product-grid">${all.map(card).join('')}</div>`:`<p class="category-empty">${q?'No matching items.':'No products available yet.'}</p>`}</section>`;$('empty-results').hidden=all.length>0||!q;bindTilt();return}$('category-sections').innerHTML=CATEGORIES.filter(c=>category===c.key).map(c=>{const group=products.filter(p=>p.category===c.key);const terms=[...new Set([...(SUBCATEGORIES[c.key]||[]),...group.map(inferSubcategory)])];const selected=subcategoryFilters[c.key]||'all';const items=group.filter(p=>(selected==='all'||inferSubcategory(p)===selected)&&`${p.name} ${p.tone||''} ${p.description||''} ${inferSubcategory(p)} ${c.label}`.toLowerCase().includes(q));total+=items.length;return `<section class="category-section" id="section-${c.key}"><div class="category-section-heading"><div><span class="eyebrow">${esc(c.label)}</span><h3 class="serif">${esc(c.label)}</h3></div><span>${items.length} ${items.length===1?'item':'items'}</span></div><div class="subcategory-list"><button class="subcategory-chip ${selected==='all'?'active':''}" data-filter="${c.key}" data-value="all">All ${esc(c.label)}</button>${terms.map(t=>`<button class="subcategory-chip ${selected===t?'active':''}" data-filter="${c.key}" data-value="${esc(t)}">${esc(t)}</button>`).join('')}</div>${items.length?`<div class="product-grid">${items.map(card).join('')}</div>`:`<p class="category-empty">${q?'No matching items.':'New finds coming soon.'}</p>`}</section>`}).join('');$('empty-results').hidden=total>0||!q;bindTilt()}
 function sectionLabel(key){return CATEGORIES.find(c=>c.key===key)?.label||key}
@@ -89,7 +88,7 @@ function renderProductPage(){
     <div class="detail-topbar"><div class="detail-breadcrumb"><span>Shop</span><span aria-hidden="true">›</span><span>${esc(sectionLabel(p.category))}</span>${p.subcategory?`<span aria-hidden="true">›</span><span>${esc(p.subcategory)}</span>`:''}</div><a class="detail-back-link" href="shop.html">← Back to shop</a></div>
     <div class="detail-layout">
       <section class="detail-media ${isNetworkLogo(p)?'network-logo':''}" aria-label="Product images">
-        <div class="product-detail-gallery"><button type="button" class="detail-image-zoom" aria-label="Enlarge product image" aria-pressed="false"><img src="${esc(images[0]||'')}" alt="${esc(p.name)} photo 1"></button>
+        <div class="product-detail-gallery"><div class="finish-preview" hidden><span></span><small>Photo coming soon for this finish</small></div><button type="button" class="detail-image-zoom" aria-label="Enlarge product image" aria-pressed="false"><img src="${esc(images[0]||'')}" alt="${esc(p.name)} photo 1"></button>
         ${sale?`<span class="detail-sale-badge">${esc(sale)}</span>`:''}
         ${images.length>1?`<button class="gallery-arrow previous" type="button" data-gallery="-1" aria-label="Previous image">‹</button><button class="gallery-arrow next" type="button" data-gallery="1" aria-label="Next image">›</button><span class="gallery-counter" aria-live="polite"></span>`:''}</div>
         ${images.length>1?`<div class="detail-thumbnails" role="group" aria-label="Choose product photo">${images.map((url,i)=>`<button type="button" data-thumb="${i}" aria-label="Show photo ${i+1}" aria-pressed="${i===0}"><img src="${esc(url)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
@@ -99,13 +98,13 @@ function renderProductPage(){
         <span class="detail-kicker">Euplexy · ${esc(sectionLabel(p.category))}</span>
         <h1 id="product-detail-title">${isNetworkLogo(p)?'Mobile data bundle':esc(p.name)}</h1>
         ${p.tone?`<p class="detail-tone">${esc(p.tone)}</p>`:''}
-        <div class="detail-price">${sale?`<del>${money(p.price)}</del>`:''}<strong>${money(price)}</strong>${sale?`<span class="detail-discount">${esc(sale)}</span>`:''}</div>
-        ${colors.length?`<div class="color-picker detail-colors"><span>Colour <strong class="detail-selected-color">Choose a colour</strong></span><div class="color-swatches" role="group" aria-label="Available colours">${colors.map(c=>{const shade=window.EuplexyColors?.value(c);return `<button type="button" class="color-swatch ${shade?'':'unknown-color'}" data-color="${esc(c)}" aria-label="${esc(c)}" title="${esc(c)}" aria-pressed="false" ${shade?'style="background-color:'+shade+'"':''}></button>`}).join('')}</div><small class="detail-color-photo-note" role="status" hidden>A matching photo has not been added for this colour.</small></div>`:''}
+        <div class="detail-price">${sale?`<del>${money(p.price)}</del>`:''}<strong>${configuredPrice(p)>0?money(price):'Price coming soon'}</strong>${sale?`<span class="detail-discount">${esc(sale)}</span>`:''}</div>
+        ${colors.length?`<div class="color-picker detail-colors"><span>Colour <strong class="detail-selected-color">Choose a colour</strong></span><div class="color-swatches" role="group" aria-label="Available colours">${colors.map(c=>{const shade=window.EuplexyColors?.value(c);return `<button type="button" class="color-swatch ${shade?'':'unknown-color'}" data-color="${esc(c)}" aria-label="${esc(c)}" title="${esc(c)}" aria-pressed="false" ${shade?'style="--swatch:'+shade+';background-color:'+shade+'"':''}></button>`}).join('')}</div><small class="detail-color-photo-note" role="status" hidden>A matching photo has not been added for this colour.</small></div>`:''}
         ${options.length?`<div class="detail-options"><span>${esc(window.EuplexyOptions?.labels[p.optionType]||'Option')} <strong class="detail-selected-option">Choose an option</strong></span><div role="group" aria-label="Product options">${displayOptions.map(v=>options.includes(v)?`<button type="button" data-option="${esc(v)}" aria-pressed="false">${esc(v)}</button>`:`<button type="button" class="option-unavailable" disabled aria-label="${esc(v)} unavailable">${esc(v)}</button>`).join('')}</div></div>`:''}
         <section class="detail-description"><h3>About this product</h3><div class="product-description">${window.EuplexyDescription?window.EuplexyDescription.render(p.description||'Contact Euplexy for more information about this product.'):'<p>'+esc(p.description||'Contact Euplexy for more information about this product.')+'</p>'}</div></section>
       </section>
       <aside class="detail-purchase" aria-label="Purchase options">
-        <div class="detail-purchase-price">${money(price)}</div>
+        <div class="detail-purchase-price">${configuredPrice(p)>0?money(price):'Price coming soon'}</div>
         <p class="detail-delivery">${isService?'Digital service · Details confirmed after ordering':'Delivery across Ghana'}</p>
         <label class="detail-quantity">Quantity<select aria-label="Quantity">${Array.from({length:20},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></label>
         <button class="detail-add" type="button" ${colors.length||options.length?'disabled':''}>Add to cart</button>
@@ -115,7 +114,7 @@ function renderProductPage(){
     </div></div>`;
   const gallery=dialog.querySelector('.product-detail-gallery'),image=gallery.querySelector('img'),zoom=gallery.querySelector('.detail-image-zoom');
   const showImage=i=>{
-    index=(i+images.length)%images.length;zoomed=false;zoom.classList.remove('is-zoomed');zoom.setAttribute('aria-pressed','false');zoom.setAttribute('aria-label','Enlarge product image');
+    index=(i+images.length)%images.length;zoom.hidden=false;gallery.querySelector('.finish-preview').hidden=true;zoomed=false;zoom.classList.remove('is-zoomed');zoom.setAttribute('aria-pressed','false');zoom.setAttribute('aria-label','Enlarge product image');
     image.onload=()=>{
       const ratio=image.naturalWidth/image.naturalHeight;
       if(Number.isFinite(ratio)&&ratio>0&&gallery.style)gallery.style.setProperty('--photo-ratio',String(Math.max(.8,Math.min(1.65,ratio))));
@@ -130,11 +129,11 @@ function renderProductPage(){
   dialog.querySelectorAll('[data-thumb]').forEach(b=>b.onclick=()=>showImage(Number(b.dataset.thumb)));
   dialog.onkeydown=e=>{if(images.length>1&&['ArrowLeft','ArrowRight'].includes(e.key)&&e.target.closest('.detail-media')){e.preventDefault();showImage(index+(e.key==='ArrowLeft'?-1:1))}};
   const updateSelection=()=>{
-    const ready=(!colors.length||!!selected)&&(!options.length||!!selectedOption);
+    const ready=(!colors.length||!!selected)&&(!options.length||!!selectedOption)&&configuredPrice(p,selectedOption)>0;
     dialog.querySelectorAll('.detail-add,.detail-buy').forEach(b=>b.disabled=!ready);
     const currentPrice=effectivePrice(p,selectedOption);
-    dialog.querySelector('.detail-purchase-price').textContent=money(currentPrice);
-    dialog.querySelector('.detail-price strong').textContent=money(currentPrice);
+    dialog.querySelector('.detail-purchase-price').textContent=configuredPrice(p,selectedOption)>0?money(currentPrice):'Price coming soon';
+    dialog.querySelector('.detail-price strong').textContent=configuredPrice(p,selectedOption)>0?money(currentPrice):'Price coming soon';
     const original=dialog.querySelector('.detail-price del');
     if(original)original.textContent=money(p.optionPrices&&Object.hasOwn(p.optionPrices,selectedOption)?p.optionPrices[selectedOption]:p.price);
   };
@@ -143,8 +142,8 @@ function renderProductPage(){
     dialog.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     dialog.querySelector('.detail-selected-color').textContent=selected;
     const photo=p.colorImages&&Object.hasOwn(p.colorImages,selected)?p.colorImages[selected]:'';
-    showImage(photo&&images.includes(photo)?images.indexOf(photo):0);
-    const note=dialog.querySelector('.detail-color-photo-note');if(note)note.hidden=!!photo;
+    if(photo&&images.includes(photo)){showImage(images.indexOf(photo))}else{zoom.hidden=true;const preview=gallery.querySelector('.finish-preview');preview.hidden=false;preview.style.setProperty('--finish-color',window.EuplexyColors?.value(selected)||'#aaa');preview.querySelector('span').textContent=selected;}
+    const note=dialog.querySelector('.detail-color-photo-note');if(note){const closeup=!!photo&&photo.includes('/iphone-18-');note.hidden=!!photo&&!closeup;note.textContent=closeup?'Finish close-up shown.':'A matching photo has not been added for this colour.';}
     updateSelection();
   });
   dialog.querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>{
@@ -186,6 +185,7 @@ function clearPurchasedCart(snapshot){
 }
 function addToCart(id,color='',quantity=1,openCart=false,option=''){
   const p=products.find(x=>x.id===Number(id));if(!p||!Number.isInteger(quantity)||quantity<1||quantity>20)return false;
+  if(configuredPrice(p,option)<=0)return false;
   if(p.colors?.length&&!p.colors.includes(color)){if(openCart)openProductDetails(id);return false}
   if(p.optionType?!p.optionValues?.includes(option):!!option){if(openCart)openProductDetails(id);return false}
   const row=cart.find(x=>x.id===p.id&&(x.color||'')===color&&(x.option||'')===option);
@@ -232,7 +232,7 @@ $('cart-content').addEventListener('submit',e=>{if(e.target.id==='checkout-auth-
 $('cart-content').addEventListener('input',e=>{if(e.target.id==='checkout-promo')promoMessage=''});
 const hero=document.querySelector('.hero-visual');if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();hero.style.setProperty('--tilt-x',`${-((e.clientY-r.top)/r.height-.5)*5}deg`);hero.style.setProperty('--tilt-y',`${((e.clientX-r.left)/r.width-.5)*8}deg`)});hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--tilt-x','0deg');hero.style.setProperty('--tilt-y','0deg')})}
 window.addEventListener('storage',e=>{if(e.key===PRODUCT_KEY){products=read(PRODUCT_KEY,DEFAULT_PRODUCTS);renderProducts()}if(e.key===SETTINGS_KEY){settings={...DEFAULT_SETTINGS,...read(SETTINGS_KEY,{})};applySections(settings.sections);renderSettings();renderProducts()}if(e.key===PROMO_KEY){promos=read(PROMO_KEY,[])}if(e.key===ORDER_KEY){orders=read(ORDER_KEY,[])}});
-async function connectStoreBackend(){try{await window.EuplexyAccounts.ready;currentCustomer=await window.EuplexyAccounts.current();const [cloudProducts,cloudSettings]=await Promise.all([window.EuplexySupabase.listProducts(),window.EuplexySupabase.getSettings()]);products=cloudProducts.filter(isStorefrontProduct);cart=cart.filter(row=>products.some(p=>p.id===Number(row.id)));persist(CART_KEY,cart);renderProductPage();promos=[];if(cloudSettings)settings={...DEFAULT_SETTINGS,...cloudSettings};applySections(settings.sections);renderSettings();renderProducts();renderCart()}catch(error){console.error('Euplexy store data could not be refreshed.',error);if($('product-page-content'))$('product-page-content').innerHTML='<div class="product-not-found"><h1>Product details unavailable</h1><p>Please refresh to try again.</p><a class="button" href="shop.html">Back to shop</a></div>';const host=$('category-sections');if(host){const note=document.createElement('p');note.className='backend-status';note.textContent='Products are temporarily unavailable. Please refresh the page to try again.';host.before(note)}}}
+async function connectStoreBackend(){try{await window.EuplexyAccounts.ready;currentCustomer=await window.EuplexyAccounts.current();const [cloudProducts,cloudSettings]=await Promise.all([window.EuplexySupabase.listProducts(),window.EuplexySupabase.getSettings()]);products=cloudProducts.filter(isStorefrontProduct);cart=cart.filter(row=>products.some(p=>p.id===Number(row.id)&&configuredPrice(p,row.option)>0));persist(CART_KEY,cart);renderProductPage();promos=[];if(cloudSettings)settings={...DEFAULT_SETTINGS,...cloudSettings};applySections(settings.sections);renderSettings();renderProducts();renderCart()}catch(error){console.error('Euplexy store data could not be refreshed.',error);if($('product-page-content'))$('product-page-content').innerHTML='<div class="product-not-found"><h1>Product details unavailable</h1><p>Please refresh to try again.</p><a class="button" href="shop.html">Back to shop</a></div>';const host=$('category-sections');if(host){const note=document.createElement('p');note.className='backend-status';note.textContent='Products are temporarily unavailable. Please refresh the page to try again.';host.before(note)}}}
 if($('search'))$('search').value=new URLSearchParams(location.search).get('q')?.slice(0,300)||'';
 renderSettings();renderProducts();renderCart();connectStoreBackend();
 const cartQuery=new URLSearchParams(location.search);

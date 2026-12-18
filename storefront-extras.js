@@ -1,5 +1,6 @@
 (()=>{
   const palette=[
+    [/black titanium/i,'#45454a'],[/white titanium/i,'#e5e1d9'],[/natural titanium/i,'#b3ad9e'],[/desert titanium/i,'#c2a38b'],[/blue titanium/i,'#596878'],[/cosmic orange/i,'#e46c25'],[/deep blue/i,'#34476b'],[/mist blue|sierra blue|pacific blue/i,'#7096b5'],[/ultramarine/i,'#6669bb'],[/alpine green|sage/i,'#819489'],[/teal/i,'#387d7b'],[/lavender/i,'#b3a8d9'],[/glacier/i,'#a7c4d8'],[/burgundy/i,'#713342'],[/light gold/i,'#dfc9a0'],[/cloud white/i,'#e8e6df'],[/space black/i,'#353337'],[/deep purple/i,'#66577e'],
     [/rose gold/i,'#b76e79'],[/space gr[ae]y|graphite/i,'#55565b'],[/midnight/i,'#222331'],
     [/navy/i,'#172b4d'],[/light blue|sky blue/i,'#87ceeb'],[/dark green/i,'#18543b'],
     [/cream|ivory/i,'#fff0d1'],[/beige|sand|champagne/i,'#d9be96'],[/gold/i,'#d4af37'],

@@ -8,7 +8,7 @@
       <option value="volume">Perfume volume</option><option value="storage">Phone storage</option>
       <option value="data">Data bundle</option><option value="custom">Clothing size / custom option</option>
     </select></label>
-    <p>Tick available options. Leave others unticked to show them crossed out. Optional prices override the base price.</p>
+    <p>Tick available options. Leave others unticked to show them crossed out. Optional prices override the base price. Set a price to 0 to keep that option unavailable for purchase.</p>
     <div id="option-rows" class="option-rows"></div>
     <div class="admin-inline-add"><input id="custom-option" placeholder="Add another size or capacity" maxlength="60"><button type="button" class="admin-secondary" id="add-option">Add option</button></div>
     <h3>Colours and photos</h3><p>Add each colour separately, then upload its matching photo or paste an image URL.</p>
@@ -20,7 +20,7 @@
     const row=document.createElement('div');row.className='option-row';row.dataset.value=value;
     const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=checked;
     const name=document.createElement('span');name.textContent=value;label.append(check,name);
-    const cost=document.createElement('input');cost.type='number';cost.min='0.01';cost.step='0.01';cost.placeholder='Base price';cost.value=price;cost.setAttribute('aria-label',value+' price');
+    const cost=document.createElement('input');cost.type='number';cost.min='0';cost.step='0.01';cost.placeholder='Base price';cost.value=price;cost.setAttribute('aria-label',value+' price');
     const sync=()=>{cost.disabled=!check.checked;row.classList.toggle('is-unavailable',!check.checked)};check.onchange=sync;sync();
     row.append(label,cost);
     if(custom){const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.className='admin-text-remove';remove.onclick=()=>row.remove();row.append(remove)}
@@ -90,7 +90,7 @@
       const check=row.querySelector('[type=checkbox]'),cost=row.querySelector('[type=number]');
       if(!check.checked)continue;
       values.push(row.dataset.value);
-      if(cost.value){const n=Number(cost.value);if(!Number.isFinite(n)||n<=0)throw new Error('Enter a valid option price.');prices[row.dataset.value]=n}
+      if(cost.value){const n=Number(cost.value);if(!Number.isFinite(n)||n<0)throw new Error('Enter a valid option price.');prices[row.dataset.value]=n}
     }
     if(type&&!values.length)throw new Error('Tick at least one available size or capacity.');
     for(const row of rows.children){

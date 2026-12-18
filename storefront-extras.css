@@ -342,3 +342,12 @@ body.marketplace-page .pay-button:hover,body.marketplace-page .checkout-auth-for
 @media(hover:hover) and (pointer:fine){
  .social-link:hover span{max-width:90px;opacity:1;visibility:visible;margin-right:8px}
 }
+
+/* Metallic finish swatches */
+.color-swatch,.card-colours button {
+  background-image:linear-gradient(145deg,rgba(255,255,255,.4),transparent 48%,rgba(0,0,0,.18));
+}
+.finish-preview {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;color:#292623}
+.finish-preview[hidden],.detail-image-zoom[hidden] {display:none!important}
+.finish-preview span {display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.45),transparent 48%,rgba(0,0,0,.25)),var(--finish-color);font-size:0;box-shadow:0 5px 18px #0002}
+.finish-preview small {padding:0 12px;text-align:center}

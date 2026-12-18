@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const source=readFileSync(new URL('../store.js',import.meta.url),'utf8');
-const pricing=source.slice(source.indexOf('function effectivePrice('),source.indexOf('function discountLabel('));
+const pricing=source.slice(source.indexOf('function configuredPrice('),source.indexOf('function discountLabel('));
 const add=source.slice(source.indexOf('function addToCart('),source.indexOf('// The assistant uses'));
 
 test('variant prices and cart lines remain separate',()=>{
