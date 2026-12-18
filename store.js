@@ -299,7 +299,7 @@ window.addEventListener('storage',e=>{if(e.key===PRODUCT_KEY){products=read(PROD
 async function connectStoreBackend(){try{const [cloudProducts,cloudSettings,customer]=await Promise.all([window.EuplexySupabase.listProducts(),window.EuplexySupabase.getSettings(),Promise.resolve(window.EuplexyAccounts.ready).then(()=>window.EuplexyAccounts.current())]);currentCustomer=customer;products=cloudProducts.filter(isStorefrontProduct);cart=cart.filter(row=>products.some(p=>p.id===Number(row.id)&&configuredPrice(p,row.option)>0));persist(CART_KEY,cart);renderProductPage();promos=[];if(cloudSettings)settings={...DEFAULT_SETTINGS,...cloudSettings};applySections(settings.sections);renderSettings();renderProducts();renderCart()}catch(error){console.error('Euplexy store data could not be refreshed.',error);if($('product-page-content'))$('product-page-content').innerHTML='<div class="product-not-found"><h1>Product details unavailable</h1><p>Please refresh to try again.</p><a class="button" href="shop.html">Back to shop</a></div>';const host=$('category-sections');if(host){const note=document.createElement('p');note.className='backend-status';note.textContent='Products are temporarily unavailable. Please refresh the page to try again.';host.before(note)}}}
 if($('search'))$('search').value=new URLSearchParams(location.search).get('q')?.slice(0,300)||'';
 renderSettings();renderProducts();renderCart();
-connectStoreBackend().then(()=>{
+window.euplexyCatalogueReady=connectStoreBackend().then(()=>{
   hideLoader();
   window.EuplexyCatalogueSync.watch({onChange:(list,cloudSettings)=>{
     const next=list.filter(isStorefrontProduct);
