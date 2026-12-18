@@ -13,12 +13,13 @@
   <link rel="stylesheet" href="marketplace.css">
   <link rel="stylesheet" href="storefront-extras.css">
   <script src="storefront-extras.js" defer></script>
+  <link rel="stylesheet" href="photo-search.css">
 </head>
 <body class="category-page marketplace-page" data-category="phone-accessories">
   <div class="announcement" id="announcement">Euplexy</div>
   <header class="site-header wrap">
     <a class="brand" href="shop.html" aria-label="Euplexy shop"></a>
-    <div class="header-right"><div class="store-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.2"></circle></svg><span>Accra, Ghana</span></div><a class="market-account-top" href="account.html">My account</a><div class="header-actions"><div class="market-search"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search Euplexy products" aria-label="Search products"></label><button type="button" id="search-submit">Search</button></div><button class="icon-button" id="open-cart" aria-label="Open shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span class="cart-count" id="cart-count" hidden>0</span></button></div></div>
+    <div class="header-right"><div class="store-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.2"></circle></svg><span>Accra, Ghana</span></div><a class="market-account-top" href="account.html">My account</a><div class="header-actions"><div class="market-search"><label class="search-box"><input id="search" type="search" placeholder="Search Euplexy products" aria-label="Search products"></label><button type="button" class="photo-search-button" aria-label="Search by photo" aria-haspopup="dialog" title="Search by photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.75H7l1.6-2.5h6.8l1.6 2.5h2.5A2.5 2.5 0 0 1 22 9.25v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.25v-8a2.5 2.5 0 0 1 2.5-2.5Z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" id="search-submit">Search</button></div><button class="icon-button" id="open-cart" aria-label="Open shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span class="cart-count" id="cart-count" hidden>0</span></button></div></div>
   </header>
   <nav class="market-category-nav" aria-label="Shop by category"><div class="category-list" id="category-list" aria-label="Browse store sections"></div></nav>
 
@@ -36,5 +37,6 @@
   <script>setTimeout(()=>{const loader=document.getElementById('site-loader');if(!loader)return;loader.classList.add('is-hidden');document.body.removeAttribute('aria-busy');setTimeout(()=>loader.remove(),700)},3000);</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="supabase-client.js" defer></script><script src="customer-auth.js" defer></script>
   <script src="store.js" defer></script>
+  <script src="photo-search.js" defer></script>
 </body>
 </html>

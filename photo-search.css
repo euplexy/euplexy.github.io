@@ -76,3 +76,31 @@ html[data-theme=dark] body.marketplace-page .site-header .market-search .photo-s
   .photo-search-drop{display:none}
 }
 @media(prefers-reduced-motion:reduce){.photo-frame::after{display:none}}
+/* Reserve the leading slot for the camera, including on narrow mobile screens. */
+@media(max-width:1050px){
+  body.marketplace-page .site-header .market-search:has(.photo-search-button){
+    display:flex;flex-wrap:nowrap;align-items:stretch;min-width:0;max-width:100%;
+    padding:0;gap:0
+  }
+  body.marketplace-page .site-header .market-search .photo-search-button{
+    order:-1;display:grid;place-items:center;flex:0 0 46px;width:46px;min-width:46px;
+    height:auto;min-height:0;margin:0;padding:0;visibility:visible;opacity:1;
+    background:#fff1e5;color:#211c19;border:0;border-right:1px solid #e8d4c4;
+    text-decoration:none;touch-action:manipulation
+  }
+  html[data-theme=dark] body.marketplace-page .site-header .market-search .photo-search-button{
+    background:#382f29;color:#ffca9f;border-right-color:#57483d
+  }
+  body.marketplace-page .site-header .market-search .photo-search-button svg{
+    display:block;width:24px;height:24px;stroke:currentColor;stroke-width:1.9;fill:none
+  }
+  body.marketplace-page .site-header .market-search .search-box{
+    min-width:0;width:auto;flex:1 1 0;padding:0 8px
+  }
+  body.marketplace-page .site-header .market-search .search-box input{
+    width:100%;min-width:0;max-width:100%;font-size:16px;text-overflow:ellipsis
+  }
+  body.marketplace-page .site-header .market-search>button:is(#search-submit,[type=submit]){
+    flex:0 0 64px;min-width:0;padding:0;font-size:12px
+  }
+}

@@ -120,6 +120,12 @@
     finally{URL.revokeObjectURL(url);pick.value=camera.value=''}
   }
   button.onclick=()=>dialog.showModal();
+  const route=new URL(location.href);
+  if(route.searchParams.get('photo')==='1'){
+    route.searchParams.delete('photo');
+    history.replaceState(history.state,'',route.href);
+    dialog.showModal();
+  }
   dialog.setAttribute('aria-label','Search by photo');
   dialog.querySelector('[data-gallery]').onclick=()=>pick.click();
   dialog.querySelector('[data-camera]').onclick=()=>camera.click();
