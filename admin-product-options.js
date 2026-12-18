@@ -56,7 +56,6 @@
       const url=row.querySelector('[type=url]').value.trim(),file=row.querySelector('[type=file]').files[0];
       if(url){const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error('Use an HTTP or HTTPS image URL.');images[row.dataset.color]=url}
       if(file){const uploaded=await window.EuplexySupabase.uploadProductImages([file]);images[row.dataset.color]=uploaded[0]}
-      if(!images[row.dataset.color])throw new Error('Add a matching photo for '+row.dataset.color+'.');
     }
     return {optionType:type,optionValues:type?values:[],optionPrices:type?prices:{},colorImages:images};
   }
