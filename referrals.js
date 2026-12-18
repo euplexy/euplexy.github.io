@@ -36,7 +36,7 @@
       host.innerHTML='<h2>Invite friends</h2><p>Share your personal link. Friends who join and sign in with a confirmed email will count here.</p><div class="invite-box"><label>Your referral link<input readonly></label><button class="account-submit" type="button">Copy link</button></div><div class="share-row"></div><p role="status"></p><strong></strong>';
       const input=host.querySelector('input'),status=host.querySelector('[role=status]'),row=host.querySelector('.share-row');
       input.value=link;
-      const wallet=document.createElement('div');host.append(wallet);rewards(wallet);
+      const wallet=document.createElement('div');host.append(wallet);rewards(wallet);history(host);
       host.querySelector('strong').textContent=joined+' confirmed '+(joined===1?'signup':'signups');
       host.querySelector('button').onclick=async()=>{
         try{await navigator.clipboard.writeText(link);status.textContent='Link copied.'}
@@ -76,6 +76,23 @@
       }
       host.append(box);
     }catch{if(!checkout&&host.isConnected)host.insertAdjacentHTML('beforeend','<p>Could not load your vouchers. Reopen this tab to retry.</p>')}
+  }
+  async function history(host){
+    const section=document.createElement('section');section.className='referral-history';
+    section.innerHTML='<h3>People you referred</h3><p role="status">Loading referral history…</p>';
+    host.append(section);
+    try{
+      const {data,error}=await window.EuplexySupabase.client.rpc('my_referral_history');
+      if(error)throw error;
+      section.querySelector('p').remove();
+      if(!data.length){section.append(Object.assign(document.createElement('p'),{textContent:'Your referred friends will appear here after confirming their accounts.'}));return}
+      for(const row of data){
+        const card=document.createElement('article'),name=document.createElement('strong'),status=document.createElement('p');
+        name.textContent=row.friend;status.textContent='First purchase · '+(row.paid?new Date(row.paid).toLocaleDateString('en-GB'):'Pending');
+        const reward=document.createElement('p');reward.textContent='Reward · '+row.state+(row.amount?' · '+(row.kind==='percent'?row.amount+'%':'GH₵ '+Number(row.amount).toFixed(2)):'')+(row.used_on?' · '+new Date(row.used_on).toLocaleDateString('en-GB'):'');
+        card.append(name,status,reward);section.append(card);
+      }
+    }catch{section.querySelector('p').textContent='Referral history is temporarily unavailable.'}
   }
   window.EuplexyInvites={panel,rewards,code:()=>valid(read())?read():undefined};
 })();

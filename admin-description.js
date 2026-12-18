@@ -80,7 +80,7 @@
     ['2. Product photos',[$('product-image-files').closest('label'),$('product-images').closest('label')],true],
     ['3. Description',[field.closest('label'),visual?.host,tools],true],
     ['4. Sizes, capacities and colours',[form.querySelector('.admin-product-options')],false],
-    ['5. Pricing and extra details',[],false]
+    ['5. Price and publishing',[],true]
   ];
   const used=new Set(groups.flatMap(g=>g[1]).filter(Boolean));
   const remaining=[...form.children].filter(n=>!used.has(n)&&n.tagName!=='INPUT'&&n.tagName!=='BUTTON'&&n.id!=='product-submit-label');

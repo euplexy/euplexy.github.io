@@ -1,0 +1,674 @@
+[
+  {
+    "name": "Swiss Arabian Vanilla 01",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/0.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/swiss-vanilla-01.jpg?v=1795717255"
+  },
+  {
+    "name": "Swiss Arabian Incense 01",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/1.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/incense-01.jpg?v=1795717254"
+  },
+  {
+    "name": "Swiss Arabian Casablanca",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/2.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/swiss-casablanca-2.jpg?v=1795717253"
+  },
+  {
+    "name": "Armaf Club de Nuit Heritage Lion Heart Woman",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/3.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/LIONHERTWOMEN.jpg?v=1795716382"
+  },
+  {
+    "name": "Armaf Club de Nuit Heritage Lion Heart Man",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/4.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/LIONHETMEN.jpg?v=1795716382"
+  },
+  {
+    "name": "Armaf Club de Nuit Intense Man Limited Edition",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/5.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/CLUBDENUITLIMITEDEDTION105MLNEWBOX.jpg?v=1795716382"
+  },
+  {
+    "name": "Armaf Club de Nuit Intense Man",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/6.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/armafclub11.jpg?v=1795716382"
+  },
+  {
+    "name": "Rayhaan Elixir",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/7.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/rayhaan_el.jpg?v=1795716382"
+  },
+  {
+    "name": "Swiss Arabian Shaghaf Oud Tonka",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/8.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/WhatsApp_Image_2025-04-26_at_1.41.25_PM-removebg-preview.png?v=1795716382"
+  },
+  {
+    "name": "Swiss Arabian Shaghaf Oud Elixir",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/9.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/SWISSARABIANOUDELIXIR.jpg?v=1795717170"
+  },
+  {
+    "name": "Swiss Arabian Shaghaf Oud Aswad",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/10.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/SWISSARABIANOUDASWAD.jpg?v=1795716382"
+  },
+  {
+    "name": "Swiss Arabian Shaghaf Oud Ahmar",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/11.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/SWISSARABIANOUDAHMER.jpg?v=1795717170"
+  },
+  {
+    "name": "Armaf Odyssey Spectra",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/12.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/ARMAFODESSEYSPECTRA.jpg?v=1795716324"
+  },
+  {
+    "name": "Armaf Odyssey Mandarin Sky",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/13.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/ARMAFODESSEYMANDARINESKY.jpg?v=1795716325"
+  },
+  {
+    "name": "Armaf Odyssey Limoni Fresh Edition",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/14.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/ARMAFODESSEYLIMONI.jpg?v=1795716324"
+  },
+  {
+    "name": "Armaf Odyssey Candee",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/15.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/ARMAFODESSEYCANDE.jpg?v=1795716324"
+  },
+  {
+    "name": "Armaf Club de Nuit Milestone",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/16.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/milestone.jpg?v=1795716382"
+  },
+  {
+    "name": "Armaf Island Bliss",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/17.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/ARMAFISLANDBLISS.jpg?v=1795716324"
+  },
+  {
+    "name": "Armaf Odyssey Dubai Chocolate",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/18.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/ARMAFDUBAICHOCLATE.jpg?v=1795716324"
+  },
+  {
+    "name": "Armaf Club de Nuit Urban Man Elixir",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/19.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/ARMAFCLUBDEURBANELIXIR.jpg?v=1795716324"
+  },
+  {
+    "name": "Armaf Club de Nuit Women",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/20.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/WhatsAppImage2026-10-27at9.27.53PM_1.jpg?v=1795716650"
+  },
+  {
+    "name": "Armaf Club de Nuit Oud",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/21.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/ARMAFCLUBDENUITOUD.jpg?v=1795716324"
+  },
+  {
+    "name": "Al Haramain Amber Oud Aqua Dubai",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/22.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/HARAMAIAQUADUBAI.jpg?v=1795716324"
+  },
+  {
+    "name": "Rasasi Hawas Elixir",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/23.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/RASASIHAWASELIXIR.jpg?v=1795716248"
+  },
+  {
+    "name": "French Avenue Liquid Brun",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/24.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/french-avenue-liquid-brun-edp-100ml-1.jpg?v=1795716787"
+  },
+  {
+    "name": "Lattafa Pride Eternal Oud",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/25.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-pride-eternal-oud-edp-100ml-1.jpg?v=1795716787"
+  },
+  {
+    "name": "Lattafa Pride Art of Universe",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/26.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-pride-art-of-universe-edp-100ml-1.jpg?v=1795716787"
+  },
+  {
+    "name": "Rasasi Hawas Kobra",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/27.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/rasasi-hawas-kobra-edp-100ml-1.jpg?v=1795716787"
+  },
+  {
+    "name": "Rasasi Hawas Chrome",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/28.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/rasasi-hawas-chrome-edp-100ml-1.jpg?v=1795716787"
+  },
+  {
+    "name": "Rasasi Hawas Black",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/29.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/rasasi-hawas-black-edp-100ml-1.jpg?v=1795716787"
+  },
+  {
+    "name": "Rayhaan Aquatica",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/30.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/rayhaan-aquatica-edp-100ml-1.jpg?v=1795716722"
+  },
+  {
+    "name": "Armaf Club de Nuit Elite",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/31.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/armaf-club-de-nuit-elite-edp-105ml-1.jpg?v=1795716721"
+  },
+  {
+    "name": "Rayhaan Vantage",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/32.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/rayhaan-vantage-edp-100ml-1.jpg?v=1795716721"
+  },
+  {
+    "name": "Lattafa Asad Elixir",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/33.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-asad-elixir-edp-100ml-1.jpg?v=1795716721"
+  },
+  {
+    "name": "Lattafa Khamrah Qahwa",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/34.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-khamrah-qahwa-edp-100ml-1.jpg?v=1795716721"
+  },
+  {
+    "name": "Lattafa Yara Candy",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/35.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-yara-candy-edp-100ml-1.jpg?v=1795716721"
+  },
+  {
+    "name": "Lattafa His Confession",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/36.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-his-confession-edp-100ml-1.jpg?v=1795716721"
+  },
+  {
+    "name": "Lattafa Yara Elixir",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/37.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-yara-elixir-edp-100ml-1.jpg?v=1795716721"
+  },
+  {
+    "name": "Lattafa Ameerat Al Arab",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/38.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-ameerat-al-arab-edp-100ml-2.jpg?v=1795716721"
+  },
+  {
+    "name": "Lattafa Angham Second Song",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/39.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-angham-second-song-edp-100ml-1.jpg?v=1795716721"
+  },
+  {
+    "name": "Lattafa Khamrah Dukhan",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/40.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-khamrah-dukhan-edp-100ml-1.jpg?v=1795716650"
+  },
+  {
+    "name": "Lattafa Angham",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/41.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-angham-edp-100ml-1.jpg?v=1795716650"
+  },
+  {
+    "name": "Lattafa Eclaire",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/42.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-eclaire-edp-100ml-1.jpg?v=1795716650"
+  },
+  {
+    "name": "Lattafa Pride Eternal Vanille",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/43.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lattafa-pride-eternal-vanille-edp-100ml-1.jpg?v=1795716650"
+  },
+  {
+    "name": "Afnan 9 PM Night Out",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/44.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/afnan-9-pm-night-out-extrait-100ml.jpg?v=1795716584"
+  },
+  {
+    "name": "Ahmed Al Maghribi Kaaf Noir",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/45.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/WhatsAppImage2026-10-27at8.11.14PM_1.jpg?v=1795716516"
+  },
+  {
+    "name": "Ahmed Al Maghribi Rose Noir",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/46.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/WhatsAppImage2026-10-27at7.54.25PM.jpg?v=1795716451"
+  },
+  {
+    "name": "Rayhaan Lion",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/47.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/lion_eac6b878-a12b-4ed2-9cd3-99f178e27792.jpg?v=1795716650"
+  },
+  {
+    "name": "Ahmed Al Maghribi Bin Sheikh",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/48.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/WhatsAppImage2026-10-27at7.46.38PM_2.jpg?v=1795716450"
+  },
+  {
+    "name": "Ahmed Al Maghribi Oud and Roses",
+    "category": "perfumes",
+    "subcategory": "Unisex fragrance",
+    "image": "https://euplexy.github.io/public/catalog/curated/49.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0911/6467/2363/files/WhatsAppImage2026-10-27at7.46.39PM_1.jpg?v=1795716451"
+  },
+  {
+    "name": "Nike Air Force 1 Low 'Travis Scott GTA VI White' (2026)",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/50.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1856/6173/files/Nike-Air-Force-1-Low-Travis-Scott-GTA-VI-White-2026-01.webp?v=1795741225"
+  },
+  {
+    "name": "Nike Air Max Plus TN 'Aqua Blue Tiffany' (2024)",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/51.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1856/6173/files/Nike_Air_Max_Plus_TN_Aqua_Blue_Tiffany_2024.jpeg?v=1735885643"
+  },
+  {
+    "name": "Nike Air Max TN Plus 'Photon Dust Varsity Red' (2022)",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/52.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1856/6173/files/Air-Max-TN-Plus-Photon-Dust-Varsity-Red-2022-side.png?v=1710989977"
+  },
+  {
+    "name": "Nike Air Max Plus TN x Paris Saint-Germain 'Home Kit' (2024)",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/53.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1856/6173/files/Nike-Air-Max-Plus-TN-x-Paris-Saint-Germain-Home-Kit-2024-side.jpeg?v=1733721971"
+  },
+  {
+    "name": "Nike Dunk Low 'Cacao Wow' Women's (2023)",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/54.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1856/6173/files/Nike-Dunk-Low-Cacao-Wow-Womens-2023-side.png?v=1711085766"
+  },
+  {
+    "name": "ASICS Gel-Kayano 14 'White Graphite Grey' (2025)",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/55.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1856/6173/files/ASICS-Gel-Kayano-14-_White-Graphite-Grey_-_2025_-1.jpeg?v=1750655558"
+  },
+  {
+    "name": "ASICS Gel-Kayano 14 JJJJound 'White Blue' (2025)",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/56.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1856/6173/files/ASICS-Gel-Kayano-14-JJJJound-_White-Blue_-_2025_-1.jpeg?v=1750655957"
+  },
+  {
+    "name": "New Balance 1906L 'Rosewood' (2024)",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/57.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1856/6173/files/New-Balance-1906L-Rosewood-2024-01.webp?v=1791265993"
+  },
+  {
+    "name": "New Balance 1906A 'Black Silver Metallic' (2024)",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/58.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1856/6173/files/New-Balance-1906A-Black-Silver-Metallic-2024-01.webp?v=1773710765"
+  },
+  {
+    "name": "New Balance 1906 'Sea Stone Navy' (2025)",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/59.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1856/6173/files/New-Balance-1906-Sea-Stone-Navy-2025-01.webp?v=1773710636"
+  },
+  {
+    "name": "New Balance 9060 'White Navy' (2023)",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/60.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1856/6173/files/New-Balance-9060-White-Navy-2023-01.webp?v=1774406406"
+  },
+  {
+    "name": "Women’s Contrast Stitch Loafers",
+    "category": "shoes",
+    "subcategory": "Formal shoes",
+    "image": "https://euplexy.github.io/public/catalog/curated/61.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0597/4766/3934/files/S0592ef42e5cc425a9cd445746b7d241an.webp?v=1786286151"
+  },
+  {
+    "name": "Men’s Slip-On Loafers with Knotted Cords",
+    "category": "shoes",
+    "subcategory": "Formal shoes",
+    "image": "https://euplexy.github.io/public/catalog/curated/62.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0597/4766/3934/files/S4f1dff18b9354a0c9b6e52a6c6553481B.webp?v=1785599156"
+  },
+  {
+    "name": "Men’s Leather Oxford Lace-Up Shoes",
+    "category": "shoes",
+    "subcategory": "Formal shoes",
+    "image": "https://euplexy.github.io/public/catalog/curated/63.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0597/4766/3934/files/S79b81ddfb690413c93df739adfdcab077.webp?v=1785599152"
+  },
+  {
+    "name": "Men’s Bow Detail Dress Loafers",
+    "category": "shoes",
+    "subcategory": "Formal shoes",
+    "image": "https://euplexy.github.io/public/catalog/curated/64.webp",
+    "source": "https://cdn.shopify.com/s/files/1/0597/4766/3934/files/Sa8fd0457c7c542a487f6e01ed1934a5ev.webp?v=1785599147"
+  },
+  {
+    "name": "Fairmont Tee - Off White",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/65.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Fairmont-Tee-Off-White_0dc3ed5d.jpg?v=1797325851"
+  },
+  {
+    "name": "Durene Jersey Tee - Red",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/66.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Durene-Jersey-Tee-Red_08e0bc9a.jpg?v=1797325816"
+  },
+  {
+    "name": "Paneled Thermal Henley L/S Tee - Brown/Cream",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/67.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Paneled-Thermal-Henley-LS-Tee-BrownCream_879448db.jpg?v=1797411831"
+  },
+  {
+    "name": "Striped Pleated Trouser - Black",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/68.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Striped-Pleated-Trouser-Black_fb047ad3.jpg?v=1797325621"
+  },
+  {
+    "name": "Knit Polo L/S Shirt - Light Blue",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/69.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Knit-Polo-LS-Shirt-Light-Blue_403d809f.jpg?v=1797325603"
+  },
+  {
+    "name": "Desillusion L/S Tee - White",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/70.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Desillusion-LS-Tee-White_803fc1e6.jpg?v=1796808648"
+  },
+  {
+    "name": "Stamp Tee - Off White",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/71.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Stamp-Tee-Off-White_09f08f42.jpg?v=1796808628"
+  },
+  {
+    "name": "Infantry Division Thermal L/S Tee - Off White/Camo",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/72.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Infantry-Division-Thermal-LS-Tee-Off-WhiteCamo.jpg?v=1796808609"
+  },
+  {
+    "name": "Striped L/S Tee - Green/White",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/73.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Striped-LS-Tee-GreenWhite_cf04a6f5.jpg?v=1794993780"
+  },
+  {
+    "name": "Dead Inside Layered Thermal L/S Tee - White/Pink",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/74.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Dead-Inside-Layered-Thermal-LS-Tee-WhitePink_33bc66db.jpg?v=1797239537"
+  },
+  {
+    "name": "Raw Skeleton Ultra Baggy Denim - Rinsed Indigo",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/75.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Raw-Skeleton-Ultra-Baggy-Denim-Rinsed-Indigo_c6ec91f0.jpg?v=1760089785"
+  },
+  {
+    "name": "Thermal Long Sleeve Tee - Washed Light Blue",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/76.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Combined-Listing-Thermal-Long-Sleeve-Tee.jpg?v=1797498375"
+  },
+  {
+    "name": "Cropped Tee - Washed Indigo",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/77.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Combined-Listing-Cropped-Tee-7.jpg?v=1796462889"
+  },
+  {
+    "name": "Relaxed Tee - Washed Light Blue",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/78.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Combined-Listing-Relaxed-Tee.jpg?v=1797498373"
+  },
+  {
+    "name": "Cinched Baggy Sweatpants - Washed Black",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/79.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Cinched-Baggy-Sweatpants-Washed-Black_bf01c0bc.jpg?v=1795598257"
+  },
+  {
+    "name": "Ultra Baggy Thermal Lined Sweatpants - Washed Black",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/80.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Ultra-Baggy-Thermal-Lined-Sweatpants-Washed-Black.jpg?v=1796117280"
+  },
+  {
+    "name": "Crossbone Skull Tee - Black",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/81.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Crossbone-Skull-Tee-Black.jpg?v=1794575387"
+  },
+  {
+    "name": "Cinched Baggy Sweatpants - Camo",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/82.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Cinched-Baggy-Sweatpants-Camo.jpg?v=1794908830"
+  },
+  {
+    "name": "Absence Tee - Washed Black",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/83.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Absence-Tee-Washed-Black.jpg?v=1794575529"
+  },
+  {
+    "name": "Les Couloirs L/S Tee - Off White",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/84.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Les-Couloirs-LS-Tee-Off-White.jpg?v=1794389183"
+  },
+  {
+    "name": "Los Angeles Layered L/S Tee - Black",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/85.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Los-Angeles-Layered-LS-Tee-Black.jpg?v=1793716177"
+  },
+  {
+    "name": "Sunset Tee - Off White",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/86.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Sunset-Tee-Off-White.jpg?v=1793716065"
+  },
+  {
+    "name": "Cinched Baggy Sweatpants - Washed Brown",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/87.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Cinched-Baggy-Sweatpants-Washed-Brown.jpg?v=1794389174"
+  },
+  {
+    "name": "Ultra Baggy Repaired Denim Shorts - Blue",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/88.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Ultra-Baggy-Repaired-Denim-Shorts-Blue_e5328901.jpg?v=1780391570"
+  },
+  {
+    "name": "Striped Layered L/S Tee - Green/Black",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/89.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Striped-Layered-LS-Tee-GreenBlack.jpg?v=1792055892"
+  },
+  {
+    "name": "Voyeur Layered Thermal L/S Tee - White/Black",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/90.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Voyeur-Layered-Thermal-LS-Tee-WhiteBlack_d69afd1b.jpg?v=1791546771"
+  },
+  {
+    "name": "Wasted Life Tee - Washed Brown",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/91.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Wasted-Life-Tee-Washed-Brown.jpg?v=1793264945"
+  },
+  {
+    "name": "Rot L/S Tee - Blue",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/92.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Rot-LS-Tee-Blue_a6f950da.jpg?v=1791883439"
+  },
+  {
+    "name": "Gentle Ending L/S Tee - Orange",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/93.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Gentle-Ending-LS-Tee-Orange_ddae0172.jpg?v=1792055469"
+  },
+  {
+    "name": "Distressed Ultra Baggy Cargo Shorts - Camo",
+    "category": "fashion",
+    "subcategory": "Men’s clothing",
+    "image": "https://euplexy.github.io/public/catalog/curated/94.webp",
+    "source": "https://cdn.shopify.com/s/files/1/1300/6871/files/Distressed-Ultra-Baggy-Cargo-Shorts-Camo.jpg?v=1778231353"
+  },
+  {
+    "name": "Balenciaga Track 2 White",
+    "category": "shoes",
+    "subcategory": "Sneakers",
+    "image": "https://euplexy.github.io/public/catalog/curated/95.webp",
+    "source": "https://cdna.lystit.com/1200/630/tr/photos/lordandtaylor/f4712f10/646x800/balenciaga-White-Track2-Rubber-Sneakers.jpeg"
+  }
+]

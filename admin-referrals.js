@@ -20,6 +20,22 @@
       }
     }
   }
+  async function ledger(){
+    const host=byId('reward-ledger');host.textContent='Loading…';
+    const {data,error}=await window.EuplexySupabase.client.rpc('referral_redemptions');
+    if(error){host.textContent='Could not load reward ledger.';return}
+    host.replaceChildren();
+    if(!data.length){host.textContent='No rewards issued yet.';return}
+    for(const r of data){
+      const card=document.createElement('article');card.className='reward-ledger-card';
+      for(const line of [r.sender+' · '+(r.kind==='percent'?r.amount+'%':'GH₵ '+Number(r.amount).toFixed(2)),
+        'Referred '+r.friend,'Code '+r.code+' · '+(r.used?'Redeemed or reserved':'Available'),
+        ...r.orders.map(o=>o.number+' · '+o.status+' · '+date(o.date))]){
+        const p=document.createElement('p');p.textContent=line;card.append(p);
+      }
+      host.append(card);
+    }
+  }
   kind.onchange=()=>{value.max=kind.value==='percent'?100:99999999.99};
   async function load(params={}){
     const current=++version,editing=params.p_enabled!==undefined;
@@ -29,7 +45,7 @@
       const {data,error}=await window.EuplexySupabase.client.rpc('manage_referrals',params);
       if(current!==version)return;
       if(error)throw error;
-      rows=data.rows;render();
+      rows=data.rows;render();ledger();
       kind.value=data.policy?.kind||'fixed';kind.onchange();
       value.value=data.policy?.amount??'';enabled.checked=!!data.policy?.enabled;
       byId('reward-state').textContent=enabled.checked?'On':'Off';
