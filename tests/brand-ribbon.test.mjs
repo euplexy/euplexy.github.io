@@ -21,8 +21,8 @@ test('brand ribbon repeats text without controls or decorative icons',()=>{
   assert.equal(label.textContent,'Euplexy');
   assert.equal(track.children.length,2);
   for(const group of track.children){
-    assert.equal(group.children.filter(n=>n.textContent==='Euplexy').length,16);
-    assert.equal(group.children.length,16);
+    assert.equal(group.children.filter(n=>n.textContent==='Euplexy').length,64);
+    assert.equal(group.children.length,64);
   }
   assert.equal(track.attributes['aria-hidden'],'true');
   assert.match(read('brand-ticker.css'),/prefers-reduced-motion:reduce/);

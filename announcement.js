@@ -7,7 +7,7 @@
     for(let copy=0;copy<2;copy++){
       const group=document.createElement('div');
       group.className='brand-ticker-group';
-      for(let i=0;i<16;i++){
+      for(let i=0;i<64;i++){
         const word=document.createElement('span');
         word.className='brand-ticker-word';
         word.textContent='Euplexy';
