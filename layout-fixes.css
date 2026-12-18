@@ -94,3 +94,15 @@ html body.marketplace-page .product-art.network-logo .product-image-link img,
 html body.marketplace-page .detail-media.network-logo .detail-image-zoom img{
   padding:18%;filter:none!important
 }
+
+/* Readable, consistent bottle-size selection on the product page. */
+html body.marketplace-page .detail-options [data-option]{
+  border-radius:10px;min-height:42px;font-weight:650;transition:background .16s,border-color .16s
+}
+html body.marketplace-page .detail-options [data-option][aria-pressed=true]{
+  border-color:#a66643;background:#f8e5d8;color:#39271d
+}
+html[data-theme=dark] body.marketplace-page .detail-options [data-option][aria-pressed=true]{
+  border-color:#efb48e;background:#4b3529;color:#ffe3d0
+}
+@media(prefers-reduced-motion:reduce){.detail-options [data-option]{transition:none!important}}

@@ -59,6 +59,9 @@ try{
     await ev("document.documentElement.dataset.theme='"+(width<800?'dark':'light')+"'");
     await delay(150);
     const layout=await ev("(()=>{let n=document.querySelector('.category-list');return {page:document.documentElement.scrollWidth,viewport:innerWidth,nav:n.scrollWidth,navWidth:n.clientWidth,wrap:getComputedStyle(n).flexWrap,bar:getComputedStyle(n).scrollbarWidth}})()");
+    const panel=await ev("(()=>{const n=document.querySelector('.shop-discover');const a=[...n.querySelectorAll('a')].map(x=>x.getBoundingClientRect().width);return {count:a.length,difference:Math.abs(a[0]-a[1])}})()");
+    assert.equal(panel.count,2);assert.ok(panel.difference<2,JSON.stringify(panel));
+
     const image=await ev("(()=>{const i=document.querySelector('.product-image-link img'),s=getComputedStyle(i);return {fit:s.objectFit,background:s.backgroundColor}})()");
     assert.equal(image.fit,'contain');assert.equal(image.background,'rgb(255, 255, 255)');
     assert.ok(layout.page<=width,JSON.stringify(layout));
@@ -75,6 +78,16 @@ try{
     await ev("document.getElementById('close-cart').click()");
     console.log('Passed layout and checkout at',width);
   }
+
+  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/product/?id=1'});
+  for(let i=0;i<50;i++){
+    if(await ev("typeof renderProductPage==='function'&&document.readyState==='complete'"))break;
+    await delay(200);
+  }
+  await ev("document.querySelector('.site-loader')?.remove();products=[{id:1,name:'Test perfume',category:'perfumes',price:500,optionType:'volume',optionValues:['100 ml'],image:'public/catalog/curated/0.webp'}];renderProductPage()");
+  const size=await ev("(()=>{const b=document.querySelector('[data-option=\"100 ml\"]');return {selected:b?.getAttribute('aria-pressed'),canAdd:!document.querySelector('.detail-add').disabled}})()");
+  assert.equal(size.selected,'true');assert.equal(size.canAdd,true);
+  console.log('Passed perfume size selection');
 
   await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/admin/'});
   await delay(600);
