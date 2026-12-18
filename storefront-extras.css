@@ -31,18 +31,11 @@ body.cart-open .social-links{display:none}
   90%{transform:translateY(-4px)}
   95%{transform:translateY(0)}
 }
-@keyframes social-label-cycle{
-  0%,2.49%{max-width:0;opacity:0;margin-right:0;visibility:hidden}
-  2.5%,7.49%{max-width:90px;opacity:1;margin-right:8px;visibility:visible}
-  7.5%,100%{max-width:0;opacity:0;margin-right:0;visibility:hidden}
-}
 @media(prefers-reduced-motion:no-preference){
   .social-link.snapchat,.social-link.whatsapp{animation:social-bounce 3.5s ease-in-out infinite}
   .social-link.whatsapp{animation-delay:1.2s}
-  .social-link span{animation:social-label-cycle 120s steps(1,end) 3s infinite}
-  .social-link:hover span,.social-link:focus-visible span{animation:none;max-width:90px;opacity:1;margin-right:8px;visibility:visible}
 }
-@media(prefers-reduced-motion:reduce){.social-link span{margin-right:8px}}
+
 body.marketplace-page .product-meta.has-view{
   display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px
 }
@@ -262,9 +255,7 @@ body.marketplace-page .chat-panel.is-compact{z-index:110}
 .chat-panel .chat-close{flex:none}
 
 /* Touch reveals both labels together. A second tap opens the selected link. */
-.social-links.is-revealed .social-link span{
-  animation:none;max-width:90px;opacity:1;margin-right:8px;visibility:visible
-}
+
 /* Account and checkout surfaces */
 body.account-page{
   background:radial-gradient(ellipse at 10% 18%,#fff0e5 0,transparent 38%),#f8f6f3;
@@ -345,4 +336,9 @@ body.marketplace-page .pay-button:hover,body.marketplace-page .checkout-auth-for
   .account-quick-actions{grid-template-columns:1fr}
   body.account-page .account-welcome{align-items:flex-start;flex-direction:column}
   body.account-page .purchase-card>footer{align-items:center;flex-direction:row}
+}
+
+.social-link span{max-width:0;opacity:0;visibility:hidden;margin:0;animation:none}
+@media(hover:hover) and (pointer:fine){
+ .social-link:hover span{max-width:90px;opacity:1;visibility:visible;margin-right:8px}
 }

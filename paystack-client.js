@@ -18,8 +18,9 @@
     if(!window.PaystackPop){loadTestPopup().catch(()=>{});throw new Error('Paystack is loading. Please tap again in a moment.')}
     const amount=Math.round(Math.max(0,subtotal()-promoDiscount())*100);
     if(!Number.isSafeInteger(amount)||amount<=0)throw new Error('The cart has no amount to pay.');
+    const purchased=cart.map(row=>({...row}));
     new window.PaystackPop().newTransaction({key:testPublicKey,email:currentCustomer.email,amount,currency:'GHS',
-      onSuccess:()=>purchaseThanks(null,true),
+      onSuccess:()=>{clearPurchasedCart(purchased);purchaseThanks(null,true)},
       onCancel:()=>notice('Test checkout cancelled.'),
       onError:()=>notice('Paystack test checkout could not be opened. Please try again.')});
   }
@@ -82,12 +83,13 @@
         voucher:activePromo?.code||null};
       const fingerprint=await digest([currentCustomer.id,payload]), cartHash=await digest(cart);
       const previous=read(), requestId=previous?.fingerprint===fingerprint?previous.requestId:crypto.randomUUID();
-      write({requestId,fingerprint,cartHash});
+      const purchased=cart.map(row=>({...row}));
+      write({requestId,fingerprint,cartHash,purchased});
       const result=await invoke({action:'initialize',request_id:requestId,...payload});
       if(result.paid){notice('This order has already been paid. View its status in My Account.');return}
       const target=new URL(result.authorization_url);
       if(target.protocol!=='https:'||target.hostname!=='checkout.paystack.com')throw new Error('Invalid payment link.');
-      write({requestId,fingerprint,cartHash,reference:result.reference});
+      write({requestId,fingerprint,cartHash,purchased,reference:result.reference});
       window.location.assign(target.href);
     }catch(error){message.textContent=error.message||'Could not start payment. Please try again.'}
     finally{busy=false;button.disabled=false;button.innerHTML=original}
@@ -103,11 +105,12 @@
       if(!await window.EuplexyAccounts.current()){notice('Sign in to the account used for this payment, then check it again.',true);return}
       const result=await invoke({action:'verify',reference});
       if(result.paid){
-        if(result.test){clear();const clean=new URL(location.href);['payment','reference','trxref'].forEach(k=>clean.searchParams.delete(k));
+        if(result.test){const saved=read();if(saved?.reference===reference&&saved.purchased)clearPurchasedCart(saved.purchased);clear();const clean=new URL(location.href);['payment','reference','trxref'].forEach(k=>clean.searchParams.delete(k));
           history.replaceState(null,'',clean);notice('Test payment verified. No real order or charge was created.');return}
         const saved=read();
-        if(saved?.reference===reference&&saved.cartHash===await digest(cart)){
-          cart=[];persist(CART_KEY,cart);activePromo=null;promoMessage='';renderCart();
+        if(saved?.reference===reference){
+          if(Array.isArray(saved.purchased))clearPurchasedCart(saved.purchased);
+          else if(saved.cartHash===await digest(cart))clearPurchasedCart(cart.map(row=>({...row})));
         }
         clear();
         const clean=new URL(location.href);['payment','reference','trxref'].forEach(k=>clean.searchParams.delete(k));

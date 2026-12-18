@@ -45,8 +45,6 @@ html:has(body.product-detail-open){overflow:hidden;overscroll-behavior:none}
 @media(prefers-reduced-motion:no-preference){
   .social-link.snapchat,.social-link.whatsapp{animation:social-bounce 3.5s ease-in-out infinite}
   .social-link.whatsapp{animation-delay:1.75s}
-  .social-link span{animation:social-label-cycle 120s steps(1,end) 3s infinite}
-  .social-link:hover span,.social-link:focus-visible span{animation:none;max-width:90px;opacity:1;margin-right:8px;visibility:visible}
 }
 body.marketplace-page .quick-add,
 body.marketplace-page .mobile-add,
@@ -107,3 +105,8 @@ body.marketplace-page .quick-add:hover,.chat-launcher:hover,.chat-form button:ho
   .checkout-auth-form input,.account-form input,.admin-login-card input{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.purchase-thanks[open]{animation:none}}
+
+.social-link span{max-width:0;opacity:0;visibility:hidden;margin:0;animation:none}
+@media(hover:hover) and (pointer:fine){
+ .social-link:hover span{max-width:90px;opacity:1;visibility:visible;margin-right:8px}
+}

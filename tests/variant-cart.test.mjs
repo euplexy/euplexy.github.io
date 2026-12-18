@@ -9,7 +9,7 @@ const add=source.slice(source.indexOf('function addToCart('),source.indexOf('// 
 
 test('variant prices and cart lines remain separate',()=>{
   const ctx={products:[{id:1,price:100,discountPercent:10,optionType:'storage',optionValues:['128 GB','256 GB'],
-    optionPrices:{'256 GB':150},colors:['Black']}],cart:[],CART_KEY:'cart',persist(){},renderCart(){},openProductDetails(){},$:()=>({}),document:{body:{classList:{add(){}}}}};
+    optionPrices:{'256 GB':150},colors:['Black']}],cart:[],CART_KEY:'cart',persist(){},renderCart(){},cartNotice(){},openProductDetails(){},$:()=>({}),document:{body:{classList:{add(){}}}}};
   vm.runInNewContext(pricing+add,ctx);
   assert.equal(ctx.effectivePrice(ctx.products[0],'256 GB'),135);
   assert.equal(ctx.addToCart(1,'Black',1,false,'unknown'),false);
