@@ -39,3 +39,11 @@ test('storefront pages include the ribbon and dark logo assets exist',()=>{
     assert.equal(png.subarray(1,4).toString(),'PNG');
   }
 });
+
+test('header uses the transparent Euplexy symbol with an accessible name',()=>{
+  const symbol=readFileSync(new URL('../public/euplexy-symbol.png',import.meta.url));
+  assert.equal(symbol.subarray(1,4).toString(),'PNG');
+  assert.equal(symbol[25],6); // PNG truecolour with alpha
+  assert.match(read('theme.css'),/site-header a\.brand\{[\s\S]*?euplexy-symbol\.png/);
+  assert.match(read('shop.html'),/class="brand"[^>]*aria-label="Euplexy shop"/);
+});

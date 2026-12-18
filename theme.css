@@ -124,3 +124,16 @@ html[data-theme=dark] body.marketplace-page[data-product-page=true] .detail-purc
 html[data-theme=dark] body.marketplace-page[data-product-page=true] .product-page-content :is(button,select,a):focus-visible{
   outline:2px solid #fcba8a;outline-offset:3px
 }
+
+/* The header uses the transparent Euplexy symbol at every viewport size. */
+body.marketplace-page .site-header a.brand{
+  width:46px!important;height:44px!important;max-width:100%;
+  background:transparent url('public/euplexy-symbol.png') center / contain no-repeat!important
+}
+body.marketplace-page .site-header a.brand::after{display:none!important}
+body.marketplace-page .site-header a.brand:focus-visible{
+  outline:2px solid #bd8058;outline-offset:4px;border-radius:4px
+}
+@media(max-width:600px){
+  body.marketplace-page .site-header a.brand{width:36px!important;height:36px!important}
+}
