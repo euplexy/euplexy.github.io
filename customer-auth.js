@@ -10,7 +10,7 @@
     if(name.length<2)throw new Error('Enter your name.');
     if(password.length<12)throw new Error('Use a password with at least 12 characters.');
     const emailRedirectTo=new URL('account.html',window.location.href).href;
-    const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo,data:{display_name:name}}});
+    const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo,data:{display_name:name,euplexy_invite:window.EuplexyInvites?.code()}}});
     if(error)throw error;
     sessionUser=data.session?.user||null;
     return{user:publicUser(data.user),needsConfirmation:!data.session};

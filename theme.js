@@ -23,6 +23,7 @@
       const action=dark?'Switch to light mode':'Switch to dark mode';
       button.setAttribute('aria-label',action);
       button.title=action;
+      button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>':'<path d="M21 13a9 9 0 1 1-10-10 7.7 7.7 0 0 0 10 10Z"/>')+'</svg>';
     }
   }
   apply();
@@ -38,9 +39,10 @@
     if(!header)return;
     const button=document.createElement('button');
     button.type='button';button.id='euplexy-theme-toggle';button.className='theme-toggle';
-    button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg>';
+
     button.addEventListener('click',()=>{
       preference=document.documentElement.dataset.theme==='dark'?'light':'dark';
+      if(preference===(media.matches?'dark':'light'))preference='system';
       try{localStorage.setItem(key,preference)}catch{}apply();
     });
     const actions=header.querySelector('.header-actions');

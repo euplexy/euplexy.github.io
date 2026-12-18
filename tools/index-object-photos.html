@@ -6,6 +6,8 @@
   const report=async data=>fetch('/__index/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   try{
     const paths=Object.keys(await (await fetch('public/photo-samples.json')).json());
+    const prefix=new URLSearchParams(location.search).get('prefix')||'';
+    if(prefix)paths.splice(0,paths.length,...paths.filter(path=>path.startsWith(prefix)));
     await EuplexyObjectModel.load();
     const batch={};let count=0;
     for(const path of paths){

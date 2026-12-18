@@ -5,6 +5,7 @@ are involved. The temporary server listens only on localhost.
 """
 import json
 import os
+from urllib.parse import quote
 from pathlib import Path
 import subprocess
 import tempfile
@@ -13,7 +14,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "object-embeddings.json"
-vectors = {}
+prefix = os.environ.get("PHOTO_PREFIX", "")
+vectors = json.loads(OUTPUT.read_text()) if prefix else {}
 finished = threading.Event()
 failure = []
 
@@ -58,7 +60,7 @@ if __name__ == "__main__":
             str(edge), "--headless=new", "--no-first-run", "--no-default-browser-check",
             "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
             "--user-data-dir=" + profile,
-            f"http://127.0.0.1:{server.server_port}/tools/index-object-photos.html"
+            f"http://127.0.0.1:{server.server_port}/tools/index-object-photos.html?prefix={quote(prefix)}"
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             if not finished.wait(1800):

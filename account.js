@@ -1,5 +1,5 @@
 (()=>{
-  const app=document.getElementById('account-app');let mode='login',notice='',pendingEmail='';
+  const app=document.getElementById('account-app');let mode=location.hash==='#join'?'signup':'login',notice='',pendingEmail='';
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money=value=>'GH₵ '+Number(value||0).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
   const date=value=>value?new Date(value).toLocaleDateString('en-GH',{year:'numeric',month:'short',day:'numeric'}):'—';
@@ -12,10 +12,10 @@
     else if(mode==='forgot')form=`<form class="account-form" id="account-auth-form"><label>Email address<input name="email" type="email" required autocomplete="email"></label><button class="account-submit" type="submit">Send password reset link</button><button class="account-text-button" type="button" data-mode="login">Back to login</button><p class="account-help">We’ll email a secure password reset link.</p></form>`;
     else if(mode==='recovery')form=`<form class="account-form" id="account-auth-form"><label>New password<input name="password" type="password" minlength="12" required autocomplete="new-password"></label><label>Confirm new password<input name="confirm" type="password" minlength="12" required autocomplete="new-password"></label><button class="account-submit" type="submit">Save new password</button></form>`;
     else form=`<form class="account-form" id="account-auth-form"><label>Email address<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="account-submit" type="submit">Log in</button><button class="account-text-button" type="button" data-mode="forgot">Forgot password?</button></form>`;
-    app.innerHTML=`<section class="account-card"><span class="eyebrow">Euplexy customer account</span><h1 class="serif">${mode==='recovery'?'Set a new password':'Welcome to your account'}</h1><p>Sign in to manage your details and view your Euplexy purchase history.</p>${tabs}${notice?`<div class="account-notice">${esc(notice)}</div>`:''}${form}</section>`;
+    app.innerHTML=`<section class="account-card"><div class="auth-brand"><img src="public/euplexy-symbol.png" alt="">EUPLEXY</div><h1>${({login:'Welcome back',signup:'Create your account',recovery:'Choose a new password',forgot:'Reset your password',verify:'Check your email'})[mode]}</h1><p>${mode==='login'?'Sign in to track deliveries and see your orders.':mode==='signup'?'Choose a password with at least 12 characters.':''}</p>${tabs}${notice?`<div class="account-notice">${esc(notice)}</div>`:''}${form}</section>`;
   }
   const accountTabs=[
-    ['overview','Overview'],['track-orders','Track orders'],['purchase-history','Purchase history'],['private-feedback','Private feedback']
+    ['overview','Overview'],['track-orders','Track orders'],['purchase-history','Purchase history'],['referrals','Invite friends'],['private-feedback','Feedback']
   ];
   let accountUser=null,panelRequest=0;
   function selectedTab(){
@@ -50,12 +50,13 @@
     });
     host.setAttribute('aria-labelledby','tab-'+key);
     if(key==='overview'){
-      host.innerHTML='<span class="eyebrow">Your account</span><h2 class="serif">Welcome to your Euplexy space</h2><p>Your shopping activity, all in one place.</p><div class="account-quick-actions">'+
-        [['track-orders','Track orders','Follow your delivery progress.'],['purchase-history','Purchase history','Revisit your previous purchases.'],['private-feedback','Private feedback','Share a note with our team.']].map(([id,label,description])=>
+      host.innerHTML='<h2>Account overview</h2><div class="account-quick-actions">'+
+        [['track-orders','Track orders','Follow your delivery progress.'],['purchase-history','Purchase history','Revisit your previous purchases.'],['referrals','Invite friends','Share your personal shopping link.'],['private-feedback','Private feedback','Share a note with our team.']].map(([id,label,description])=>
           '<button type="button" data-account-shortcut="'+id+'"><strong>'+label+'</strong><span>'+description+'</span></button>').join('')+'</div>';return;
     }
+    if(key==='referrals')return window.EuplexyInvites.panel(host);
     if(key==='private-feedback'){host.innerHTML=feedbackPanel();return}
-    host.innerHTML='<p role="status">Loading your orders…</p>';
+    host.innerHTML='<p role="status"><img class="brand-wait" src="public/euplexy-symbol.png" alt="Loading orders"></p>';
     try{
       const orders=await window.EuplexyAccounts.purchaseHistory(user.id);
       if(request!==panelRequest||!host.isConnected)return;
@@ -68,7 +69,7 @@
   }
   function ordersView(user){
     accountUser=user;
-    app.innerHTML='<section class="account-dashboard"><div class="account-welcome"><div><span class="eyebrow">My Euplexy</span><h1 class="serif">Hello, '+esc(user.name)+'</h1><p>'+esc(user.email)+'</p></div><button class="account-signout" id="account-signout">Sign out</button></div>'+
+    app.innerHTML='<section class="account-dashboard"><div class="account-welcome"><div><span class="eyebrow">My account</span><h1 class="serif">Welcome, '+esc(user.name)+'</h1><p>'+esc(user.email)+'</p></div><button class="account-signout" id="account-signout">Sign out</button></div>'+
       '<nav class="account-tab-nav" role="tablist" aria-label="Account sections">'+accountTabs.map(([key,label])=>'<button type="button" role="tab" id="tab-'+key+'" data-account-tab="'+key+'" aria-controls="account-tab-panel">'+label+'</button>').join('')+'</nav>'+
       '<section class="account-tab-panel" id="account-tab-panel" role="tabpanel" tabindex="0"></section></section>';
     document.getElementById('account-signout').onclick=async()=>{await window.EuplexyAccounts.signOut();accountUser=null;panelRequest++;notice='';mode='login';history.replaceState(null,'',location.pathname+location.search);render()};

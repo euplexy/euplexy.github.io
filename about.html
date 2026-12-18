@@ -14,13 +14,21 @@
   <link rel="stylesheet" href="storefront-extras.css">
   <link rel="stylesheet" href="about.css">
   <script src="storefront-extras.js" defer></script>
-</head>
+<link rel="stylesheet" href="retail.css"><link rel="stylesheet" href="photo-search.css"></head>
 <body class="about-page marketplace-page">
   <div class="announcement">Euplexy</div>
   <header class="site-header wrap">
     <a class="brand" href="shop.html" aria-label="Euplexy shop"></a>
-    <div class="header-right"><nav class="nav-links" aria-label="Main navigation"><a href="shop.html">Shop</a><a href="account.html">My account</a></nav><div class="store-location"><span>Ghana</span></div></div>
+    <div class="header-right">
+      <div class="store-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.2"></circle></svg><span>Ghana</span></div>
+      <a class="market-account-top" href="account.html">My account</a>
+      <div class="header-actions">
+        <form class="market-search" action="shop.html" method="get"><label class="search-box"><input name="q" type="search" placeholder="Search Euplexy products" aria-label="Search products"></label><a href="shop.html?photo=1" class="photo-search-button" aria-label="Search by photo" aria-haspopup="dialog" title="Search by photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.75H7l1.6-2.5h6.8l1.6 2.5h2.5A2.5 2.5 0 0 1 22 9.25v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.25v-8a2.5 2.5 0 0 1 2.5-2.5Z"/><circle cx="12" cy="13" r="4"/></svg></a><button type="submit">Search</button></form>
+        <a class="icon-button" href="shop.html?cart=1" aria-label="Open shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg></a>
+      </div>
+    </div>
   </header>
+  <nav class="market-category-nav account-category-nav" aria-label="Shop categories"><div class="category-list"><a class="chip" href="shop.html">All sections</a><a class="chip" href="phones.html">Phones</a><a class="chip" href="accessories.html">Phone accessories</a><a class="chip" href="perfumes.html">Perfumes</a><a class="chip" href="fashion.html">Fashion</a><a class="chip" href="shoes.html">Shoes</a><a class="chip" href="services.html">Services</a><a class="chip" href="other.html">Other</a></div></nav>
   <main class="about-shell">
     <section class="about-hero" aria-labelledby="about-title">
       <div class="about-hero-copy">
@@ -54,6 +62,6 @@
   <footer id="footer"><div class="wrap"><div class="footer-grid"><div><span class="footer-brand serif">Euplexy</span><p>Phones, fragrance, fashion and digital services, chosen for you.</p><span class="footer-location">Ghana</span></div><div><h3>Shop</h3><a href="phones.html">Phones</a><a href="accessories.html">Phone accessories</a><a href="perfumes.html">Perfumes</a><a href="fashion.html">Fashion</a></div><div><h3>Discover</h3><a href="services.html">Subscriptions &amp; data</a><a href="other.html">Other</a><a href="about.html">About us</a><a href="https://wa.me/233509936719">Contact us</a></div></div><div class="copyright"><span>© 2026 Euplexy. Serving Ghana.</span></div></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="supabase-client.js" defer></script>
-  <script src="customer-auth.js" defer></script>
+  <script src="customer-auth.js" defer></script><script src="referrals.js" defer></script>
 </body>
 </html>

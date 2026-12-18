@@ -1,0 +1,117 @@
+/* Shared store surfaces and controls */
+:root{--paper:#fff;--ink2:#19191b;--sub:#54565b;--line:#d9dade;--wash:#f5f5f6;--accent:#fcba8a;--thumb:#98999e}
+:root[data-theme=dark]{--paper:#1d1e20;--ink2:#fafafa;--sub:#c8c8ce;--line:#49494e;--wash:#131416;--thumb:#87878e}
+*{scrollbar-width:thin;scrollbar-color:var(--thumb) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--thumb);border:2px solid transparent;background-clip:padding-box;border-radius:10px}
+html body.marketplace-page .site-header #euplexy-theme-toggle{background:var(--wash)!important;color:var(--ink2)!important;border:1px solid var(--line)!important;border-radius:50%!important;transition:transform .2s}
+#euplexy-theme-toggle svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#euplexy-theme-toggle:hover{transform:rotate(15deg)}
+html body.marketplace-page .product-card .product-art{background:white!important;aspect-ratio:1;height:auto!important}
+html body.marketplace-page .product-art .product-image-link{display:grid;place-items:center;inset:0;width:100%;height:100%;padding:0;background:white}
+html body.marketplace-page .product-card .product-art img,html body.marketplace-page .product-detail-gallery .detail-image-zoom:not(.is-zoomed) img,.cart-drawer .cart-line img{object-fit:contain!important;object-position:center!important;background:white;transform:none!important;filter:none!important;max-width:100%;max-height:100%}
+html body.marketplace-page #shop .category-section-heading{margin:0 0 16px;display:flex;align-items:baseline;justify-content:space-between;border:0;padding:0}
+html body.marketplace-page #shop .category-section-heading h3{font:750 clamp(24px,3vw,34px)/1.2 Arial,sans-serif;letter-spacing:-.04em;color:var(--ink2)}
+#shop .category-section-heading>span{font:500 14px Arial;color:var(--sub)}
+html body.marketplace-page .category-list .chip,html body.marketplace-page #shop .subcategory-chip{font-size:14px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;border-radius:7px!important}
+html body.marketplace-page #shop .subcategory-chip{background:var(--paper);color:var(--ink2);border:1px solid var(--line);padding:10px 16px}
+html body.marketplace-page #shop .subcategory-chip:is(.active,:hover){background:var(--ink2);color:var(--paper)}
+html body.marketplace-page #shop a.shop-about-link{border:0;background:#18181a;color:white;border-radius:12px;gap:15px;padding:15px 21px;position:relative;isolation:isolate;overflow:hidden}
+#shop .shop-about-link:before{content:"";position:absolute;inset:-75px 14% -75px auto;width:220px;background:url(public/euplexy-symbol.png) center/contain no-repeat;opacity:.1;transform:rotate(-22deg);z-index:-1}
+#shop .shop-about-mark{background:transparent;flex:0 0 36px;height:40px}
+#shop .shop-about-mark img{width:100%;height:100%;object-fit:contain}
+#shop .shop-about-copy strong{color:white;letter-spacing:-.025em}
+#shop .shop-about-copy>span{color:#dedede}
+#shop .shop-about-action{background:var(--accent);color:#171719;border:0;border-radius:24px;padding:10px 15px;transition:transform .2s}
+#shop .shop-about-link:hover .shop-about-action{transform:translateX(3px)}
+html body.account-page{background:var(--wash)!important}
+html body.account-page .account-main{width:min(1060px,94%);margin:clamp(18px,4vw,52px) auto 120px}
+html body.account-page #account-app :is(.account-card,.account-dashboard),html body.marketplace-page .cart-drawer{background:var(--paper)!important;color:var(--ink2)!important;border:1px solid var(--line);box-shadow:0 8px 32px #1111}
+#account-app,.cart-drawer{font:15px/1.5 Arial,sans-serif}
+html body.account-page #account-app .account-card{max-width:470px;margin:auto;padding:clamp(21px,4vw,40px);border-radius:16px}
+.auth-brand{display:flex;align-items:center;gap:8px;font:bold 19px Arial;letter-spacing:.045em;margin-bottom:26px}
+.auth-brand img{width:29px}
+html #account-app :is(h1,h2,h3),html .cart-drawer :is(h2,h3){font:700 clamp(24px,3vw,32px)/1.15 Arial,sans-serif!important;letter-spacing:-.04em!important;color:var(--ink2)!important;margin:0 0 9px}
+html #account-app h2,html .cart-drawer h3{font-size:23px!important}
+html #account-app :is(p,.account-text-button,.eyebrow),html .cart-drawer :is(p,.eyebrow,.account-text-button,.checkout-intro){color:var(--sub)!important;line-height:1.55;font-size:14px;letter-spacing:0;text-transform:none}
+html #account-app :is(.account-tabs,.account-tab-nav),html #cart-content .checkout-auth-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:4px;margin:24px 0;background:var(--wash);border:1px solid var(--line);border-radius:10px}
+html #account-app :is(.account-tabs,.account-tab-nav) button,html #cart-content .checkout-auth-tabs button{flex:1 0 auto;border:0!important;box-shadow:none;background:transparent!important;color:var(--sub)!important;text-transform:none;letter-spacing:0;border-radius:7px;font:600 14px Arial;padding:12px 10px}
+html #account-app :is(.account-tabs,.account-tab-nav) button.active,html #cart-content .checkout-auth-tabs button.active{background:var(--ink2)!important;color:var(--paper)!important}
+html #account-app .account-form,html #cart-content .checkout-auth-form{display:grid;gap:18px}
+html #account-app label,html #cart-content label{display:grid;gap:7px;font:600 14px/1.4 Arial!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink2)!important;min-width:0}
+html #account-app :is(input,textarea,select),html #cart-content :is(input,textarea,select){background:var(--paper)!important;color:var(--ink2)!important;border:1px solid var(--line)!important;border-radius:8px!important;font:400 16px/1.4 Arial;padding:12px;min-width:0;width:100%;min-height:48px;box-shadow:none}
+:is(#account-app,#cart-content) :focus-visible{outline:2px solid #ce783e!important;outline-offset:2px}
+html #account-app .account-submit,html #cart-content :is(.pay-button,.cart-checkout,.checkout-auth-form .button,#apply-promo){background:var(--ink2)!important;color:var(--paper)!important;border:none!important;border-radius:9px!important;min-height:49px;padding:12px 18px;font:700 15px Arial;text-transform:none;letter-spacing:0;cursor:pointer}
+html #cart-content :is(.pay-button,.cart-checkout),html #account-app .account-submit:hover{background:var(--accent)!important;color:#171719!important}
+html body.account-page #account-app .account-dashboard{padding:clamp(18px,3vw,38px);border-radius:16px}
+html #account-app .account-welcome{display:flex;align-items:center;justify-content:space-between;background:transparent;padding:0;border:0;gap:15px}
+html #account-app .account-welcome>div{min-width:0;overflow-wrap:anywhere}
+#account-app .account-welcome p{margin:0}
+html #account-app .account-tab-panel{padding:6px 0;background:transparent;border:0}
+html #account-app .account-quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
+html #account-app .account-quick-actions button{background:transparent;color:var(--ink2);position:relative;display:grid;text-align:left;gap:4px;border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 28px 20px 0;font-size:16px}
+#account-app .account-quick-actions button:after{content:"";position:absolute;right:10px;top:45%;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+#account-app .account-quick-actions button:hover:after{right:5px}
+html #account-app .account-quick-actions span{color:var(--sub)}
+#account-app .invite-box{display:flex;align-items:end;gap:10px;margin:24px 0 16px}
+.invite-box label{flex:1}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+html #account-app :is(.share-row a,.share-row button,.account-signout),html #cart-content .chip{border:1px solid var(--line);border-radius:8px;padding:11px 14px;color:var(--ink2)!important;background:var(--wash)!important;font:600 14px Arial;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer}
+html #account-app :is(.purchase-card,.purchase-card footer,.purchase-card footer strong,.tracking-panel,.feedback-form),html #cart-content :is(.checkout-auth,.checkout-heading,.order-summary,.promo-entry,.summary-total,.cart-total,.cart-line,.checkout-form){background:var(--paper)!important;border-color:var(--line)!important;color:var(--ink2)!important}
+html #cart-content .checkout-heading{padding:10px 0 18px;margin:0 0 20px}
+html #cart-content .checkout-heading .eyebrow{display:none}
+html #cart-content .order-summary{background:var(--wash)!important;padding:18px;border-radius:10px;margin:18px 0;font-variant-numeric:tabular-nums}
+html #cart-content .order-summary .summary-total{background:transparent!important;font-size:19px}
+html #cart-content :is(.order-summary,.cart-line,.cart-total) :is(span,strong,h3){color:var(--ink2)!important}
+html #cart-content .cart-line h3{font-size:16px!important}
+html #cart-content .checkout-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+html #cart-content .checkout-secure-note{font-size:13px;text-align:center}
+html #cart-content .checkout-form>.chip{width:100%;margin-top:8px}
+html[data-theme=dark] :is(#account-app,#cart-content,.photo-search-dialog) :is(input,textarea)::placeholder{color:#bdbdc3}
+html[data-theme=dark] .photo-search-dialog{background:var(--paper);color:var(--ink2)}
+html[data-theme=dark] .photo-search-dialog p{color:var(--sub)}
+html body .site-loader .loader-mark,.brand-wait,html body .photo-progress.scanning .photo-brand img{display:block;width:clamp(86px,16vmin,152px);height:clamp(86px,16vmin,152px);object-fit:contain;background:transparent url(public/euplexy-symbol.png) center/contain no-repeat;animation:mark-float 2s ease-in-out infinite}
+.brand-wait{margin:40px auto}
+.photo-progress.scanning .photo-compare,.site-loader .loader-caption{display:none}
+@keyframes mark-float{50%{transform:translateY(-8px) scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.brand-wait,html body .photo-progress.scanning .photo-brand img,html body .site-loader .loader-mark{animation:none}}
+@media(max-width:650px){
+ html #account-app .account-quick-actions{grid-template-columns:1fr}
+ html #account-app .account-welcome{align-items:start;flex-direction:column}
+ html #account-app .invite-box{display:grid;grid-template-columns:minmax(0,1fr)}
+ html body.marketplace-page #shop a.shop-about-link{padding:13px 12px;gap:10px}
+ #shop .shop-about-action{font-size:12px;padding:9px}
+ #shop .shop-about-mark{flex-basis:28px}
+ #shop .shop-about-copy>span{font-size:11px}
+ html body.marketplace-page .category-list .chip{font-size:13px!important}
+}
+
+html .cart-drawer .close-button{background:var(--wash);color:var(--ink2)!important;border-radius:50%;border:1px solid var(--line);width:40px;height:40px}
+html[data-theme=dark] #euplexy-theme-toggle svg{transform:none}
+html #account-app :is(.account-empty,.purchase-heading,.purchase-card header,.purchase-card li,.purchase-card footer span){background:var(--paper);color:var(--ink2)}
+html #account-app .account-submit{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+@media(max-width:650px){
+ html #account-app .account-tab-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+ html #account-app .account-tab-nav button:first-child{grid-column:1/-1}
+ html #account-app .account-tab-nav button{font-size:13px;padding-inline:3px}
+ html #account-app .account-welcome{position:relative;padding-right:78px}
+ html #account-app .account-signout{position:absolute;right:0;top:0;padding:10px;font-size:13px}
+}
+
+html #shop .invite-welcome{display:block;padding:14px 18px;border-radius:9px;background:var(--accent);color:#151515;text-align:center;text-decoration:none;font-weight:700;margin-bottom:16px}
+html[data-theme=dark] .order-track li .track-label{color:var(--sub)}
+html[data-theme=dark] .order-track li:is(.current,.complete) .track-label{color:var(--ink2)}
+html[data-theme=dark] #cart-content .qty button,html[data-theme=dark] #cart-content .address-suggestions button{background:var(--paper);color:var(--ink2)}
+html #cart-content .address-suggestions button:is(:hover,[aria-selected=true]){background:var(--accent);color:#111}
+html #cart-content .promo-entry>div{background:transparent;border:0;gap:8px}
+html #cart-content .checkout-fields input:read-only{background:var(--wash)!important}
+html #cart-content .checkout-auth{padding:0;box-shadow:none;border:none}
+
+@media(max-width:650px){
+ body.account-page:after{content:"";position:fixed;inset:auto 0 0;height:calc(68px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);z-index:25}
+ body.account-page .social-links{flex-direction:row!important;align-items:center;bottom:calc(12px + env(safe-area-inset-bottom))!important}
+ body.account-page .chat-launcher{bottom:calc(12px + env(safe-area-inset-bottom))!important}
+ body.account-page .account-main{padding-bottom:env(safe-area-inset-bottom)}
+ body.account-page #account-app :is(button,a,input,select,textarea){scroll-margin-bottom:105px}
+}
+html[data-theme=dark] body.marketplace-page .market-search .photo-search-button{background:#302d2b!important;color:#ffd6b6!important}
