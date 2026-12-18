@@ -59,6 +59,8 @@ try{
     await ev("document.documentElement.dataset.theme='"+(width<800?'dark':'light')+"'");
     await delay(150);
     const layout=await ev("(()=>{let n=document.querySelector('.category-list');return {page:document.documentElement.scrollWidth,viewport:innerWidth,nav:n.scrollWidth,navWidth:n.clientWidth,wrap:getComputedStyle(n).flexWrap,bar:getComputedStyle(n).scrollbarWidth}})()");
+    const image=await ev("(()=>{const i=document.querySelector('.product-image-link img'),s=getComputedStyle(i);return {fit:s.objectFit,background:s.backgroundColor}})()");
+    assert.equal(image.fit,'contain');assert.equal(image.background,'rgb(255, 255, 255)');
     assert.ok(layout.page<=width,JSON.stringify(layout));
     assert.equal(layout.wrap,'nowrap');assert.equal(layout.bar,'none');
     if(width<500){

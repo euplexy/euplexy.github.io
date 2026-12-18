@@ -71,3 +71,26 @@ html body.admin-body .admin-table{width:100%;min-width:0!important;table-layout:
   html body.admin-body .admin-menu{overflow:visible!important;max-width:100%!important}
 }
 @media(prefers-reduced-motion:reduce){html .cart-drawer #close-cart{transition:none}}
+
+/* White product surfaces with the complete photograph visible at every size. */
+html body.marketplace-page :is(.product-art,.product-art .product-image-link,.detail-media .product-detail-gallery,.detail-media .detail-image-zoom,.detail-thumbnails button){
+  background-color:#fff!important
+}
+html body.marketplace-page :is(.product-art .product-image-link img,.detail-media .detail-image-zoom img,.detail-thumbnails img),
+html .cart-drawer .cart-line img,html body.admin-body .admin-product img{
+  object-fit:contain!important;object-position:center!important;background-color:#fff!important
+}
+html body.marketplace-page .product-art .product-image-link img{
+  width:100%!important;height:100%!important;max-width:100%;max-height:100%;
+  transform:none!important
+}
+html body.marketplace-page .detail-media .detail-image-zoom:not(.is-zoomed) img{
+  width:100%;height:100%;transform:none!important
+}
+html body.marketplace-page .detail-media .detail-image-zoom.is-zoomed img{
+  transform:scale(1.65)
+}
+html body.marketplace-page .product-art.network-logo .product-image-link img,
+html body.marketplace-page .detail-media.network-logo .detail-image-zoom img{
+  padding:18%;filter:none!important
+}
