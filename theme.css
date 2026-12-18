@@ -1,14 +1,19 @@
 .theme-toggle{
   display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
-  padding:0;border:1px solid #e2d5c9;border-radius:13px;background:#fff8f1;
-  color:#69452e;cursor:pointer;transition:background .2s,border-color .2s,transform .2s
+  padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer
 }
-.theme-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.theme-toggle .theme-sun{display:none}
-html[data-theme=dark] .theme-toggle{background:#332a24;color:#ffd2af;border-color:#72563f}
-html[data-theme=dark] .theme-toggle .theme-sun{display:block}
-html[data-theme=dark] .theme-toggle .theme-moon{display:none}
-.theme-toggle:hover{border-color:#bd8058;transform:translateY(-1px)}
+.theme-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+html[data-theme=dark] .theme-toggle svg{transform:rotate(180deg)}
+.theme-toggle:hover{background:rgb(145 127 107 / 14%)}
+body.marketplace-page .site-header .market-search{
+  display:flex;flex-wrap:nowrap;gap:0;padding:0;align-items:stretch;overflow:hidden;
+  border-radius:10px;background:transparent
+}
+body.marketplace-page .site-header .market-search :is(.search-box,input,button){
+  margin:0;border-radius:0;box-shadow:none
+}
+body.marketplace-page .site-header .market-search .search-box{min-width:0;flex:1 1 0}
+body.marketplace-page .site-header .market-search:focus-within{outline:2px solid #bc7548;outline-offset:2px}
 .theme-toggle:focus-visible{outline:2px solid #bd8058;outline-offset:3px}
 html[data-theme=dark] body.marketplace-page{background:#161616;color:#f3eee9;--text:#f3eee9;--muted:#bbb2ab;--line:#44403c}
 html[data-theme=dark] body.marketplace-page :is(.site-header,.market-category-nav,.account-category-nav){background:#22201e;color:#f3eee9;border-color:#48413c}
@@ -139,3 +144,4 @@ body.marketplace-page .site-header a.brand:focus-visible{
 @media(max-width:600px){
   body.marketplace-page .site-header a.brand{width:36px!important;height:36px!important}
 }
+body.marketplace-page .product-grid.photos-pending img[loading="eager"]{visibility:hidden}
