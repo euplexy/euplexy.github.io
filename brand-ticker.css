@@ -8,7 +8,7 @@
   animation:brand-ribbon-scroll 160s linear infinite
 }
 .brand-ticker-group{
-  display:flex;align-items:center;gap:32px;
+  display:flex;align-items:center;gap:48px;
   flex:none;box-sizing:border-box;padding:0 16px
 }
 .brand-ticker-word{
