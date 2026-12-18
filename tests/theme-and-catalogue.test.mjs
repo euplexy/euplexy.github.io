@@ -17,7 +17,7 @@ test('theme follows the device until a preference is saved',()=>{
   events.storage({key:'euplexy-theme',newValue:'system'});assert.equal(html.dataset.theme,'light');
 });
 
-test('theme icon toggles and saves the selected mode',()=>{
+test('theme text button toggles and saves the selected mode',()=>{
   const html={dataset:{},style:{}},stored=new Map(),events={};
   const button={attributes:{},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,fn){this[k]=fn}};
   const cart={},actions={querySelector:()=>cart,insertBefore:(b,c)=>{assert.equal(b,button);assert.equal(c,cart)}};
@@ -32,10 +32,12 @@ test('theme icon toggles and saves the selected mode',()=>{
     window:{addEventListener(){}}});
   events.DOMContentLoaded();
   assert.equal(button.attributes['aria-label'],'Switch to dark mode');
+  assert.equal(button.textContent,'Dark mode');
   button.click();
   assert.equal(html.dataset.theme,'dark');
   assert.equal(stored.get('euplexy-theme'),'dark');
   assert.equal(button.attributes['aria-label'],'Switch to light mode');
+  assert.equal(button.textContent,'Light mode');
   button.click();
   assert.equal(html.dataset.theme,'light');
 });
