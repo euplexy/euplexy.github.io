@@ -41,8 +41,9 @@
     services:['A digital service available through Euplexy.','Scope, duration, eligibility and fulfilment'],
     other:['Explore this item from Euplexy.','Specifications, included items and compatibility']
   };
-  let previous='';
+  let previous='',visual;
   function refresh(){
+    visual?.refresh();
     const count=form.querySelector('[data-count]'),preview=form.querySelector('.description-preview');
     if(count)count.textContent=field.value.length+' / '+field.maxLength+' characters';
     if(preview)preview.innerHTML=field.value.trim()?window.EuplexyDescription.render(field.value):'<p>No description yet.</p>';
@@ -58,8 +59,9 @@
     field.value=previous;refresh();
   }
   const tools=document.createElement('div');tools.className='description-editor-tools';
-  tools.innerHTML='<div><button type="button" class="admin-secondary" data-template>Use subsection template</button><span data-count aria-live="polite"></span></div><p>Edit the suggested text with the actual product details before saving. Use ## for headings and - for bullets.</p><details><summary>Preview product description</summary><div class="description-preview detail-description"></div></details>';
+  tools.innerHTML='<div><button type="button" class="admin-secondary" data-template>Use subsection template</button><span data-count aria-live="polite"></span></div><p>Edit each section below. Add paragraphs or bullet lists with the buttons, then preview before saving.</p><details><summary>Preview product description</summary><div class="description-preview detail-description"></div></details>';
   field.closest('label').after(tools);
+  visual=window.EuplexyVisualDescription?.mount(field,refresh);
   tools.querySelector('[data-template]').onclick=()=>{
     if(field.value.trim()&&field.value!==previous&&!confirm('Replace your current description with the subsection template?'))return;
     const old=field.value;field.value='';previous='';const id=$('product-id').value;
@@ -76,7 +78,7 @@
   const groups=[
     ['1. Product basics',[$('product-name').closest('label'),$('product-category').closest('.admin-form-row'),$('product-subcategory').closest('label')],true],
     ['2. Product photos',[$('product-image-files').closest('label'),$('product-images').closest('label')],true],
-    ['3. Description',[field.closest('label'),tools],true],
+    ['3. Description',[field.closest('label'),visual?.host,tools],true],
     ['4. Sizes, capacities and colours',[form.querySelector('.admin-product-options')],false],
     ['5. Pricing and extra details',[],false]
   ];

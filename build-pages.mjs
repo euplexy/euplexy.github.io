@@ -46,7 +46,7 @@ const render = source => {
     .replace(/width=device-width,\s*initial-scale=1(?:\.0)?/gi, 'width=device-width, initial-scale=1, viewport-fit=cover');
   if (html.includes('src="store.js"') || html.includes('src="admin.js"')) {
     const scripts = '<script src="product-options.js" defer></script><script src="product-description.js" defer></script>' +
-      (html.includes('src="admin.js"') ? '<script src="admin-product-options.js" defer></script><script src="admin-description.js" defer></script>' : '');
+      (html.includes('src="admin.js"') ? '<script src="admin-product-options.js" defer></script><script src="visual-description.js" defer></script><script src="admin-description.js" defer></script>' : '');
     html = html.replace('</head>', scripts + '\n</head>');
   }
   if (html.includes('src="store.js"'))

@@ -102,3 +102,12 @@
 .color-photo-preview{width:90px;height:90px;object-fit:contain;border:1px solid #ded6ce;border-radius:8px}
 .color-photo-preview[hidden]{display:none}
 .color-photo-preview{object-fit:cover}
+
+/* Visual description editor */
+.visual-description{display:grid;gap:12px;min-width:0}
+.description-block{display:grid;gap:10px;border:1px solid #ded6ce;background:#faf8f5;border-radius:12px;padding:14px;min-width:0}
+.description-actions,.description-bullets{display:flex;flex-wrap:wrap;gap:8px}
+.description-bullets{display:grid}
+.visual-description .admin-secondary{justify-self:start;font-size:12px;padding:8px 11px}
+.visual-description textarea,.visual-description input{width:100%;min-width:0}
+.visual-description>button{background:#28231f;color:white}
