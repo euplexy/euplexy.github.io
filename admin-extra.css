@@ -101,3 +101,4 @@
 .admin-text-remove{border:0;background:transparent;color:#88452e;font-weight:650;cursor:pointer;justify-self:start}
 .color-photo-preview{width:90px;height:90px;object-fit:contain;border:1px solid #ded6ce;border-radius:8px}
 .color-photo-preview[hidden]{display:none}
+.color-photo-preview{object-fit:cover}

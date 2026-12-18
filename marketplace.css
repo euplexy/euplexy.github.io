@@ -266,3 +266,17 @@ body.marketplace-page .product-meta.has-view{
   .product-page-content .detail-media .product-detail-gallery{max-height:55dvh}
 }
 @media(prefers-reduced-motion:reduce){.cart-notice{transition:none}}
+
+/* Edge-to-edge product photography */
+body.marketplace-page .product-art .product-image-link,
+.product-page-content .detail-image-zoom{
+  padding:0;margin:0;border:0;overflow:hidden
+}
+body.marketplace-page .product-art .product-image-link img,
+.product-page-content .detail-image-zoom img,
+.product-page-content .detail-thumbnails img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center
+}
+.product-page-content .detail-thumbnails button{padding:0;overflow:hidden}
+
+.cart-line img{object-fit:cover;object-position:center}
