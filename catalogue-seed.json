@@ -478,12 +478,12 @@
     "image": "https://euplexy.github.io/public/catalog/34-spotify.svg"
   },
   {
-    "name": "MTN Ghana Data Bundle",
+    "name": "MTN Data",
     "category": "services",
     "subcategory": "MTN Data",
     "price": 10,
     "source": "logo:mtn",
-    "description": "## Overview\nMTN Ghana Data Bundle from the Euplexy catalogue. A digital service. Confirm eligibility and fulfilment details before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "description": "## Mobile data bundle\nChoose a data capacity for your mobile line. Ensure the number belongs to the selected network before ordering.\n\n## Delivery\nProvide the receiving mobile number at checkout.",
     "option_type": "data",
     "option_values": [
       "1 GB",
@@ -491,15 +491,15 @@
       "5 GB",
       "10 GB"
     ],
-    "image": "https://euplexy.github.io/public/catalog/35-mtn.svg"
+    "image": "https://euplexy.github.io/public/catalog/mtn-transparent.svg"
   },
   {
-    "name": "AT Ghana Data Bundle",
+    "name": "AT Data",
     "category": "services",
     "subcategory": "AirtelTigo Data",
     "price": 10,
     "source": "logo:at",
-    "description": "## Overview\nAT Ghana Data Bundle from the Euplexy catalogue. A digital service. Confirm eligibility and fulfilment details before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "description": "## Mobile data bundle\nChoose a data capacity for your mobile line. Ensure the number belongs to the selected network before ordering.\n\n## Delivery\nProvide the receiving mobile number at checkout.",
     "option_type": "data",
     "option_values": [
       "1 GB",
@@ -507,15 +507,15 @@
       "5 GB",
       "10 GB"
     ],
-    "image": "https://euplexy.github.io/public/catalog/36-at.svg"
+    "image": "https://euplexy.github.io/public/catalog/at-transparent.png"
   },
   {
-    "name": "Telecel Ghana Data Bundle",
+    "name": "Telecel Data",
     "category": "services",
     "subcategory": "Telecel Data",
     "price": 10,
     "source": "logo:telecel",
-    "description": "## Overview\nTelecel Ghana Data Bundle from the Euplexy catalogue. A digital service. Confirm eligibility and fulfilment details before ordering.\n\n## Before ordering\nConfirm the available configuration and any fulfilment details with Euplexy.",
+    "description": "## Mobile data bundle\nChoose a data capacity for your mobile line. Ensure the number belongs to the selected network before ordering.\n\n## Delivery\nProvide the receiving mobile number at checkout.",
     "option_type": "data",
     "option_values": [
       "1 GB",
@@ -523,7 +523,7 @@
       "5 GB",
       "10 GB"
     ],
-    "image": "https://euplexy.github.io/public/catalog/37-telecel.svg"
+    "image": "https://euplexy.github.io/public/catalog/telecel-transparent.png"
   },
   {
     "name": "Ghana Mobile Data Bundle",

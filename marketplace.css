@@ -316,3 +316,10 @@ body.marketplace-page .product-art .product-image-link img,
 img[src*="/public/catalog/"]{background:#fff}
 body.marketplace-page .product-art:has(img[src*="/public/catalog/"]){background:#fff}
 body.marketplace-page img[src*="/public/catalog/"]:not([src$=".svg"]){filter:brightness(1.04)}
+
+/* Transparent network marks */
+.product-art.network-logo .product-image-link img,.detail-media.network-logo .detail-image-zoom img{object-fit:contain;padding:18%;filter:none!important;background:transparent}
+.product-art.network-logo,.detail-media.network-logo .product-detail-gallery{background:#fff}
+.product-card:has(.network-logo) .product-meta{justify-content:flex-end}
+
+.product-card:has(.network-logo) .product-meta{display:flex;justify-content:flex-start}
