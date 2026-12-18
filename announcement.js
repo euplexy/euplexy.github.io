@@ -10,14 +10,14 @@
       for(let i=0;i<16;i++){
         const word=document.createElement('span');
         word.className='brand-ticker-word';
-        word.textContent='Quality and Excellence';
+        word.textContent='Euplexy';
         group.append(word);
       }
       track.append(group);
     }
     const label=document.createElement('span');
     label.className='brand-ticker-label';
-    label.textContent='Quality and Excellence';
+    label.textContent='Euplexy';
     bar.classList.add('brand-ticker');
     bar.replaceChildren(label,track);
     bar.removeAttribute('aria-label');
