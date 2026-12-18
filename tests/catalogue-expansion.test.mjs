@@ -11,8 +11,8 @@ test('catalogue expansion contains 60 distinct local product images',()=>{
     const file=new URL('../'+relative,import.meta.url);
     assert.ok(existsSync(file),relative);
     const bytes=readFileSync(file);
-    assert.equal(bytes.toString('ascii',0,4),'RIFF',relative);
-    assert.equal(bytes.toString('ascii',8,12),'WEBP',relative);
+    if(relative.endsWith('.png'))assert.equal(bytes.toString('hex',0,8),'89504e470d0a1a0a',relative);
+    else {assert.equal(bytes.toString('ascii',0,4),'RIFF',relative);assert.equal(bytes.toString('ascii',8,12),'WEBP',relative)}
     assert.ok(row.name&&row.category&&row.subcategory&&row.price>0);
   }
 });

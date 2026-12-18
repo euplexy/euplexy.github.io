@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const source=readFileSync(new URL('../store.js',import.meta.url),'utf8');
-const functions=source.slice(source.indexOf('function openProductDetails(id){'),source.indexOf('function bindTilt()'));
+const functions=source.slice(source.indexOf('function openProductDetails('),source.indexOf('function bindTilt()'));
 
 function setup(){
   const element=(dataset={})=>({dataset,attrs:{},classList:{add(){},remove(){},toggle(){}},setAttribute(k,v){this.attrs[k]=v}});

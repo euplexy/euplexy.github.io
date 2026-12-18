@@ -4,11 +4,29 @@
     "category": "phones",
     "subcategory": "iPhone",
     "price": 13200,
-    "image": "https://euplexy.github.io/public/catalog/expanded/123.webp",
+    "image": "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-blue.png",
     "description": "## Overview\nThe iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology.\n\n## Ordering\nConfirm the available model, colour and configuration with Euplexy before ordering.",
     "option_type": "",
     "option_values": [],
-    "source": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp"
+    "source": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp",
+    "colors": [
+      "Sierra Blue",
+      "Graphite",
+      "Gold",
+      "Silver"
+    ],
+    "color_images": {
+      "Sierra Blue": "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-blue.png",
+      "Graphite": "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-graphite.png",
+      "Gold": "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-gold.png",
+      "Silver": "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-silver.png"
+    },
+    "images": [
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-blue.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-graphite.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-gold.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-silver.png"
+    ]
   },
   {
     "name": "Oppo A57",
@@ -19,7 +37,8 @@
     "description": "## Overview\nThe Oppo A57 is a mid-range smartphone known for its sleek design and capable features. It offers a balance of performance and affordability, making it a popular choice.\n\n## Ordering\nConfirm the available model, colour and configuration with Euplexy before ordering.",
     "option_type": "",
     "option_values": [],
-    "source": "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/1.webp"
+    "source": "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/1.webp",
+    "active": false
   },
   {
     "name": "Oppo F19 Pro Plus",
@@ -30,7 +49,8 @@
     "description": "## Overview\nThe Oppo F19 Pro Plus is a feature-rich smartphone with a focus on camera capabilities. It boasts advanced photography features and a powerful performance for a premium user experience.\n\n## Ordering\nConfirm the available model, colour and configuration with Euplexy before ordering.",
     "option_type": "",
     "option_values": [],
-    "source": "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp"
+    "source": "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp",
+    "active": false
   },
   {
     "name": "Realme C35",
@@ -41,7 +61,8 @@
     "description": "## Overview\nThe Realme C35 is a budget-friendly smartphone with a focus on providing essential features for everyday use. It offers a reliable performance and user-friendly experience.\n\n## Ordering\nConfirm the available model, colour and configuration with Euplexy before ordering.",
     "option_type": "",
     "option_values": [],
-    "source": "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/1.webp"
+    "source": "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/1.webp",
+    "active": false
   },
   {
     "name": "Realme X",
@@ -52,7 +73,8 @@
     "description": "## Overview\nThe Realme X is a mid-range smartphone known for its sleek design and impressive display. It offers a good balance of performance and camera capabilities for users seeking a quality device.\n\n## Ordering\nConfirm the available model, colour and configuration with Euplexy before ordering.",
     "option_type": "",
     "option_values": [],
-    "source": "https://cdn.dummyjson.com/product-images/smartphones/realme-x/1.webp"
+    "source": "https://cdn.dummyjson.com/product-images/smartphones/realme-x/1.webp",
+    "active": false
   },
   {
     "name": "Realme XT",
@@ -63,7 +85,8 @@
     "description": "## Overview\nThe Realme XT is a feature-rich smartphone with a focus on camera technology. It comes equipped with advanced camera sensors, delivering high-quality photos and videos for photography enthusiasts.\n\n## Ordering\nConfirm the available model, colour and configuration with Euplexy before ordering.",
     "option_type": "",
     "option_values": [],
-    "source": "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/1.webp"
+    "source": "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/1.webp",
+    "active": false
   },
   {
     "name": "Samsung Galaxy S10",
@@ -74,7 +97,22 @@
     "description": "## Overview\nThe Samsung Galaxy S10 is a flagship device featuring a dynamic AMOLED display, versatile camera system, and powerful performance. It represents innovation and excellence in smartphone technology.\n\n## Ordering\nConfirm the available model, colour and configuration with Euplexy before ordering.",
     "option_type": "",
     "option_values": [],
-    "source": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/1.webp"
+    "source": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/1.webp",
+    "colors": [
+      "Prism Black",
+      "Prism White",
+      "Prism Green"
+    ],
+    "color_images": {
+      "Prism Black": "https://euplexy.github.io/public/catalog/expanded/133.webp",
+      "Prism White": "https://euplexy.github.io/public/catalog/phone-colours/s10-white.png",
+      "Prism Green": "https://euplexy.github.io/public/catalog/phone-colours/s10-green.png"
+    },
+    "images": [
+      "https://euplexy.github.io/public/catalog/expanded/133.webp",
+      "https://euplexy.github.io/public/catalog/phone-colours/s10-white.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/s10-green.png"
+    ]
   },
   {
     "name": "Vivo S1",
@@ -85,7 +123,8 @@
     "description": "## Overview\nThe Vivo S1 is a stylish and mid-range smartphone offering a blend of design and performance. It features a vibrant display, capable camera system, and reliable functionality.\n\n## Ordering\nConfirm the available model, colour and configuration with Euplexy before ordering.",
     "option_type": "",
     "option_values": [],
-    "source": "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/1.webp"
+    "source": "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/1.webp",
+    "active": false
   },
   {
     "name": "Vivo V9",
@@ -96,7 +135,8 @@
     "description": "## Overview\nThe Vivo V9 is a smartphone known for its sleek design and emphasis on capturing high-quality selfies. It features a notch display, dual-camera setup, and a modern design.\n\n## Ordering\nConfirm the available model, colour and configuration with Euplexy before ordering.",
     "option_type": "",
     "option_values": [],
-    "source": "https://cdn.dummyjson.com/product-images/smartphones/vivo-v9/1.webp"
+    "source": "https://cdn.dummyjson.com/product-images/smartphones/vivo-v9/1.webp",
+    "active": false
   },
   {
     "name": "Vivo X21",
@@ -107,7 +147,8 @@
     "description": "## Overview\nThe Vivo X21 is a premium smartphone with a focus on cutting-edge technology. It features an in-display fingerprint sensor, a high-resolution display, and advanced camera capabilities.\n\n## Ordering\nConfirm the available model, colour and configuration with Euplexy before ordering.",
     "option_type": "",
     "option_values": [],
-    "source": "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/1.webp"
+    "source": "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/1.webp",
+    "active": false
   },
   {
     "name": "Apple Airpods",
@@ -584,7 +625,7 @@
   },
   {
     "name": "iPad Mini 2021 Starlight",
-    "category": "phones",
+    "category": "other",
     "subcategory": "Tablets",
     "price": 6000,
     "image": "https://euplexy.github.io/public/catalog/expanded/159.webp",
@@ -595,7 +636,7 @@
   },
   {
     "name": "Samsung Galaxy Tab S8 Plus Grey",
-    "category": "phones",
+    "category": "other",
     "subcategory": "Tablets",
     "price": 7200,
     "image": "https://euplexy.github.io/public/catalog/expanded/160.webp",
@@ -606,7 +647,7 @@
   },
   {
     "name": "Samsung Galaxy Tab White",
-    "category": "phones",
+    "category": "other",
     "subcategory": "Tablets",
     "price": 4200,
     "image": "https://euplexy.github.io/public/catalog/expanded/161.webp",

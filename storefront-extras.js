@@ -3,7 +3,7 @@
     [/rose gold/i,'#b76e79'],[/space gr[ae]y|graphite/i,'#55565b'],[/midnight/i,'#222331'],
     [/navy/i,'#172b4d'],[/light blue|sky blue/i,'#87ceeb'],[/dark green/i,'#18543b'],
     [/cream|ivory/i,'#fff0d1'],[/beige|sand|champagne/i,'#d9be96'],[/gold/i,'#d4af37'],
-    [/silver/i,'#c0c0c0'],[/black/i,'#151515'],[/white|clear|transparent/i,'#ffffff'],
+    [/starlight/i,'#e8deca'],[/silver/i,'#c0c0c0'],[/black/i,'#151515'],[/white|clear|transparent/i,'#ffffff'],
     [/red|crimson/i,'#c62828'],[/blue/i,'#2864c7'],[/green/i,'#26834a'],
     [/pink|rose/i,'#e89bb2'],[/purple|violet/i,'#8055a6'],[/orange/i,'#ef8629'],
     [/yellow/i,'#f5cf35'],[/gr[ae]y/i,'#808080'],[/brown|chocolate/i,'#70432b']

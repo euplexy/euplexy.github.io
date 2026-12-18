@@ -10,7 +10,28 @@
     "option_values": [
       "128 GB"
     ],
-    "image": "https://euplexy.github.io/public/catalog/00.webp"
+    "image": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-blue.png",
+    "colors": [
+      "Blue",
+      "Midnight",
+      "Pink",
+      "Starlight",
+      "Product Red"
+    ],
+    "color_images": {
+      "Blue": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-blue.png",
+      "Midnight": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-midnight.png",
+      "Pink": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-pink.png",
+      "Starlight": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-starlight.png",
+      "Product Red": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-red.png"
+    },
+    "images": [
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13-blue.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13-midnight.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13-pink.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13-starlight.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13-red.png"
+    ]
   },
   {
     "name": "Samsung Galaxy A17",
@@ -23,7 +44,19 @@
     "option_values": [
       "128 GB"
     ],
-    "image": "https://euplexy.github.io/public/catalog/01.webp"
+    "image": "https://euplexy.github.io/public/catalog/phone-colours/a17-black.png",
+    "colors": [
+      "Black",
+      "Light Blue"
+    ],
+    "color_images": {
+      "Black": "https://euplexy.github.io/public/catalog/phone-colours/a17-black.png",
+      "Light Blue": "https://euplexy.github.io/public/catalog/phone-colours/a17-blue.png"
+    },
+    "images": [
+      "https://euplexy.github.io/public/catalog/phone-colours/a17-black.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/a17-blue.png"
+    ]
   },
   {
     "name": "Infinix Hot 50i",
@@ -36,7 +69,8 @@
     "option_values": [
       "128 GB"
     ],
-    "image": "https://euplexy.github.io/public/catalog/02.webp"
+    "image": "https://euplexy.github.io/public/catalog/02.webp",
+    "active": false
   },
   {
     "name": "Google Pixel 8",
@@ -49,7 +83,8 @@
     "option_values": [
       "128 GB"
     ],
-    "image": "https://euplexy.github.io/public/catalog/03.webp"
+    "image": "https://euplexy.github.io/public/catalog/03.webp",
+    "active": false
   },
   {
     "name": "Samsung Galaxy A06",
@@ -57,10 +92,25 @@
     "subcategory": "Samsung",
     "price": 1125,
     "source": "https://api.tezeon.com/media/products/prod_4292_9351ab.jpg",
-    "image": "https://euplexy.github.io/public/catalog/04.jpg",
+    "image": "https://euplexy.github.io/public/catalog/phone-colours/a06-black.png",
     "description": "## Overview\nSamsung Galaxy A06 from the Euplexy catalogue. A Samsung smartphone for everyday use.\n\n## Before ordering\nConfirm availability and fulfilment details with Euplexy.",
     "option_type": "",
-    "option_values": []
+    "option_values": [],
+    "colors": [
+      "Black",
+      "Light Blue",
+      "Gold"
+    ],
+    "color_images": {
+      "Black": "https://euplexy.github.io/public/catalog/phone-colours/a06-black.png",
+      "Light Blue": "https://euplexy.github.io/public/catalog/phone-colours/a06-blue.png",
+      "Gold": "https://euplexy.github.io/public/catalog/phone-colours/a06-gold.png"
+    },
+    "images": [
+      "https://euplexy.github.io/public/catalog/phone-colours/a06-black.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/a06-blue.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/a06-gold.png"
+    ]
   },
   {
     "name": "JBL Live 500BT Headphone",

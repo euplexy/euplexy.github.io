@@ -1,0 +1,108 @@
+[
+  {
+    "id": 21,
+    "name": "Apple iPhone 13",
+    "colors": [
+      "Blue",
+      "Midnight",
+      "Pink",
+      "Starlight",
+      "Product Red"
+    ],
+    "color_images": {
+      "Blue": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-blue.png",
+      "Midnight": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-midnight.png",
+      "Pink": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-pink.png",
+      "Starlight": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-starlight.png",
+      "Product Red": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-red.png"
+    },
+    "image": "https://euplexy.github.io/public/catalog/phone-colours/iphone13-blue.png",
+    "images": [
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13-blue.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13-midnight.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13-pink.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13-starlight.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13-red.png"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "iPhone 13 Pro",
+    "colors": [
+      "Sierra Blue",
+      "Graphite",
+      "Gold",
+      "Silver"
+    ],
+    "color_images": {
+      "Sierra Blue": "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-blue.png",
+      "Graphite": "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-graphite.png",
+      "Gold": "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-gold.png",
+      "Silver": "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-silver.png"
+    },
+    "image": "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-blue.png",
+    "images": [
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-blue.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-graphite.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-gold.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/iphone13pro-silver.png"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Samsung Galaxy A17",
+    "colors": [
+      "Black",
+      "Light Blue"
+    ],
+    "color_images": {
+      "Black": "https://euplexy.github.io/public/catalog/phone-colours/a17-black.png",
+      "Light Blue": "https://euplexy.github.io/public/catalog/phone-colours/a17-blue.png"
+    },
+    "image": "https://euplexy.github.io/public/catalog/phone-colours/a17-black.png",
+    "images": [
+      "https://euplexy.github.io/public/catalog/phone-colours/a17-black.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/a17-blue.png"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Samsung Galaxy A06",
+    "colors": [
+      "Black",
+      "Light Blue",
+      "Gold"
+    ],
+    "color_images": {
+      "Black": "https://euplexy.github.io/public/catalog/phone-colours/a06-black.png",
+      "Light Blue": "https://euplexy.github.io/public/catalog/phone-colours/a06-blue.png",
+      "Gold": "https://euplexy.github.io/public/catalog/phone-colours/a06-gold.png"
+    },
+    "image": "https://euplexy.github.io/public/catalog/phone-colours/a06-black.png",
+    "images": [
+      "https://euplexy.github.io/public/catalog/phone-colours/a06-black.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/a06-blue.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/a06-gold.png"
+    ]
+  },
+  {
+    "id": 67,
+    "name": "Samsung Galaxy S10",
+    "colors": [
+      "Prism Black",
+      "Prism White",
+      "Prism Green"
+    ],
+    "color_images": {
+      "Prism Black": "https://euplexy.github.io/public/catalog/expanded/133.webp",
+      "Prism White": "https://euplexy.github.io/public/catalog/phone-colours/s10-white.png",
+      "Prism Green": "https://euplexy.github.io/public/catalog/phone-colours/s10-green.png"
+    },
+    "image": "https://euplexy.github.io/public/catalog/expanded/133.webp",
+    "images": [
+      "https://euplexy.github.io/public/catalog/expanded/133.webp",
+      "https://euplexy.github.io/public/catalog/phone-colours/s10-white.png",
+      "https://euplexy.github.io/public/catalog/phone-colours/s10-green.png"
+    ]
+  }
+]
