@@ -1,0 +1,81 @@
+body.about-page .about-shell{
+  --about-ink:#24201d;--about-muted:#665b52;--about-line:#e6dcd2;
+  --about-surface:#fffaf5;--about-accent:#a45d35;
+  width:min(1320px,calc(100% - 64px));margin:0 auto;padding:32px 0 64px;
+  color:var(--about-ink)
+}
+.about-shell .about-hero{
+  display:grid;grid-template-columns:1.15fr .85fr;min-height:360px;overflow:hidden;
+  border:1px solid var(--about-line);border-radius:22px;background:var(--about-surface)
+}
+.about-hero-copy{padding:clamp(28px,5vw,76px);align-self:center}
+.about-shell .about-kicker{
+  display:block;color:var(--about-accent);font:750 11px/1.4 system-ui,sans-serif;
+  letter-spacing:.16em;text-transform:uppercase
+}
+.about-hero h1{
+  font:750 clamp(43px,5.7vw,88px)/.98 var(--type-sans,system-ui,sans-serif);
+  letter-spacing:-.065em;margin:20px 0;color:var(--about-ink)
+}
+.about-shell p{font-size:clamp(15px,1.15vw,18px);line-height:1.7;color:var(--about-muted)}
+.about-hero-copy p{max-width:540px;margin:0 0 24px}
+.about-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.about-shell .about-primary,.about-shell .about-secondary{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;
+  padding:0 19px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px
+}
+.about-shell .about-primary{background:#29231f;color:#fff5ea;border:1px solid #29231f}
+.about-shell .about-secondary{color:var(--about-ink);border:1px solid var(--about-line)}
+.about-identity{
+  position:relative;display:grid;place-items:center;overflow:hidden;min-height:280px;
+  background:radial-gradient(ellipse at 45% 35%,#574236,#27211e 67%,#1e1b19)
+}
+.about-identity img{position:relative;width:clamp(90px,13vw,190px);height:auto;z-index:1;filter:drop-shadow(0 12px 24px #0003)}
+.about-orbit{
+  position:absolute;width:75%;aspect-ratio:1;border:1px solid #eeb18a38;border-radius:50%;
+  box-shadow:0 0 0 30px #eeb18a0b,0 0 0 60px #eeb18a0a,0 0 0 90px #eeb18a08
+}
+.about-identity-caption{
+  position:absolute;bottom:18px;left:22px;right:22px;display:flex;justify-content:space-between;
+  color:#e9c2a8;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase
+}
+.about-overview{
+  display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(20px,5vw,80px);
+  padding:clamp(34px,5vw,70px) 0;border-bottom:1px solid var(--about-line)
+}
+.about-shell h2{font:750 clamp(26px,3vw,44px)/1.12 var(--type-sans,system-ui,sans-serif);letter-spacing:-.045em;margin:10px 0}
+.about-overview p{margin:0 0 10px;max-width:760px}
+.about-collections{padding:clamp(34px,5vw,70px) 0}
+.about-section-heading{margin-bottom:22px}
+.about-collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.about-collection-grid a{
+  display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:110px;
+  border:1px solid var(--about-line);border-radius:15px;background:var(--about-surface);
+  color:var(--about-ink);text-decoration:none;padding:19px;transition:border-color .2s,transform .2s
+}
+.about-collection-grid a:hover{border-color:#bd8058;transform:translateY(-2px)}
+.about-collection-grid strong{font-size:18px;letter-spacing:-.025em}
+.about-collection-grid span{display:flex;justify-content:space-between;color:var(--about-muted);font-size:13px}
+.about-collection-grid b{color:var(--about-accent)}
+.about-contact{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding:clamp(22px,3vw,42px);background:var(--about-surface);border:1px solid var(--about-line);border-radius:18px
+}
+.about-contact p{margin:0}
+.about-shell a:focus-visible{outline:2px solid #bd8058;outline-offset:3px}
+html[data-theme=dark] body.about-page .about-shell{
+  --about-ink:#f4eee8;--about-muted:#c3b7ae;--about-line:#49413b;
+  --about-surface:#252220;--about-accent:#fcba8a
+}
+html[data-theme=dark] .about-shell .about-primary{background:#fcba8a;color:#211c19;border-color:#fcba8a}
+@media(max-width:760px){
+  body.about-page .about-shell{width:calc(100% - 28px);padding:16px 0 36px}
+  .about-shell .about-hero,.about-overview{grid-template-columns:1fr}
+  .about-identity{min-height:220px}
+  .about-identity img{width:88px}
+  .about-orbit{width:155px}
+  .about-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-collection-grid a{padding:14px;min-height:100px;gap:14px}
+  .about-collection-grid strong{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.about-collection-grid a{transition:none;transform:none}}
