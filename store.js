@@ -96,13 +96,13 @@ function renderProductPage(){
   let index=0,selected='',selectedOption='',quantity=1,zoomed=false;
   const sale=discountLabel(p),price=effectivePrice(p),isService=p.category==='services';
   dialog.innerHTML=`<div class="detail-shell">
-    <div class="detail-topbar"><div class="detail-breadcrumb"><span>Shop</span><span aria-hidden="true">›</span><span>${esc(sectionLabel(p.category))}</span>${p.subcategory?`<span aria-hidden="true">›</span><span>${esc(p.subcategory)}</span>`:''}</div><a class="detail-back-link" href="shop.html">← Back to shop</a></div>
+    <div class="detail-topbar"><div class="detail-breadcrumb"><span>Shop</span><span aria-hidden="true">›</span><span>${esc(sectionLabel(p.category))}</span>${p.subcategory?`<span aria-hidden="true">›</span><span>${esc(p.subcategory)}</span>`:''}</div><a class="detail-back-link" href="shop.html"><span aria-hidden="true">←</span> Back to shop</a></div>
     <div class="detail-layout">
       <section class="detail-media ${isLogoArtwork(p)?'network-logo':''}" aria-label="Product images">
-        <div class="product-detail-gallery"><div class="finish-preview" hidden><span></span><small>Photo coming soon for this finish</small></div><button type="button" class="detail-image-zoom" aria-label="Enlarge product image" aria-pressed="false"><img src="${esc(images[0]||'')}" alt="${esc(p.name)} photo 1"></button>
+        <div class="product-detail-gallery"><div class="finish-preview" hidden><span></span><small>Photo coming soon for this finish</small></div><button type="button" class="detail-image-zoom" aria-label="Enlarge product image" aria-pressed="false"><img src="${esc(images[0]||'')}" alt="${esc(p.name)} photo 1" loading="eager" decoding="async" fetchpriority="high"></button>
         ${sale?`<span class="detail-sale-badge">${esc(sale)}</span>`:''}
         ${images.length>1?`<button class="gallery-arrow previous" type="button" data-gallery="-1" aria-label="Previous image">‹</button><button class="gallery-arrow next" type="button" data-gallery="1" aria-label="Next image">›</button><span class="gallery-counter" aria-live="polite"></span>`:''}</div>
-        ${images.length>1?`<div class="detail-thumbnails" role="group" aria-label="Choose product photo">${images.map((url,i)=>`<button type="button" data-thumb="${i}" aria-label="Show photo ${i+1}" aria-pressed="${i===0}"><img src="${esc(url)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+        ${images.length>1?`<div class="detail-thumbnails" role="group" aria-label="Choose product photo">${images.map((url,i)=>`<button type="button" data-thumb="${i}" aria-label="Show photo ${i+1}" aria-pressed="${i===0}"><img src="${esc(url)}" alt="" loading="eager" decoding="async" fetchpriority="low"></button>`).join('')}</div>`:''}
         <p class="detail-image-hint">Full image shown · Tap for an optional close-up</p>
       </section>
       <section class="product-detail-copy">
@@ -124,6 +124,12 @@ function renderProductPage(){
       </aside>
     </div></div>`;
   const gallery=dialog.querySelector('.product-detail-gallery'),image=gallery.querySelector('img'),zoom=gallery.querySelector('.detail-image-zoom');
+  // Start all gallery requests together so switching photos can reuse the browser cache.
+  const preloaded=[];
+  if(typeof Image==='function')images.slice(1).forEach(url=>{
+    const photo=new Image();photo.decoding='async';photo.fetchPriority='low';
+    photo.src=url;preloaded.push(photo);
+  });
   const showImage=i=>{
     index=(i+images.length)%images.length;zoom.hidden=false;gallery.querySelector('.finish-preview').hidden=true;zoomed=false;zoom.classList.remove('is-zoomed');zoom.setAttribute('aria-pressed','false');zoom.setAttribute('aria-label','Enlarge product image');
     image.onload=()=>{
