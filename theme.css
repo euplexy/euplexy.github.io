@@ -1,6 +1,15 @@
-.theme-control{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:600 12px/1.2 system-ui,sans-serif;color:inherit}
-.theme-control select{font:inherit;border:1px solid #c8b8ad;border-radius:8px;background:#fff;color:#25201c;padding:7px 5px;cursor:pointer;max-width:84px}
-.theme-control select:focus-visible{outline:2px solid #ac6740;outline-offset:2px}
+.theme-toggle{
+  display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+  padding:0;border:1px solid #e2d5c9;border-radius:13px;background:#fff8f1;
+  color:#69452e;cursor:pointer;transition:background .2s,border-color .2s,transform .2s
+}
+.theme-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .theme-sun{display:none}
+html[data-theme=dark] .theme-toggle{background:#332a24;color:#ffd2af;border-color:#72563f}
+html[data-theme=dark] .theme-toggle .theme-sun{display:block}
+html[data-theme=dark] .theme-toggle .theme-moon{display:none}
+.theme-toggle:hover{border-color:#bd8058;transform:translateY(-1px)}
+.theme-toggle:focus-visible{outline:2px solid #bd8058;outline-offset:3px}
 html[data-theme=dark] body.marketplace-page{background:#161616;color:#f3eee9;--text:#f3eee9;--muted:#bbb2ab;--line:#44403c}
 html[data-theme=dark] body.marketplace-page :is(.site-header,.market-category-nav,.account-category-nav){background:#22201e;color:#f3eee9;border-color:#48413c}
 html[data-theme=dark] body.marketplace-page :is(.market-about-top,.market-account-top,.store-location,.nav-links a,.theme-control){color:#f1e9e2}
@@ -54,13 +63,6 @@ body.marketplace-page .detail-media.network-logo .product-detail-gallery{backgro
 .admin-product img,.color-photo-preview{object-fit:contain;background:#fff}
 .admin-photo-previews{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .admin-photo-previews img{width:70px;height:70px;object-fit:contain;background:#fff;border:1px solid #b9aaa0;border-radius:8px}
-@media(max-width:800px){
-  body.marketplace-page .site-header:has(.market-search){grid-template-columns:minmax(74px,1fr) auto auto auto 44px!important}
-  body.marketplace-page .site-header:has(.market-search) .theme-control{grid-column:4;grid-row:1;gap:0}
-  body.marketplace-page .site-header:has(.market-search) .theme-control span{display:none}
-  body.marketplace-page .site-header:has(.market-search) .icon-button{grid-column:5;grid-row:1}
-  body.marketplace-page .site-header:has(.market-search) .theme-control select{font-size:11px;max-width:65px;padding:6px 2px}
-}
 @media(max-width:390px){
   body.marketplace-page .site-header:has(.market-search){gap:4px!important;padding-inline:8px!important}
   body.marketplace-page .site-header:has(.market-search) .market-about-top,

@@ -1,6 +1,33 @@
 /* Phone and tablet layout adjustments, loaded after the storefront styles. */
 .mobile-add{display:none}
 
+/* Give the theme and cart their own touch targets in the header grid. */
+@media(max-width:1050px){
+  body.marketplace-page .site-header:has(.market-search){
+    grid-template-columns:minmax(36px,1fr) auto auto 44px 44px!important;
+    column-gap:8px!important
+  }
+  body.marketplace-page .site-header:has(.market-search) .theme-toggle{
+    grid-column:4;grid-row:1;width:44px;height:44px;min-width:44px
+  }
+  body.marketplace-page .site-header:has(.market-search) .header-actions .icon-button{
+    grid-column:5;grid-row:1;width:44px;height:44px;min-width:44px;
+    position:relative;justify-self:end;border-radius:13px
+  }
+  body.marketplace-page .site-header:has(.market-search) .header-actions .icon-button svg{
+    width:21px;height:21px;transform:translate(-2px,2px)
+  }
+  body.marketplace-page .site-header .cart-count{
+    top:2px;right:2px;width:16px;height:16px;font-size:9px;
+    border:1px solid #fff8f1;pointer-events:none
+  }
+  body.marketplace-page .site-header .cart-count[hidden]{display:none!important}
+  html[data-theme=dark] body.marketplace-page .site-header .cart-count{border-color:#302c29;color:#211c19}
+}
+@media(max-width:390px){
+  body.marketplace-page .site-header:has(.market-search){column-gap:5px!important}
+}
+
 @media(max-width:800px){
   body.marketplace-page{overflow-x:clip}
   body.marketplace-page .site-header:has(.market-search){
