@@ -97,3 +97,21 @@ html[data-theme=dark] body.marketplace-page #shop .shop-discover-link:hover{back
   .shop-discover-copy strong{font-size:13px}
   .shop-discover-chevron{display:none}
 }
+
+/* Euplexy watermark behind each storefront link */
+body.marketplace-page #shop .shop-discover-link{
+  position:relative;isolation:isolate;overflow:hidden
+}
+body.marketplace-page #shop .shop-discover-link::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  right:32px;bottom:-19px;width:94px;height:94px;
+  background:url("public/euplexy-symbol.png") center / contain no-repeat;
+  opacity:.15
+}
+html[data-theme=dark] body.marketplace-page #shop .shop-discover-link::after{opacity:.22}
+@media(max-width:600px){
+  body.marketplace-page #shop .shop-discover-link::after{
+    right:-12px;bottom:-12px;width:62px;height:62px;opacity:.11
+  }
+  html[data-theme=dark] body.marketplace-page #shop .shop-discover-link::after{opacity:.16}
+}

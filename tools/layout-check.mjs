@@ -61,6 +61,8 @@ try{
     const layout=await ev("(()=>{let n=document.querySelector('.category-list');return {page:document.documentElement.scrollWidth,viewport:innerWidth,nav:n.scrollWidth,navWidth:n.clientWidth,wrap:getComputedStyle(n).flexWrap,bar:getComputedStyle(n).scrollbarWidth}})()");
     const panel=await ev("(()=>{const n=document.querySelector('.shop-discover');const a=[...n.querySelectorAll('a')].map(x=>x.getBoundingClientRect().width);return {count:a.length,difference:Math.abs(a[0]-a[1])}})()");
     assert.equal(panel.count,2);assert.ok(panel.difference<2,JSON.stringify(panel));
+    const watermark=await ev("getComputedStyle(document.querySelector('.shop-discover-link'),'::after').backgroundImage");
+    assert.ok(watermark.includes('euplexy-symbol.png'),'Shop panels should show the Euplexy watermark');
 
     const image=await ev("(()=>{const i=document.querySelector('.product-image-link img'),s=getComputedStyle(i);return {fit:s.objectFit,background:s.backgroundColor}})()");
     assert.equal(image.fit,'contain');assert.equal(image.background,'rgb(255, 255, 255)');
