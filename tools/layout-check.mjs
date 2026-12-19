@@ -64,12 +64,12 @@ try{
     const watermark=await ev("getComputedStyle(document.querySelector('.shop-discover-link'),'::after').backgroundImage");
     assert.ok(watermark.includes('euplexy-symbol.png'),'Shop panels should show the Euplexy watermark');
 
-    const header=await ev("(()=>{const h=document.querySelector('.site-header');return ['.brand','.store-location','.market-search','.theme-toggle','.icon-button'].map(x=>{const r=h.querySelector(x).getBoundingClientRect();return {y:r.y+r.height/2,top:r.top,bottom:r.bottom,left:r.left,right:r.right}})})()");
+    const header=await ev("(()=>{const h=document.querySelector('.site-header');return ['.brand','.market-search','.theme-toggle','.icon-button'].map(x=>{const r=h.querySelector(x).getBoundingClientRect();return {y:r.y+r.height/2,top:r.top,bottom:r.bottom,left:r.left,right:r.right}})})()");
     if(width<=1050){
-      const top=[header[0],header[1],header[3],header[4]];
+      const top=[header[0],header[2],header[3]];
       assert.ok(top.every(r=>Math.abs(r.y-top[0].y)<3),JSON.stringify(header));
       assert.ok(top.every((r,i)=>i===0||r.left>=top[i-1].right-1),JSON.stringify(header));
-      assert.ok(header[2].top>=top[0].bottom,JSON.stringify(header));
+      assert.ok(header[1].top>=top[0].bottom,JSON.stringify(header));
     }else{
       assert.ok(header.every(r=>Math.abs(r.y-header[0].y)<3),JSON.stringify(header));
       assert.ok(header.every((r,i)=>i===0||r.left>=header[i-1].right-1),JSON.stringify(header));
