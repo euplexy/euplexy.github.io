@@ -21,8 +21,9 @@
     const button=document.getElementById('euplexy-theme-toggle');
     if(button){
       button.value=preference;
-      button.setAttribute('aria-label','Color theme');
-      button.title='Color theme';
+      button.dataset.mode=preference;
+      button.setAttribute('aria-label','Color theme: '+preference);
+      button.title='Color theme: '+preference;
     }
   }
   apply();

@@ -19,7 +19,7 @@ test('theme follows the device until a preference is saved',()=>{
 
 test('theme dropdown saves preferences and follows system mode',()=>{
   const html={dataset:{},style:{}},stored=new Map(),events={};
-  const select={attributes:{},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,fn){this[k]=fn}};
+  const select={attributes:{},dataset:{},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,fn){this[k]=fn}};
   const cart={},actions={querySelector:()=>cart,insertBefore:(b,c)=>{assert.equal(b,select);assert.equal(c,cart)}};
   const header={querySelector:()=>actions};
   let mounted=false;
@@ -31,7 +31,8 @@ test('theme dropdown saves preferences and follows system mode',()=>{
     localStorage:{getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v)},
     window:{addEventListener(){}}});
   events.DOMContentLoaded();
-  assert.equal(select.attributes['aria-label'],'Color theme');
+  assert.equal(select.attributes['aria-label'],'Color theme: system');
+  assert.equal(select.dataset.mode,'system');
   assert.equal(select.value,'system');
   select.value='dark';select.change();
   assert.equal(html.dataset.theme,'dark');
