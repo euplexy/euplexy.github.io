@@ -276,7 +276,7 @@ window.EuplexyShopping={
   add:(id,color,quantity,option)=>addToCart(id,color||'',quantity,false,option||''),
   price:(id,option)=>effectivePrice(products.find(p=>p.id===Number(id)),option),
   cart:()=>cart.map(row=>{const p=products.find(x=>x.id===row.id);return p?{
-    name:p.name,color:row.color||'',option:row.option||'',quantity:row.quantity,price:effectivePrice(p,row.option)}:null}).filter(Boolean),
+    name:p.name,image:p.image,colorImages:p.colorImages,color:row.color||'',option:row.option||'',quantity:row.quantity,price:effectivePrice(p,row.option)}:null}).filter(Boolean),
   checkout(){
     if(!cart.length)return false;
     showCheckout=true;completedOrder=null;checkoutNotice='';checkoutAuthMode='login';

@@ -351,3 +351,52 @@ body.marketplace-page .pay-button:hover,body.marketplace-page .checkout-auth-for
 .finish-preview[hidden],.detail-image-zoom[hidden] {display:none!important}
 .finish-preview span {display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.45),transparent 48%,rgba(0,0,0,.25)),var(--finish-color);font-size:0;box-shadow:0 5px 18px #0002}
 .finish-preview small {padding:0 12px;text-align:center}
+
+/* Shopping assistant */
+#euplexy-chat{
+  --surface:#fff;--canvas:#f7f6f4;--edge:#e2ded9;--text:#211e1b;--secondary:#605952;
+  width:min(384px,calc(100vw - 24px));border:1px solid var(--edge);border-radius:20px;
+  box-shadow:0 15px 55px #150e082b,0 2px 8px #150e0814;font:14px/1.45 Arial,sans-serif
+}
+html[data-theme=dark] #euplexy-chat{--surface:#2e2b29;--canvas:#1d1b1a;--edge:#484340;--text:#fff9f4;--secondary:#d5cac0}
+#euplexy-chat .chat-header{padding:14px 16px;gap:12px;background:#191817;border:0;color:#fff}
+#euplexy-chat .chat-avatar{background:#37302b;border-radius:50%;width:40px;height:40px}
+#euplexy-chat .chat-avatar img{width:24px}
+#euplexy-chat .chat-header strong{letter-spacing:-.025em;line-height:1.3}
+#euplexy-chat .chat-header small{color:#e2d5cb;font-size:12px}
+#euplexy-chat .chat-close{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:#ffffff12}
+#euplexy-chat svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#euplexy-chat .chat-messages{background:var(--canvas);gap:12px;padding:14px;color:var(--text)}
+#euplexy-chat .chat-bubble.bot{background:none;border:0;padding:2px;max-width:100%;font-size:15px;color:var(--text)}
+#euplexy-chat .chat-bubble.user{font-size:13px;padding:8px 12px}
+#euplexy-chat .chat-options{gap:8px}
+#euplexy-chat :is(.chat-options button,.chat-link,.chat-order-progress,.chat-product){
+  color:var(--text);background:var(--surface);border:1px solid var(--edge);border-radius:12px;min-height:42px;
+  font:600 13px/1.35 Arial,sans-serif
+}
+#euplexy-chat .chat-home button{min-height:62px;gap:7px;justify-content:flex-start;text-align:left;padding:10px}
+#euplexy-chat .chat-home svg{color:var(--secondary);width:18px}
+#euplexy-chat .chat-options .chat-primary{background:#fcba8a;color:#211a16;border-color:#fcba8a}
+#euplexy-chat .chat-primary svg{color:inherit}
+#euplexy-chat :is(.chat-options button,.chat-link):is(:hover,:focus-visible){border-color:#dc8a51;box-shadow:inset 0 0 0 1px #dc8a51}
+#euplexy-chat .chat-options .chat-product{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:flex-start;
+  gap:12px;text-align:left;padding:9px;overflow-wrap:anywhere
+}
+#euplexy-chat .chat-product img{background:white;object-fit:contain;border-radius:8px;width:60px;height:60px;padding:3px;flex:none}
+#euplexy-chat .chat-product span{display:grid;gap:3px;min-width:0}
+#euplexy-chat .chat-product strong{font-size:14px;letter-spacing:-.015em}
+#euplexy-chat .chat-product small{color:var(--secondary);font-size:12px}
+#euplexy-chat .chat-product b{font-size:13px;color:#8b491e}
+html[data-theme=dark] #euplexy-chat .chat-product b{color:#ffc79f}
+#euplexy-chat button.chat-product:after{content:"";width:7px;height:7px;flex:none;margin:0 6px 0 auto;border:solid var(--secondary);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+#euplexy-chat .chat-order-progress select{background:var(--canvas);color:var(--text);border-color:var(--edge)}
+#euplexy-chat .chat-order-progress li{color:var(--secondary)}
+#euplexy-chat .chat-order-progress li.current{color:var(--text);font-weight:700}
+#euplexy-chat .chat-order-progress li.complete{color:#287344}
+html[data-theme=dark] #euplexy-chat .chat-order-progress li.complete{color:#95d6ac}
+@media(max-width:370px){
+ #euplexy-chat .chat-home button{flex-direction:column;justify-content:center;text-align:center;padding:7px;font-size:12px}
+ #euplexy-chat .chat-header{padding:10px;gap:8px}
+ #euplexy-chat .chat-header strong{font-size:15px}
+}

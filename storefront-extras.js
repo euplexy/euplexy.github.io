@@ -45,7 +45,7 @@
   launcher.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg><span>Chat</span>';
   const panel=document.createElement('section');panel.id='euplexy-chat';panel.className='chat-panel';panel.hidden=true;
   panel.setAttribute('aria-label','Euplexy Assistant');
-  panel.innerHTML='<header class="chat-header"><span class="chat-avatar" aria-hidden="true">E</span><div><strong>Euplexy Assistant</strong><small>Shopping help · Automated replies</small></div><button type="button" class="chat-close" aria-label="Close chat">×</button></header><div class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>';
+  panel.innerHTML='<header class="chat-header"><span class="chat-avatar" aria-hidden="true"><img src="public/euplexy-symbol.png" alt=""></span><div><strong>Euplexy Assistant</strong><small>Automated shopping support</small></div><button type="button" class="chat-close" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>';
   document.body.append(launcher,panel);
   const messages=panel.querySelector('.chat-messages');
   function scroll(){messages.scrollTop=messages.scrollHeight}
@@ -100,17 +100,46 @@
     if(!event.detail)messages.querySelectorAll('.chat-order-progress').forEach(node=>node.remove());
   });
 
-  function options(items){
+  function productRow(node,product,color='',detail='',amount=product.displayPrice){
+    node.classList.add('chat-product');
+    const img=document.createElement('img');
+    img.alt='';img.width=60;img.height=60;img.referrerPolicy='no-referrer';
+    const variant=color&&Object.hasOwn(product.colorImages||{},color)?product.colorImages[color]:'';
+    const sources=[...new Set([variant,product.image,product.images?.[0],'public/euplexy-symbol.png'].filter(Boolean))];
+    function load(){
+      const src=sources.shift();
+      if(src)img.src=src;
+      else img.hidden=true;
+    }
+    img.onerror=load;load();
+    const copy=document.createElement('span');
+    const title=document.createElement('strong');title.textContent=product.name;copy.append(title);
+    if(detail){const info=document.createElement('small');info.textContent=detail;copy.append(info)}
+    const cost=document.createElement('b');cost.textContent=amount>0?price(amount):'Price unavailable';
+    copy.append(cost);node.append(img,copy);
+  }
+  function options(items,previews=[],home=false){
     messages.querySelectorAll('.chat-options').forEach(node=>node.remove());
     const group=document.createElement('div');group.className='chat-options';group.setAttribute('aria-label','Choose an answer');
-    items.forEach(([label,action,swatch])=>{
+    if(home)group.classList.add('chat-home');
+    const prompt=messages.lastElementChild;
+    for(const args of previews){
+      const row=document.createElement('div');productRow(row,...args);group.append(row);
+    }
+    items.forEach(([label,action,swatch,product],index)=>{
       const button=document.createElement('button');button.type='button';
-      if(swatch){
+      if(product)productRow(button,product);
+      else if(swatch){
         button.className='chat-color-choice';button.setAttribute('aria-label',label);button.title=label;
         const dot=document.createElement('span');dot.className='color-swatch';dot.setAttribute('aria-hidden','true');
         const color=window.EuplexyColors.value(label);if(color)dot.style.backgroundColor=color;else dot.classList.add('unknown-color');
         button.append(dot);
       }else button.textContent=label;
+      if((home&&index===0)||['Checkout','Add to cart'].includes(label))button.classList.add('chat-primary');
+      if(home){
+        const paths=['M4 7h16l1 14H3zM8 9V6a4 4 0 0 1 8 0v3','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10','M2 17V5h12v12H7m7 0h2m4 0h2v-6l-4-3h-4M7 17a2 2 0 1 0-4 0 2 2 0 1 0 4 0m13 0a2 2 0 1 0-4 0 2 2 0 1 0 4 0','M2 5h20v14H2zM2 10h20M6 15h4','M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v6m0-10v.5','M3 15v-3a9 9 0 1 1 18 0v5q0 4-6 4M3 12h4v6H3zM21 12h-4v6h4z'];
+        button.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[index]+'"/></svg>');
+      }
       button.onclick=()=>{
         group.remove();
         if(swatch){
@@ -124,6 +153,9 @@
       };group.append(button);
     });
     messages.append(group);scroll();
+    if(prompt&&group.offsetHeight+prompt.offsetHeight+36>messages.clientHeight){
+      messages.scrollTop+=prompt.getBoundingClientRect().top-messages.getBoundingClientRect().top-12;
+    }
   }
   function mainMenu(){
     options([
@@ -133,7 +165,7 @@
       ['My account',()=>{message('Open My Account to sign in, create an account or reset your password.');link('Open My Account','account.html');back()}],
       ['About us',()=>{message('Learn about Euplexy, our store in Ghana and the collections we offer.');link('Open About Us','about.html');back()}],
       ['Contact support',()=>{message('The Euplexy team can assist you on WhatsApp.');link('Chat on WhatsApp','https://wa.me/233509936719',true);back()}]
-    ]);
+    ],[],true);
   }
   function back(){options([['Main menu',mainMenu]])}
   const pageSize=6;
@@ -146,11 +178,12 @@
       link('Start an order in the shop',new URL('shop.html',document.baseURI).href+'?assistant=order');back();return;
     }
     message('Loading available products…');
+    const pending=messages.lastElementChild;
     try{
-      shopProducts=await shop.catalogue();
+      shopProducts=await shop.catalogue();pending.remove();
       if(!shopProducts.length){message('There are no products available right now.');back();return}
       orderSections();
-    }catch{message('I couldn’t load the catalogue. Please try again.');options([['Try again',startOrder],['Main menu',mainMenu]])}
+    }catch{pending.remove();message('I couldn’t load the catalogue. Please try again.');options([['Try again',startOrder],['Main menu',mainMenu]])}
   }
   function orderSections(){
     message('Choose a section to order from.');
@@ -164,7 +197,7 @@
     const last=Math.max(0,Math.ceil(list.length/pageSize)-1),index=Math.min(page,last);
     message('Choose a product · Page '+(index+1)+' of '+(last+1));
     const choices=list.slice(index*pageSize,(index+1)*pageSize).map(p=>[
-      p.name+' · '+price(p.displayPrice),()=>chooseProduct(p,category,index)
+      p.name+' · '+price(p.displayPrice),()=>chooseProduct(p,category,index),false,p
     ]);
     if(index>0)choices.push(['Previous products',()=>orderPage(category,index-1)]);
     if(index<last)choices.push(['More products',()=>orderPage(category,index+1)]);
@@ -173,26 +206,26 @@
   function chooseProduct(product,category,page){
     const colors=Array.isArray(product.colors)?product.colors:[];
     if(colors.length){
-      message('Choose a color for '+product.name+'.');
+      message('Choose a colour.');
       options([...colors.map(color=>[color,()=>chooseOption(product,color,category,page),true]),
-        ['Back to products',()=>orderPage(category,page)]]);return;
+        ['Back to products',()=>orderPage(category,page)]],[[product]]);return;
     }
     chooseOption(product,'',category,page);
   }
   function chooseOption(product,color,category,page){
     const values=Array.isArray(product.optionValues)?product.optionValues:[];
     if(!values.length){chooseQuantity(product,color,category,page,'');return}
-    message('Choose an option for '+product.name+'.');
+    message('Choose an option.');
     options([...values.map(option=>[option,()=>chooseQuantity(product,color,category,page,option)]),
-      ['Back to products',()=>orderPage(category,page)]]);
+      ['Back to products',()=>orderPage(category,page)]],[[product,color,color]]);
   }
   function chooseQuantity(product,color,category,page,option){
-    message('How many '+product.name+' would you like?');
+    message('How many would you like?');
     options([... [1,2,3,4,5,10,20].map(qty=>[String(qty),()=>confirmItem(product,color,qty,category,page,option)]),
-      ['Back to products',()=>orderPage(category,page)]]);
+      ['Back to products',()=>orderPage(category,page)]],[[product,color,[color,option].filter(Boolean).join(' · '),shopping().price(product.id,option)]]);
   }
   function confirmItem(product,color,quantity,category,page,option){
-    message(product.name+(color?' · '+color:'')+(option?' · '+option:'')+' × '+quantity+' · '+price(shopping().price(product.id,option)*quantity));
+    message('Review your selection.');
     options([['Add to cart',()=>{
       if(!shopping()?.add(product.id,color,quantity,option)){
         message('This item could not be added. Check the available color or the limit of 20 per item.');
@@ -200,14 +233,14 @@
       }
       message('Added to your cart. What would you like to do next?');
       options([['Checkout',openCheckout],['Review cart',reviewCart],['Add another product',orderSections],['Main menu',mainMenu]]);
-    }],['Back to products',()=>orderPage(category,page)]]);
+    }],['Back to products',()=>orderPage(category,page)]],[[product,color,[color,option,'Qty '+quantity].filter(Boolean).join(' · '),shopping().price(product.id,option)*quantity]]);
   }
   function reviewCart(){
     const rows=shopping()?.cart()||[];
     if(!rows.length){message('Your cart is empty.');options([['Choose a product',startOrder],['Main menu',mainMenu]]);return}
-    message(rows.map(row=>row.name+(row.color?' · '+row.color:'')+(row.option?' · '+row.option:'')+' × '+row.quantity+' — '+price(row.price*row.quantity)).join('\n'));
-    message('Subtotal: '+price(rows.reduce((sum,row)=>sum+row.price*row.quantity,0)));
-    options([['Checkout',openCheckout],['Add another product',orderSections],['Main menu',mainMenu]]);
+    message('Cart subtotal · '+price(rows.reduce((sum,row)=>sum+row.price*row.quantity,0)));
+    options([['Checkout',openCheckout],['Add another product',orderSections],['Main menu',mainMenu]],
+      rows.map(row=>[row,row.color,[row.color,row.option,'Qty '+row.quantity].filter(Boolean).join(' · '),row.price*row.quantity]));
   }
   function openCheckout(){
     if(!shopping()?.cart().length){reviewCart();return}
@@ -230,7 +263,7 @@
     const compact=viewBottom-safeTop<220;
     panel.classList.toggle('is-compact',compact);
     const bottom=viewBottom-(compact?8:64);
-    const top=compact?viewTop+8:Math.max(safeTop,bottom-380);
+    const top=compact?viewTop+8:Math.max(safeTop,bottom-470);
     panel.style.setProperty('--chat-top',top+'px');
     panel.style.setProperty('--chat-height',Math.max(0,bottom-top)+'px');
   }
@@ -243,7 +276,7 @@
     panel.querySelector('.chat-close').focus();
     if(!messages.children.length){
       let returning=false;try{returning=sessionStorage.getItem('euplexy-bot-welcomed')==='1';sessionStorage.setItem('euplexy-bot-welcomed','1')}catch{}
-      message(returning?'Welcome back! How can I help today?':'Welcome to Euplexy! 👋 Choose an option below and I’ll help you find what you need.');
+      message(returning?'Welcome back! How can I help today?':'Welcome to Euplexy. How can I help?');
       mainMenu();
     }
   }
