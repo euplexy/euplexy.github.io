@@ -123,3 +123,10 @@ html[data-theme=dark] body.marketplace-page #shop .shop-discover-link::after{opa
   }
   html[data-theme=dark] body.marketplace-page #shop .shop-discover-link::after{opacity:.15}
 }
+
+@media(max-width:480px){
+  body.marketplace-page #shop .shop-discover-link{min-height:58px;gap:7px;padding:10px 8px}
+  .shop-discover-copy small{display:none}
+  .shop-discover-copy strong{font-size:13px;line-height:1.25}
+  .shop-discover-icon{border-radius:50%;height:28px;width:28px;flex-basis:28px}
+}
