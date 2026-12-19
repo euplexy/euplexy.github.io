@@ -9,43 +9,58 @@ html[data-theme=dark] .about-page{--page:#191817;--type:#fffaf6;--copy:#d2c9c2;-
 .about-shell .about-label{display:flex;gap:12px;align-items:center;font:700 12px/1.4 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--type)}
 .about-label:before{content:"";width:30px;height:3px;background:#f4a772}
 .about-hero{display:grid;grid-template-columns:1fr 46%;column-gap:6%;align-items:center;padding:clamp(36px,5vw,80px) 0}
-.about-print{display:grid;place-items:center;isolation:isolate;overflow:hidden;background:#ffbf92;min-height:100%;aspect-ratio:1.24;width:100%}
-.about-stamp{position:relative;width:49%;transform:rotate(-12deg) translate(5%,-6%)}
-.about-stamp img{display:block;width:100%;filter:brightness(0.13)}
-.about-stamp:before,.about-stamp:after{content:"";position:absolute;inset:0;mask:url(public/euplexy-symbol.png) center/contain no-repeat;background:#fff1df;transform:translate(-7%,6%);z-index:-1}
-.about-stamp:before{background:#dc7843;transform:translate(-14%,12%)}
-@media(prefers-reduced-motion:no-preference){
-  .about-stamp{animation:stamp 7s ease-in-out infinite}
-  @keyframes stamp{50%{transform:translate(4%,-8%) rotate(-6deg)}}
-}
 .about-shell a,.about-end a{color:inherit;text-decoration:none!important;font-weight:700;display:flex;align-items:center;gap:12px}
 .about-shell a svg{width:21px;height:21px;flex:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;margin-left:auto;transition:transform .2s}
 .about-shell a:hover svg{transform:translateX(4px)}
 .about-shell .about-cta{background:var(--type);color:var(--page);padding:13px 22px;width:fit-content;gap:25px;font-size:15px;margin-top:28px;border-radius:6px}
 .about-shell .about-cta:hover{background:#fcba8a;color:#181615}
-.about-directory{padding:40px 0 56px;border-top:1px solid var(--rule)}
-.about-collection-grid{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);column-column-gap:4%}
-.about-collection-grid a{padding:16px 6px 16px 0;border-bottom:1px solid var(--rule);letter-spacing:-.025em;font-size:17px}
-.about-collection-grid img{object-fit:contain;background:white;border-radius:5px;padding:4px}
-.about-help{display:flex;align-items:center;justify-content:space-between;gap:32px;background:#ffcca7;color:#201914;padding:clamp(24px,4vw,55px)}
-.about-help :is(h2,p){color:inherit}
-.about-help p{margin-top:12px}
-.about-help a{padding:10px 0;gap:36px;border-bottom:1px solid #20191455}
+.about-showcase{display:grid;grid-template-columns:56fr 44fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:1.26;isolation:isolate}
+.about-shell .about-showcase a{position:relative;display:grid;place-items:center;overflow:hidden;background:#f6e9df;color:#211a16;isolation:isolate}
+.about-showcase a:first-child{grid-row:span 2;background:#ffcbab}
+.about-showcase a:last-child{background:#e5e6e6}
+.about-showcase img{position:absolute;width:90%;height:78%;object-fit:contain;top:6%;mix-blend-mode:multiply}
+.about-showcase a:first-child img{width:108%;max-width:none;transform:rotate(-14deg)}
+.about-showcase span{position:absolute;bottom:12px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.about-showcase span:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.about-directory{padding:36px 0 54px;border-top:1px solid var(--rule)}
+.directory-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.directory-heading a{font-size:14px;gap:7px}
+.about-collection-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:32px}
+.about-shell .about-collection-grid a{flex-direction:column;text-align:center;line-height:1.25;font-size:16px;letter-spacing:-.02em}
+.about-collection-grid span{width:min(100%,148px);aspect-ratio:1;display:grid;place-items:center;background:white;border-radius:50%;border:1px solid var(--rule);overflow:hidden}
+.about-collection-grid img{width:74%;height:74%;object-fit:contain;min-height:0}
+.about-collection-grid a:hover span{border-color:#efab7b}
+@media(prefers-reduced-motion:no-preference){
+ .about-showcase img,.about-collection-grid img{transition:scale .35s ease}
+ .about-showcase a:hover img,.about-collection-grid a:hover img{scale:1.06}
+}
+.about-help{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;background:#211f1e;padding:clamp(28px,4vw,60px);border-radius:14px}
+html[data-theme=dark] .about-help{background:#272524;border:1px solid #494440}
+.about-shell .about-help h2{color:#fff}
+.about-shell .about-help p{color:#ded7d2;margin-top:14px}
+.help-links{display:grid;gap:10px}
+.about-shell .help-links a{justify-content:center;border:1px solid #817a74;color:#fff;padding:12px 26px;border-radius:8px;font-size:15px}
+.about-shell .help-links a:first-child{background:#fcba8a;color:#211911;border-color:#fcba8a}
+.about-shell .help-links a:hover{background:white;color:#211911}
+.about-shell .help-links svg{margin:0;transform:none}
 .about-page footer.about-end{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:34px 0 100px;background:transparent;font-size:14px}
 .about-end span{margin-right:auto}
+
 @media(max-width:960px){
- .about-collection-grid{grid-template-columns:repeat(2,1fr)}
- .about-hero{grid-template-columns:1fr 40%;column-gap:4%}
+ .about-collection-grid{grid-template-columns:repeat(3,1fr)}
+ .about-showcase{aspect-ratio:1}
 }
 @media(max-width:760px){
  .about-hero,.about-help{display:flex;flex-direction:column;gap:28px;align-items:stretch}
- .about-print{aspect-ratio:1.85;min-height:0}
- .about-stamp{width:34%}
+ .about-showcase{aspect-ratio:1.25;gap:5px}
+ .about-showcase span{font-size:12px;bottom:7px;left:10px;right:10px}
+ .about-showcase img{height:70%;top:4%}
  .about-shell h1{margin:12px 0 18px}
  .about-directory{padding:28px 0 36px}
- .about-collection-grid{grid-template-columns:1fr;margin-top:10px}
- .about-collection-grid a{padding-block:10px}
- .about-collection-grid img{width:54px;height:54px}
+ .directory-heading h2{font-size:clamp(21px,5.8vw,29px)}
+ .directory-heading a{font-size:13px;gap:3px}
+ .about-collection-grid{gap:20px 10px;margin-top:20px}
+ .about-shell .about-collection-grid a{font-size:13px;gap:9px}
  .about-page footer.about-end{gap:14px;font-size:13px}
  .about-end span{width:100%}
 }
