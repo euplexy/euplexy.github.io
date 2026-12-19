@@ -64,3 +64,14 @@ html[data-theme=dark] .about-help{background:#272524;border:1px solid #494440}
  .about-page footer.about-end{gap:14px;font-size:13px}
  .about-end span{width:100%}
 }
+
+.about-assistant{display:grid;grid-template-columns:1fr 1fr;gap:7%;border-top:1px solid var(--rule);padding:clamp(32px,5vw,68px) 0}
+.about-assistant h2{margin:14px 0 24px;max-width:13em;text-wrap:balance}
+.about-assistant button{display:inline-flex;align-items:center;gap:10px;background:#fcba8a;color:#211a16;border:0;border-radius:30px;padding:13px 22px;font:700 15px Arial,sans-serif;cursor:pointer}
+.about-assistant button:hover{background:#ffd1af}
+.about-assistant button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.about-assistant dl{margin:0}
+.about-assistant dt{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.about-assistant dd{margin:3px 0 0;color:var(--copy)}
+.about-assistant dd+dt{margin-top:18px}
+@media(max-width:760px){.about-assistant{grid-template-columns:1fr;gap:24px}}

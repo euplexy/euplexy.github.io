@@ -40,12 +40,12 @@
 (()=>{
   const launcher=document.createElement('button');
   launcher.type='button';launcher.className='chat-launcher';
-  launcher.setAttribute('aria-label','Open Euplexy chat');
+  launcher.setAttribute('aria-label','Open Euplexy Assistant');
   launcher.setAttribute('aria-expanded','false');launcher.setAttribute('aria-controls','euplexy-chat');
-  launcher.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg><span>Chat</span>';
+  launcher.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-5a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3Z"/><path d="M8 11h.1M12 11h.1M16 11h.1"/></svg><span>Assistant</span>';
   const panel=document.createElement('section');panel.id='euplexy-chat';panel.className='chat-panel';panel.hidden=true;
   panel.setAttribute('aria-label','Euplexy Assistant');
-  panel.innerHTML='<header class="chat-header"><span class="chat-avatar" aria-hidden="true"><img src="public/euplexy-symbol.png" alt=""></span><div><strong>Euplexy Assistant</strong><small>Automated shopping support</small></div><button type="button" class="chat-close" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>';
+  panel.innerHTML='<header class="chat-header"><span class="chat-avatar" aria-hidden="true"><img src="public/euplexy-symbol.png" alt=""></span><div><strong>Euplexy Assistant</strong><small>Automated shopping support</small></div><button type="button" class="chat-close" aria-label="Close Euplexy Assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>';
   document.body.append(launcher,panel);
   const messages=panel.querySelector('.chat-messages');
   function scroll(){messages.scrollTop=messages.scrollHeight}
@@ -159,12 +159,12 @@
   }
   function mainMenu(){
     options([
-      ['Order a product',startOrder],['Browse products',browse],['Track my order',async()=>{await trackOrder();back()}],
-      ['Delivery',()=>{message('Euplexy serves Ghana. Enter your region and landmark or location at checkout for physical deliveries. Contact us for delivery timing and fees.');link('Contact on WhatsApp','https://wa.me/233509936719',true);back()}],
+      ['Start an order',startOrder],['Browse the shop',browse],['Track my order',async()=>{await trackOrder();back()}],
+      ['Delivery help',()=>{message('Euplexy serves Ghana. Enter your region and landmark or location at checkout for physical deliveries. Contact us for delivery timing and fees.');link('Contact on WhatsApp','https://wa.me/233509936719',true);back()}],
       ['Payments & vouchers',()=>{message('Sign in and continue to checkout. You can enter a voucher there. Payment instructions are shown after saving your order.');back()}],
       ['My account',()=>{message('Open My Account to sign in, create an account or reset your password.');link('Open My Account','account.html');back()}],
       ['About us',()=>{message('Learn about Euplexy, our store in Ghana and the collections we offer.');link('Open About Us','about.html');back()}],
-      ['Contact support',()=>{message('The Euplexy team can assist you on WhatsApp.');link('Chat on WhatsApp','https://wa.me/233509936719',true);back()}]
+      ['Talk to our team',()=>{message('The Euplexy team can assist you on WhatsApp.');link('Chat on WhatsApp','https://wa.me/233509936719',true);back()}]
     ],[],true);
   }
   function back(){options([['Main menu',mainMenu]])}
@@ -186,7 +186,7 @@
     }catch{pending.remove();message('I couldn’t load the catalogue. Please try again.');options([['Try again',startOrder],['Main menu',mainMenu]])}
   }
   function orderSections(){
-    message('Choose a section to order from.');
+    message('What are you shopping for?');
     const sections=[...new Map(shopProducts.map(p=>[p.category,p.sectionLabel||p.category])).entries()];
     options([['All products',()=>orderPage(null,0)],...sections.map(([key,label])=>[label,()=>orderPage(key,0)]),
       ['Review cart',reviewCart],['Main menu',mainMenu]]);
@@ -231,7 +231,7 @@
         message('This item could not be added. Check the available color or the limit of 20 per item.');
         options([['Choose quantity',()=>chooseQuantity(product,color,category,page,option)],['Review cart',reviewCart]]);return;
       }
-      message('Added to your cart. What would you like to do next?');
+      message('It’s in your cart. Ready to check out?');
       options([['Checkout',openCheckout],['Review cart',reviewCart],['Add another product',orderSections],['Main menu',mainMenu]]);
     }],['Back to products',()=>orderPage(category,page)]],[[product,color,[color,option,'Qty '+quantity].filter(Boolean).join(' · '),shopping().price(product.id,option)*quantity]]);
   }
@@ -271,16 +271,20 @@
   window.addEventListener('scroll',()=>{if(!panel.hidden)fitBelowMenu()},{passive:true});
   window.visualViewport?.addEventListener('resize',()=>{if(!panel.hidden)fitBelowMenu()});
   window.visualViewport?.addEventListener('scroll',()=>{if(!panel.hidden)fitBelowMenu()},{passive:true});
-  function open(){
-    fitBelowMenu();panel.hidden=false;launcher.setAttribute('aria-expanded','true');launcher.setAttribute('aria-label','Close Euplexy chat');
+  let opener=launcher;
+  function open(trigger=launcher){
+    opener=trigger;
+    fitBelowMenu();panel.hidden=false;launcher.setAttribute('aria-expanded','true');launcher.setAttribute('aria-label','Close Euplexy Assistant');
     panel.querySelector('.chat-close').focus();
     if(!messages.children.length){
       let returning=false;try{returning=sessionStorage.getItem('euplexy-bot-welcomed')==='1';sessionStorage.setItem('euplexy-bot-welcomed','1')}catch{}
-      message(returning?'Welcome back! How can I help today?':'Welcome to Euplexy. How can I help?');
+      message(returning?'Welcome back! What’s next on your list?':'Hi, I’m your Euplexy Assistant. Shopping for something new or checking on an order?');
       mainMenu();
     }
   }
-  function close(){panel.hidden=true;launcher.setAttribute('aria-expanded','false');launcher.setAttribute('aria-label','Open Euplexy chat');launcher.focus()}
+  function close(){panel.hidden=true;launcher.setAttribute('aria-expanded','false');launcher.setAttribute('aria-label','Open Euplexy Assistant');opener.focus()}
+  const aboutTrigger=document.querySelector('[data-open-assistant]');
+  if(aboutTrigger)aboutTrigger.onclick=()=>open(aboutTrigger);
   launcher.onclick=()=>panel.hidden?open():close();
   panel.querySelector('.chat-close').onclick=close;
   panel.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
