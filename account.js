@@ -31,7 +31,7 @@
       (orders.length?'<div class="purchase-list">'+orders.map(order=>
         '<article class="purchase-card"><header><div><strong>Order '+esc(order.id)+'</strong><span>'+date(order.createdAt)+'</span></div><span class="purchase-status">'+esc(track.label(order.status))+'</span></header><ul>'+
         (order.items||[]).map(item=>'<li><span>'+esc(item.name)+(item.color?' · '+esc(item.color):'')+(item.option?' · '+esc(item.option):'')+' × '+(Number(item.quantity)||1)+'</span><strong>'+money(item.lineTotal??Number(item.unitPrice||0)*Number(item.quantity||1))+'</strong></li>').join('')+
-        '</ul><footer><span>'+(order.voucher?'Voucher '+esc(order.voucher)+' · ':'')+'Total</span><strong>'+money(order.total)+'</strong></footer></article>'
+        '</ul>'+(order.customer?.method==='delivery'?'<p>Delivery · '+money(order.customer.fee)+'</p>':order.customer?.method==='in_person'?'<p>In-person handover · Free</p>':'')+(order.customer?.servicePhone?'<p>Subscription number · '+esc(order.customer.servicePhone)+'</p>':'')+'<footer><span>'+(order.voucher?'Voucher '+esc(order.voucher)+' · ':'')+'Total</span><strong>'+money(order.total)+'</strong></footer></article>'
       ).join('')+'</div>':'<div class="account-empty"><h3>No purchases yet</h3><p>Orders placed while signed in will appear here.</p><a class="account-submit" href="shop.html">Browse products</a></div>');
   }
   function trackingPanel(orders,host){

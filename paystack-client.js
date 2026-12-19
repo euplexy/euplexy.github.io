@@ -13,10 +13,10 @@
     });
     return popupLoad;
   }
-  function openTestPopup(){
+  function openTestPopup(form){
     if(!currentCustomer?.email)throw new Error('Please sign in before testing checkout.');
     if(!window.PaystackPop){loadTestPopup().catch(()=>{});throw new Error('Paystack is loading. Please tap again in a moment.')}
-    const amount=Math.round(Math.max(0,subtotal()-promoDiscount())*100);
+    const amount=Math.round(checkoutTotal(form.elements.fulfilment.value)*100);
     if(!Number.isSafeInteger(amount)||amount<=0)throw new Error('The cart has no amount to pay.');
     const purchased=cart.map(row=>({...row}));
     new window.PaystackPop().newTransaction({key:testPublicKey,email:currentCustomer.email,amount,currency:'GHS',
@@ -78,7 +78,7 @@
   }
   async function start(form){
     if(paymentMode==='popup-test'){
-      try{openTestPopup()}catch(error){notice(error.message)}
+      try{openTestPopup(form)}catch(error){notice(error.message)}
       return;
     }
     if(busy)return;busy=true;
@@ -88,10 +88,10 @@
     message.textContent='';
     try{
       if(!currentCustomer?.id)throw new Error('Please sign in before paying.');
-      const values=new FormData(form);
+      const values=new FormData(form),details=fulfilmentDetails(values);
       const payload={name:String(values.get('name')||'').trim(),phone:String(values.get('phone')||'').trim(),
-        region:String(values.get('region')||''),address:String(values.get('address')||''),
-        items:cart.map(row=>({product_id:Number(row.id),quantity:Number(row.quantity),color:row.color||'',option:row.option||''})),
+        region:String(values.get('region')||''),address:details.address,
+        items:cart.map((row,i)=>({...(i===0?{fulfilment:details.method,service_phone:details.servicePhone}:{}),product_id:Number(row.id),quantity:Number(row.quantity),color:row.color||'',option:row.option||''})),
         voucher:activePromo?.code||null};
       const fingerprint=await digest([currentCustomer.id,payload]), cartHash=await digest(cart);
       const previous=read(), requestId=previous?.fingerprint===fingerprint?previous.requestId:crypto.randomUUID();

@@ -160,7 +160,7 @@
   function mainMenu(){
     options([
       ['Start an order',startOrder],['Browse the shop',browse],['Track my order',async()=>{await trackOrder();back()}],
-      ['Delivery help',()=>{message('Euplexy serves Ghana. Enter your region and landmark or location at checkout for physical deliveries. Contact us for delivery timing and fees.');link('Contact on WhatsApp','https://wa.me/233509936719',true);back()}],
+      ['Delivery help',()=>{message('Delivery anywhere in Ghana costs GH₵40 per order. In-person handover is free by arrangement. For services, enter your subscription number at checkout.');link('Contact on WhatsApp','https://wa.me/233509936719',true);back()}],
       ['Payments & vouchers',()=>{message('Sign in and continue to checkout. You can enter a voucher there. Payment instructions are shown after saving your order.');back()}],
       ['My account',()=>{message('Open My Account to sign in, create an account or reset your password.');link('Open My Account','account.html');back()}],
       ['About us',()=>{message('Learn about Euplexy, our store in Ghana and the collections we offer.');link('Open About Us','about.html');back()}],

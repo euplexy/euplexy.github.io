@@ -94,6 +94,31 @@ try{
     await delay(100);
     const close=await ev("(()=>{let b=document.querySelector('#close-cart'),s=b.getBoundingClientRect(),i=b.querySelector('svg').getBoundingClientRect();return {width:s.width,height:s.height,dx:Math.abs(s.x+s.width/2-i.x-i.width/2),dy:Math.abs(s.y+s.height/2-i.y-i.height/2)}})()");
     assert.equal(close.width,44);assert.equal(close.height,44);assert.ok(close.dx<1&&close.dy<1,JSON.stringify(close));
+    const delivery=await ev(`(()=>{
+      const form=document.querySelector('#checkout-form'),f=form.elements;
+      f.phone.value='0241234567';
+      const total=()=>form.querySelector('.summary-total strong').textContent.replace(/[^0-9.]/g,'');
+      const courier=total();
+      f.fulfilment.value='in_person';f.fulfilment.dispatchEvent(new Event('change',{bubbles:true}));
+      const handover=total(),valid=form.checkValidity()&&f.address.disabled&&f.region.disabled;
+      f.fulfilment.value='delivery';f.fulfilment.dispatchEvent(new Event('change',{bubbles:true}));
+      f.address.focus();f.address.value='Tema Community 25';f.address.dispatchEvent(new Event('input',{bubbles:true}));
+      return {courier,handover,valid,required:!form.checkValidity()};
+    })()`);
+    assert.deepEqual(delivery,{courier:'540.00',handover:'500.00',valid:true,required:true});
+    for(let i=0;i<25&&!await ev("!!document.querySelector('.address-suggestions [role=option]')");i++)await delay(100);
+    assert.equal(await ev(`(()=>{document.querySelector('.address-suggestions [role=option]').click();const f=document.querySelector('#checkout-form').elements;return f.address.value+'|'+f.region.value})()`),'Tema Community 25, Greater Accra, Ghana|Greater Accra');
+    const digital=await ev(`(()=>{
+      products.push({id:2,category:'services',price:30,name:'Data',image:'public/catalog/35-mtn.svg'});
+      cart.push({id:2,quantity:1});renderCart();
+      const form=document.querySelector('#checkout-form');
+      const mixed=!!form.elements.service_phone&&!!form.elements.address&&form.querySelector('.summary-total').textContent.includes('570.00');
+      cart.shift();renderCart();const service=document.querySelector('#checkout-form');
+      service.elements.phone.value='+233 24 123 4567';
+      const result=[mixed,!service.querySelector('.shipping-fields,.delivery-line,select[name=fulfilment]'),service.checkValidity(),fulfilmentDetails(new FormData(service)).servicePhone];
+      products.pop();cart=[{id:1,quantity:1}];renderCart();return result
+    })()`);
+    assert.deepEqual(digital,[true,true,true,'+233 24 123 4567']);
     await ev("document.getElementById('close-cart').click()");
     console.log('Passed layout and checkout at',width);
   }

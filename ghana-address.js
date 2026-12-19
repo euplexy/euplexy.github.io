@@ -2,8 +2,13 @@
   let placesPromise,activeField,activeIndex=-1,choices=[];
   // Frequently used neighbourhood names supplement the GeoNames locality export.
   const neighbourhoods={
-    'Greater Accra':['Madina','Osu','Cantonments','Labone','East Legon','West Legon','North Legon','Dzorwulu','Roman Ridge','North Ridge','Airport Residential','Spintex','Adabraka','Kokomlemle','Nima','Kaneshie','Achimota','Haatso','Adenta','Tse Addo','Asylum Down','Accra New Town'],
-    'Ashanti':['Adum','Ahodwo','Asokwa','Manhyia','Suame','Bantama','Amakom','Asafo','Atonsu','New Tafo','Kotei','Kwadaso Estate','Ayigya','Kentinkrono','Gyenyase','Daban New Site']
+    'Greater Accra':['Madina','Osu','Cantonments','Labone','East Legon','West Legon','North Legon','Dzorwulu','Roman Ridge','North Ridge','Airport Residential','Spintex','Adabraka','Kokomlemle','Nima','Kaneshie','Achimota','Haatso','Adenta','Tse Addo','Asylum Down','Accra New Town','Accra','Tema','Tema New Town','Tema West','Sakumono','Lashibi','Klagon','Baatsona','Teshie','Nungua','Ashaiman','Adjei Kojo','Kpone','Dawhenya','Prampram','Afienya','Michel Camp','East Legon Hills','Oyarifa','Pantang','Ashaley Botwe','Adjiringanor','School Junction','Agbogba','Atomic Junction','Kwabenya','Dome','Taifa','Pokuase','Amasaman','Dansoman','Weija','Mallam','Gbawe','Lapaz','Abeka','Abelemkpe','Tesano','Shiashie','Airport Hills','Kokompe','Ablekuma','Sowutuom','McCarthy Hill','Odorkor','Darkuman',...Array.from({length:25},(_,i)=>'Tema Community '+(i+1))],
+    'Ashanti':['Adum','Ahodwo','Asokwa','Manhyia','Suame','Bantama','Amakom','Asafo','Atonsu','New Tafo','Kotei','Kwadaso Estate','Ayigya','Kentinkrono','Gyenyase','Daban New Site','Kumasi','Asokore Mampong','Santasi','Patasi','Atasomanso','KNUST','Ayeduase','Boadi','Oduom','Ejisu','Asafo Market','Kejetia','Abuakwa','Tanoso','Tafo','Atonsu Agogo','Sokoban','Krofrom','Bomso','Asenua','Abrepo','Asokwa Industrial Area'],
+    'Central':['Kasoa','Opeikuma','Millennium City','Buduburam','Cape Coast','Pedu','Abura','UCC','Elmina','Winneba'],
+    'Eastern':['Koforidua','Adweso','Suhum','Aburi','Akosombo','Nsawam','Adukrom'],
+    'Northern':['Tamale','Sagnarigu','Lamashegu','Kalpohin','Vittin','Gumani'],
+    'Western':['Takoradi','Sekondi','Anaji','Effiakuma','Kwesimintsim','Beach Road','Tarkwa'],
+    'Volta':['Ho','Hohoe','Denu','Aflao','Sogakope','Keta']
   };
   const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -11,8 +16,9 @@
     if(!placesPromise)placesPromise=fetch(new URL('ghana-places.json',document.baseURI))
       .then(response=>{if(!response.ok)throw new Error('Location list unavailable');return response.json()})
       .then(places=>{
+        const lookup=new Map(places.map(p=>[p.region+'|'+normalize(p.name),p]));
         for(const [region,names] of Object.entries(neighbourhoods))for(const name of names){
-          const existing=places.find(p=>normalize(p.name)===normalize(name)&&p.region===region);
+          const existing=lookup.get(region+'|'+normalize(name));
           if(existing)existing.preferred=true;
           else places.push({name,region,ascii:name,aliases:[],population:0,preferred:true});
         }
@@ -62,15 +68,17 @@
     try{
       const places=await load();
       if(activeField!==field||!field.isConnected||document.activeElement!==field||normalize(field.value)!==query)return;
-      const ranked=[];
+      const ranked=[],region=field.form.elements.region.value;
+      const compact=normalize(field.value).replace(/^(tema )?(comm?|community) *(?=\d)/,'tema community ').replace(/ /g,'');
       const terms=query.split(' ').filter(t=>t!=='ghana'),core=terms.join(' ');
       for(const {place,name,full,alternatives} of places){
-        const rank=name===core?0:name.startsWith(core)?1:alternatives.some(x=>x.startsWith(core))?2:
+        const local=name.replace(/ /g,'');
+        const rank=name===core||local===compact?0:name.startsWith(core)||local.startsWith(compact)?1:alternatives.some(x=>x.startsWith(core))?2:
           terms.every(t=>full.includes(t))?3:alternatives.some(x=>x.includes(core))?4:99;
         if(rank<99)ranked.push({place,rank});
       }
-      ranked.sort((a,b)=>a.rank-b.rank||Number(!!b.place.preferred)-Number(!!a.place.preferred)||b.place.population-a.place.population||a.place.name.localeCompare(b.place.name));
-      choices=ranked.slice(0,8).map(x=>x.place);box.replaceChildren();
+      ranked.sort((a,b)=>a.rank-b.rank||Number(b.place.region===region)-Number(a.place.region===region)||Number(!!b.place.preferred)-Number(!!a.place.preferred)||b.place.population-a.place.population||a.place.name.localeCompare(b.place.name));
+      choices=ranked.slice(0,14).map(x=>x.place);box.replaceChildren();
       const list=document.createElement('div');list.id='ghana-address-listbox';list.setAttribute('role','listbox');list.setAttribute('aria-label','Ghana locations');
       choices.forEach((place,index)=>{
         const button=document.createElement('button');button.type='button';button.id='ghana-place-'+index;
