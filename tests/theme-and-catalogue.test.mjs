@@ -17,26 +17,35 @@ test('theme follows the device until a preference is saved',()=>{
   events.storage({key:'euplexy-theme',newValue:'system'});assert.equal(html.dataset.theme,'light');
 });
 
-test('theme icon toggles and saves the active mode',()=>{
-  const html={dataset:{},style:{}},stored=new Map(),events={};
-  const button={attributes:{},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,fn){this[k]=fn}};
-  const cart={},actions={querySelector:()=>cart,insertBefore:(b,c)=>{assert.equal(b,button);assert.equal(c,cart)}};
+test('theme icon opens a menu and saves system, light, or dark',()=>{
+  const html={dataset:{},style:{}},stored=new Map(),events={},nodes=[];
+  function element(){
+    return {attributes:{},dataset:{},style:{},children:[],hidden:false,offsetWidth:190,offsetHeight:150,
+      setAttribute(k,v){this.attributes[k]=v},addEventListener(k,fn){this[k]=fn},
+      append(n){this.children.push(n)},contains(n){return n===this||this.children.includes(n)},
+      focus(){document.activeElement=this},getBoundingClientRect(){return {right:250,bottom:60}}};
+  }
+  const cart={},actions={querySelector:()=>cart,insertBefore:(b,c)=>{assert.equal(c,cart);nodes.push(b)}};
   const header={querySelector:()=>actions};
-  let mounted=false;
-  const document={documentElement:html,getElementById:()=>mounted?button:null,
-    querySelector:()=>header,createElement:tag=>{assert.equal(tag,'button');return button},
-    addEventListener:(k,fn)=>events[k]=()=>{mounted=true;fn()}};
+  const body=element();
+  const document={body,documentElement:html,getElementById:()=>nodes[0]||null,
+    querySelector:()=>header,querySelectorAll:sel=>sel==='.theme-option'?(body.children[0]?.children||[]):[],
+    createElement:()=>element(),addEventListener:(k,v)=>events[k]=v};
   const media={matches:false,addEventListener(k,fn){this.change=fn}};
   vm.runInNewContext(read('theme.js'),{document,matchMedia:()=>media,
     localStorage:{getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v)},
-    window:{addEventListener(){}}});
+    window:{innerWidth:800,innerHeight:600,addEventListener(){}}});
   events.DOMContentLoaded();
-  assert.equal(button.attributes['aria-label'],'Switch to dark mode');
-  button.click();assert.equal(html.dataset.theme,'dark');
-  assert.equal(stored.get('euplexy-theme'),'dark');
-  assert.equal(button.attributes['aria-label'],'Switch to light mode');
-  button.click();assert.equal(html.dataset.theme,'light');
-  assert.equal(stored.get('euplexy-theme'),'light');
+  const button=nodes[0],menu=body.children[0];
+  assert.equal(button.attributes['aria-expanded'],'false');
+  button.click();assert.equal(menu.hidden,false);
+  assert.equal(document.activeElement,menu.children[0]);
+  menu.children[2].click();assert.equal(html.dataset.theme,'dark');
+  assert.equal(stored.get('euplexy-theme'),'dark');assert.equal(menu.hidden,true);
+  button.click();menu.children[0].click();media.matches=true;media.change();
+  assert.equal(html.dataset.theme,'dark');assert.equal(stored.get('euplexy-theme'),'system');
+  button.click();menu.keydown({key:'Escape',preventDefault(){}});
+  assert.equal(menu.hidden,true);assert.equal(document.activeElement,button);
 });
 
 test('catalogue refresh reports changes only and stops cleanly',async()=>{

@@ -76,6 +76,8 @@ try{
     }
 
 
+    const theme=await ev("(()=>{const b=document.querySelector('.theme-toggle');b.click();const m=document.querySelector('.theme-menu');const open=!m.hidden;const options=[...m.querySelectorAll('.theme-option')];options[2].click();const dark=document.documentElement.dataset.theme;b.click();options[0].click();return {open,count:options.length,dark,closed:m.hidden,expanded:b.getAttribute('aria-expanded')}})()");
+    assert.deepEqual(theme,{open:true,count:3,dark:'dark',closed:true,expanded:'false'});
     const search=await ev("(()=>{const n=document.querySelector('.site-header .market-search'),a=n.querySelector('.search-box').getBoundingClientRect(),b=n.querySelector('.photo-search-button').getBoundingClientRect(),c=n.querySelector('#search-submit').getBoundingClientRect();return {firstGap:b.left-a.right,secondGap:c.left-b.right,account:!!document.querySelector('.site-header .market-account-top')}})()");
 
     assert.ok(Math.abs(search.firstGap)<2&&Math.abs(search.secondGap)<2&&!search.account,JSON.stringify(search));
